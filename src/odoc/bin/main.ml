@@ -428,6 +428,17 @@ module Compile_impl = struct
       & opt (some string) None
       & info ~docs ~docv:"PATH" ~doc [ "output-dir" ])
 
+  let dst =
+    let doc =
+      "Output file path. Takes precedence over the output path computed from \
+       $(b,--parent-id) and $(b,--output-dir), and $(b,--output-dir) is then \
+       not required. The file's name must start with $(b,impl-). It should be \
+       $(b,impl-)$(i,NAME)$(b,.odoc), where $(i,NAME) is the module's name \
+       uncapitalised, because $(b,odoc link) finds an implementation only by \
+       that name."
+    in
+    Arg.(value & opt (some string) None & info ~docs ~docv:"PATH" ~doc [ "o" ])
+
   let output_file output_dir parent_id input =
     let name =
       Fs.File.basename input |> Fpath.set_ext "odoc" |> Fs.File.to_string
@@ -441,16 +452,31 @@ module Compile_impl = struct
       ~name
 
   let compile_impl directories output_dir parent_id source_id input
-      warnings_options =
+      warnings_options dst =
     let input = Fs.File.of_string input in
-    let output_dir =
-      match output_dir with Some x -> Fpath.v x | None -> Fpath.v "."
-    in
-    let output =
-      output_file output_dir
-        (match parent_id with Some x -> Fpath.v x | None -> Fpath.v ".")
-        input
-    in
+    (match dst with
+    | Some dst ->
+        let dst = Fs.File.of_string dst in
+        (* The file is saved with the prefix, so a name without it would not
+           be written where -o says. *)
+        if
+          String.is_prefix ~affix:prefix
+            (Fs.File.to_string (Fs.File.basename dst))
+        then Ok dst
+        else
+          Error
+            (`Msg
+               "the name of the .odoc file produced from a .cmt must start \
+                with 'impl-'")
+    | None ->
+        let output_dir =
+          match output_dir with Some x -> Fpath.v x | None -> Fpath.v "."
+        in
+        Ok
+          (output_file output_dir
+             (match parent_id with Some x -> Fpath.v x | None -> Fpath.v ".")
+             input))
+    >>= fun output ->
     let resolver =
       Resolver.create ~important_digests:true ~directories ~open_modules:[]
         ~roots:None
@@ -480,7 +506,7 @@ module Compile_impl = struct
     Term.(
       const handle_error
       $ (const compile_impl $ odoc_file_directories $ output_dir $ parent_id
-       $ source_id $ input $ warnings_options))
+       $ source_id $ input $ warnings_options $ dst))
 
   let info ~docs =
     let doc =

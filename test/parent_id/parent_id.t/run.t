@@ -37,6 +37,31 @@ should still be [Unit] below [pkg/libname]; any other parent would be wrong:
   $ odoc_print custom/unit.odoc | jq -c ".id"
   {"`Root":[{"Some":{"`Page":[{"Some":{"`Page":["None","pkg"]}},"libname"]}},"Unit"]}
 
+compile-impl also honours -o, writing to the given path instead of the one
+computed from --parent-id and --output-dir. An implementation's identifier
+is its source page, so it should be [unit.ml] below [pkg/src], from
+--source-id; a page named after the -o file would be wrong:
+
+  $ odoc compile-impl --parent-id pkg/libname --source-id pkg/src/unit.ml -o custom/impl-unit.odoc unit.cmt
+  $ ls custom
+  impl-unit.odoc
+  page-renamed.odoc
+  unit.odoc
+  $ odoc_print custom/impl-unit.odoc | jq -c ".id"
+  {"Some":{"`SourcePage":[{"`Page":[{"Some":{"`Page":["None","pkg"]}},"src"]},"unit.ml"]}}
+
+An implementation's .odoc file is saved with the prefix [impl-]. So
+compile-impl should reject a name given with -o that lacks it, as the file
+would not be where -o says:
+
+  $ odoc compile-impl --parent-id pkg/libname --source-id pkg/src/unit.ml -o custom/unit-impl.odoc unit.cmt
+  ERROR: the name of the .odoc file produced from a .cmt must start with 'impl-'
+  [1]
+  $ ls custom
+  impl-unit.odoc
+  page-renamed.odoc
+  unit.odoc
+
 Either -o or --output-dir must be passed with --parent-id:
 
   $ odoc compile --parent-id pkg file.mld
