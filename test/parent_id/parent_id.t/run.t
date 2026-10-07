@@ -62,6 +62,27 @@ would not be where -o says:
   page-renamed.odoc
   unit.odoc
 
+compile-asset also takes -o:
+
+  $ odoc compile-asset --parent-id pkg --name img.png -o custom/asset-img.png.odoc
+  $ ls custom
+  asset-img.png.odoc
+  impl-unit.odoc
+  page-renamed.odoc
+  unit.odoc
+
+An asset's .odoc file is saved with the prefix [asset-], so compile-asset
+should reject a -o filename that lacks it:
+
+  $ odoc compile-asset --parent-id pkg --name img.png -o custom/img.odoc
+  ERROR: the name of the .odoc file produced for an asset must start with 'asset-'
+  [1]
+  $ ls custom
+  asset-img.png.odoc
+  impl-unit.odoc
+  page-renamed.odoc
+  unit.odoc
+
 Either -o or --output-dir must be passed with --parent-id:
 
   $ odoc compile --parent-id pkg file.mld
