@@ -401,6 +401,26 @@ Each comment can end with zero or more tags\. Here are some examples:
 @version: -1
 .nf 
 .sp 
+.in 3
+\fB12 Block quotes\fR
+.in 
+.sp 
+.fi 
+Here is a quote block
+.sp 
+ hello
+.sp 
+Quotes eat any formatting inside, and nested quotes are not supported\.
+.sp 
+ This quote tries to have {b formatting
+.sp 
+\.
+.sp 
+}
+.sp 
+, but it is ignored, and the second closing brocket escapes\.
+.nf 
+.sp 
 \f[CB]val\fR foo : unit
 .fi 
 .br 
