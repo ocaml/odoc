@@ -249,6 +249,21 @@ Each comment can end with zero or more tags. Here are some examples:
 \begin{description}\kern-\topsep
 \makeatletter\advance\@topsepadd-\topsep\makeatother% topsep is hardcoded
 \item[{version}]{-1}\end{description}%
+\subsection{Block quotes\label{Markup--block-quotes}}%
+Here is a quote block
+
+\begin{quote}
+ hello
+\end{quote}Quotes eat any formatting inside, and nested quotes are not supported.
+
+\begin{quote}
+ This quote tries to have {b formatting
+\end{quote}.
+
+\}
+
+, but it is ignored, and the second closing brocket escapes.
+
 \label{Markup--val-foo}\ocamlcodefragment{\ocamltag{keyword}{val} foo : unit}\begin{ocamlindent}Comments in structure items \bold{support} \emph{markup}, t\textsuperscript{o}\textsubscript{o}.\end{ocamlindent}%
 \medbreak
 Some modules to support references.

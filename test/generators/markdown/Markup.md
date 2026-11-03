@@ -174,6 +174,23 @@ see Foo this document
 since 0
 before 1\.0 it was in beta
 version \-1
+
+## Block quotes
+
+Here is a quote block
+
+> hello
+
+Quotes eat any formatting inside, and nested quotes are not supported.
+
+> This quote tries to have {b formatting
+
+.
+
+}
+
+, but it is ignored, and the second closing brocket escapes.
+
 ```ocaml
 val foo : unit
 ```

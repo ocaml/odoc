@@ -64,6 +64,7 @@ type code_block = {
 and nestable_block_element =
   [ `Paragraph of inline_element with_location list
   | `Code_block of code_block
+  | `Block_quote of string
   | `Verbatim of string
     (** This is the raw content, that is the exact string inside the delimiters.
         In order to get the "processed" content, see
