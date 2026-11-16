@@ -252,6 +252,7 @@ let rec nestable_block_element :
       ]
       @ rest
   | `Math_block s -> [ block @@ Math s ]
+  | `Footnote s -> [ block @@ Footnote s ]
   | `Verbatim s -> [ block @@ Verbatim s ]
   | `Modules ms -> [ module_references ms ]
   | `List (kind, items) ->

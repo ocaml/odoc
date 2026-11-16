@@ -96,6 +96,7 @@ type t =
     * bool
   | `Verbatim of string
   | `Modules of string
+  | `Footnote of string
   | (* List markup. *)
     `Begin_list of [ `Unordered | `Ordered ]
   | `Begin_list_item of [ `Li | `Dash ]
@@ -221,6 +222,7 @@ let describe : [< t | `Comment ] -> string = function
   | `Code_block _ -> "'{[...]}' (code block)"
   | `Verbatim _ -> "'{v ... v}' (verbatim text)"
   | `Modules _ -> "'{!modules ...}'"
+  | `Footnote _ -> "'{footnote ...}'"
   | `Begin_list `Unordered -> "'{ul ...}' (bulleted list)"
   | `Begin_list `Ordered -> "'{ol ...}' (numbered list)"
   | `Begin_list_item `Li -> "'{li ...}' (list item)"

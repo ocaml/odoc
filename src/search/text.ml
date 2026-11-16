@@ -58,6 +58,7 @@ module Of_comments = struct
     | `Code_block (_, s, _todo) -> s |> get_value
     | `Verbatim v -> v
     | `Math_block m -> m
+    | `Footnote f -> f
     | `Media (_, _, is) -> is
     | `Table _ -> (* TODO *) ""
 

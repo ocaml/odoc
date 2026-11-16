@@ -68,6 +68,7 @@ type nestable_block_element =
     * string with_location
     * nestable_block_element with_location list option
   | `Math_block of string
+  | `Footnote of string
   | `Verbatim of string
   | `Modules of module_reference list
   | `Table of nestable_block_element abstract_table

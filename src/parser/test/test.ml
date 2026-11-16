@@ -98,6 +98,7 @@ module Ast_to_sexp = struct
     | `Paragraph es ->
         List
           [ Atom "paragraph"; List (List.map (at.at (inline_element at)) es) ]
+    | `Footnote s -> List [ Atom "footnote"; Atom s ]
     | `Math_block s -> List [ Atom "math_block"; Atom s ]
     | `Code_block { Ast.meta = None; content; output = None; _ } ->
         let trimmed_content, warnings =

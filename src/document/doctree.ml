@@ -401,6 +401,7 @@ end = struct
       | Table { data; align = _ } ->
           List.exists (List.exists (fun (cell, _) -> block cell)) data
       | Description x -> description x
+      | Footnote _ -> true
       | Math _ -> true
       | Audio (_, _)
       | Video (_, _)

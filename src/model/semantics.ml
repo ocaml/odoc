@@ -205,7 +205,9 @@ let rec merge_ast_nestable elt =
           grid
       in
       { elt with Location_.value = `Table ((grid, align), weight) }
-  | `Code_block _ | `Verbatim _ | `Modules _ | `Math_block _ | `Media _ -> elt
+  | `Code_block _ | `Verbatim _ | `Modules _ | `Math_block _ | `Footnote _
+  | `Media _ ->
+      elt
 
 (* Internal tags are skipped: they parse their payload word by word. *)
 let merge_ast (ast : Ast.t) : Ast.t =
@@ -327,6 +329,7 @@ let rec nestable_block_element :
       let content = Location.at content.location trimmed_content in
       Location.at location (`Code_block (lang_tag, content, outputs))
   | { value = `Math_block s; location } -> Location.at location (`Math_block s)
+  | { value = `Footnote s; location } -> Location.at location (`Footnote s)
   | { value = `Verbatim v; location } ->
       let v, warnings = Odoc_parser.codeblock_content location v in
       let warnings = List.map Error.t_of_parser_t warnings in

@@ -928,6 +928,16 @@ let rec block_element_list : type block stops_at_which_tokens.
         let block = Loc.at location block in
         let acc = block :: acc in
         consume_block_elements `After_text acc
+    | { value = `Footnote s as token; location } as _next_token ->
+        if s = "" then
+          Parse_error.should_not_be_empty ~what:(Token.describe token) location
+          |> add_warning input;
+
+        junk input;
+        let block = accepted_in_all_contexts context token in
+        let block = Loc.at location block in
+        let acc = block :: acc in
+        consume_block_elements `After_text acc
     | {
         value =
           `Code_block (meta, delim, { value = s; location = v_loc }, has_outputs)

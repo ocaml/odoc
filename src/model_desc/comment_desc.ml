@@ -24,6 +24,7 @@ type general_block_element =
     * string with_location
     * general_block_element with_location list option
   | `Math_block of string
+  | `Footnote of string
   | `Verbatim of string
   | `Modules of Comment.module_reference list
   | `List of
@@ -130,6 +131,7 @@ let rec block_element : general_block_element t =
     | `Code_block (x1, x2, _) ->
         C ("`Code_block", (x1, ignore_loc x2), Pair (Option string, string))
     | `Math_block x -> C ("`Math_block", x, string)
+    | `Footnote x -> C ("`Footnote", x, string)
     | `Verbatim x -> C ("`Verbatim", x, string)
     | `Modules x -> C ("`Modules", x, List module_reference)
     | `List (x1, x2) ->

@@ -358,6 +358,9 @@ let rec block ~config ~in_source (l : Block.t) =
           Raw (Format.asprintf "%a" Raw.equation s);
           Break Paragraph;
         ]
+    | Footnote s ->
+        (* TODO: render footnote somehow *)
+        []
   in
   Odoc_utils.List.concat_map one l
 

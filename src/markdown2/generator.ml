@@ -181,6 +181,9 @@ let rec block ~config ~resolve l =
     | Audio (_target, _alt) | Video (_target, _alt) ->
         (* Audio and video aren't supported in markdown *)
         []
+    | Footnote _ ->
+        (* TODO: add support *)
+        []
   in
   List.concat_map one l
 

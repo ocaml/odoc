@@ -261,6 +261,9 @@ let rec block ~config ~resolve (l : Block.t) : flow Html.elt list =
         let extra_class = [ "language-" ^ lang_tag ] in
         mk_block ~extra_class Html.pre (source (inline ~config ~resolve) c)
     | Math s -> mk_block Html.div [ block_math s ]
+    | Footnote s ->
+        (* TODO: emit markup for footnotes *)
+        []
     | Audio (target, alt) ->
         let audio src alt =
           [
