@@ -235,7 +235,11 @@ v}
     @see "Foo" this document
     @since 0
     @before 1.0 it was in b{^e}t{_a}
-    @version -1 *)
+    @version -1
+
+    {1 Footnotes}
+
+    The odoc markup also supports footnotes{footnote On supported backends}. *)
 
 val foo : unit
 (** Comments in structure items {b support} {e markup}, t{^o}{_o}. *)

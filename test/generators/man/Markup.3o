@@ -401,6 +401,20 @@ Each comment can end with zero or more tags\. Here are some examples:
 @version: -1
 .nf 
 .sp 
+.in 3
+\fB12 Footnotes\fR
+.in 
+.sp 
+.fi 
+The odoc markup also supports footnotes
+.sp 
+.FS 
+ On supported backends
+.FE 
+.sp 
+\.
+.nf 
+.sp 
 \f[CB]val\fR foo : unit
 .fi 
 .br 

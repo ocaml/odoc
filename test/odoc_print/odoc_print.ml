@@ -235,7 +235,7 @@ module Refs = struct
     match x.value with
     | `Paragraph p -> List.iter (inline c indent) p
     | `Code_block (_, _, Some output) -> List.iter (nestable c indent) output
-    | `Code_block (_, _, None) | `Math_block _ | `Verbatim _ -> ()
+    | `Code_block (_, _, None) | `Math_block _ | `Verbatim _ | `Footnote _ -> ()
     | `Modules ms -> List.iter (module_entry c indent) ms
     | `Table { data; _ } ->
         List.iter
