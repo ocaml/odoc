@@ -49,5 +49,5 @@
  (enabled_if false))
 
 (cram
- (applies_to oxcaml_unboxed_record_cmi)
+ (applies_to oxcaml_unboxed_record_cmi oxcaml_kind_value)
  (enabled_if %{ocaml-config:ox}))
