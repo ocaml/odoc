@@ -364,6 +364,9 @@ and token input = parse
   | "{quote"
     { emit input `Block_quote }
 
+  | "{footnote" ([^ '}']* as text) '}'
+    { emit input (`Footnote text) }
+
   | "{!modules:" ([^ '}']* as modules) '}'
     { emit input (`Modules modules) }
 

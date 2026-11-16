@@ -61,6 +61,7 @@ module Ast_to_sexp = struct
     | `Raw_markup (target, s) ->
         List [ Atom "raw_markup"; opt str target; Atom s ]
     | `Math_span s -> List [ Atom "math_span"; Atom s ]
+    | `Footnote s -> List [ Atom "footnote"; Atom s ]
     | `Styled (s, es) ->
         List [ style s; List (List.map (at.at (inline_element at)) es) ]
     | `Reference (kind, r, es) ->

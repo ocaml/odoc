@@ -203,6 +203,11 @@ And an empty quote:
 > 
 some text afterwards.
 
+
+## Footnotes
+
+The odoc markup also supports footnotes, where the text continues to flow otherwise.
+
 ```ocaml
 val foo : unit
 ```

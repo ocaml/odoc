@@ -456,6 +456,18 @@ And an empty quote:
 some text afterwards\.
 .nf 
 .sp 
+.in 3
+\fB13 Footnotes\fR
+.in 
+.sp 
+.fi 
+The odoc markup also supports footnotes
+.FS 
+ On supported backends
+.FE 
+, where the text continues to flow otherwise\.
+.nf 
+.sp 
 \f[CB]val\fR foo : unit
 .fi 
 .br 

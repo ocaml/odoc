@@ -80,6 +80,9 @@ and inline ~(config : Config.t) ~resolve l =
         | _ ->
             (* Markdown only supports html blocks *)
             [])
+    | Footnote f ->
+        (* TODO handle Footnote in Markdown *)
+        []
   in
   List.concat_map one l
 
