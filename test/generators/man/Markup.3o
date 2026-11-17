@@ -412,7 +412,7 @@ The odoc markup also supports footnotes
  On supported backends
 .FE 
 .sp 
-\.
+, where the text continues to flow otherwise\.
 .nf 
 .sp 
 \f[CB]val\fR foo : unit

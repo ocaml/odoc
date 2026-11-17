@@ -239,7 +239,8 @@ v}
 
     {1 Footnotes}
 
-    The odoc markup also supports footnotes{footnote On supported backends}. *)
+    The odoc markup also supports footnotes{footnote On supported backends},
+    where the text continues to flow otherwise. *)
 
 val foo : unit
 (** Comments in structure items {b support} {e markup}, t{^o}{_o}. *)
