@@ -36,7 +36,7 @@ val ref : string Fmt.t
 
 val url : string Fmt.t
 
-val footnote : string Fmt.t
+val footnote : 'a t
 
 val emph : 'a t
 

@@ -168,7 +168,7 @@ let description pp ppf x =
 let url ppf s =
   create "url" Fmt.string ppf (Escape.text ~code_hyphenation:false s)
 
-let footnote x = create "footnote" url x
+let footnote pp x = create "footnote" pp x
 
 let rightarrow ppf = math "rightarrow" ppf
 
