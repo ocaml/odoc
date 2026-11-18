@@ -177,19 +177,34 @@ version \-1
 
 ## Block quotes
 
-Here is a quote block
+A few examples
 
 >
-hello
+This is a normal quote. \- author
 
 
-Quotes eat any formatting inside, and nested quotes are not supported.
+a separating comment, the next quote only has one word
 
 >
-This quote tries to have **formatting**.
+word
 
 
-, but it is ignored, and the second closing brocket escapes.
+a separating line.
+
+>
+this quote has **some** *formatting*, as well as `code`, newlines,
+
+- lists
+- of
+- elements
+and also nested quotes
+
+>
+nested
+
+
+return to quote level 1
+
 
 ```ocaml
 val foo : unit

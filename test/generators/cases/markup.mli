@@ -239,15 +239,23 @@ v}
 
     {1 Block quotes}
 
-    Here is a quote block
+    A few examples
 
-    {quote hello}
-
-    Quotes eat any formatting inside, and nested quotes are not supported.
-
-    {quote This quote tries to have {b formatting}.}
+    {quote This is a normal quote. - author}
+    a separating comment, the next quote only has one word
+    {quote word}
     
-    , but it is ignored, and the second closing brocket escapes. *)
+    a separating line.
+
+    {quote this quote has {b some} {i formatting}, as well as [code],
+    newlines,
+    - lists
+    - of
+    - elements
+
+    and also nested quotes
+    {quote nested}
+    return to quote level 1} *)
 
 val foo : unit
 (** Comments in structure items {b support} {e markup}, t{^o}{_o}. *)
