@@ -358,12 +358,17 @@
    </ul>
    <h2 id="block-quotes"><a href="#block-quotes" class="anchor"></a>
     Block quotes
-   </h2><p>Here is a quote block</p><blockquote><p>hello</p></blockquote>
-   <p>Quotes eat any formatting inside, and nested quotes are not supported.
-   </p>
-   <blockquote><p>This quote tries to have <b>formatting</b>.</p>
+   </h2><p>A few examples</p>
+   <blockquote><p>This is a normal quote. - author</p></blockquote>
+   <p>a separating comment, the next quote only has one word</p>
+   <blockquote><p>word</p></blockquote><p>a separating line.</p>
+   <blockquote>
+    <p>this quote has <b>some</b> <i>formatting</i>, as well as 
+     <code>code</code>, newlines,
+    </p><ul><li>lists</li><li>of</li><li>elements</li></ul>
+    <p>and also nested quotes</p><blockquote><p>nested</p></blockquote>
+    <p>return to quote level 1</p>
    </blockquote>
-   <p>, but it is ignored, and the second closing brocket escapes.</p>
    <div class="odoc-spec">
     <div class="spec value anchored" id="val-foo">
      <a href="#val-foo" class="anchor"></a>

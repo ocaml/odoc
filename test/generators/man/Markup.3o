@@ -406,23 +406,45 @@ Each comment can end with zero or more tags\. Here are some examples:
 .in 
 .sp 
 .fi 
-Here is a quote block
+A few examples
 .sp 
 .in +5
 .ll -5
-hello
+This is a normal quote\. - author
 .ll 
 .in 
 .sp 
-Quotes eat any formatting inside, and nested quotes are not supported\.
+a separating comment, the next quote only has one word
 .sp 
 .in +5
 .ll -5
-This quote tries to have \fBformatting\fR\.
+word
 .ll 
 .in 
 .sp 
-, but it is ignored, and the second closing brocket escapes\.
+a separating line\.
+.sp 
+.in +5
+.ll -5
+this quote has \fBsome\fR \fIformatting\fR, as well as code, newlines,
+.sp 
+\(bu lists
+.br 
+\(bu of
+.br 
+\(bu elements
+.sp 
+and also nested quotes
+.sp 
+.in +5
+.ll -5
+nested
+.ll 
+.in 
+.sp 
+return to quote level 1
+.ll 
+.in 
 .nf 
 .sp 
 \f[CB]val\fR foo : unit
