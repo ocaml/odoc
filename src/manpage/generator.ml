@@ -247,7 +247,8 @@ let strip l =
     | [] -> acc
     | h :: t -> (
         match h.Inline.desc with
-        | Text _ | Entity _ | Raw_markup _ | Math _ -> loop (h :: acc) t
+        | Text _ | Entity _ | Raw_markup _ | Math _ | Footnote _ ->
+            loop (h :: acc) t
         | Linebreak -> loop acc t
         | Styled (sty, content) ->
             let h =
@@ -316,6 +317,7 @@ and inline (l : Inline.t) =
           font "CI" (inline @@ strip content) ++ inline rest
       | Source content -> source_code content ++ inline rest
       | Math s -> math s ++ inline rest
+      | Footnote f -> env "FS" "FE" "" (str "%s" f) ++ inline rest
       | Raw_markup t -> raw_markup t ++ inline rest)
 
 let table pp { Table.data; align } =
@@ -401,7 +403,6 @@ let rec block (l : Block.t) =
       | Source (_, content) ->
           env "EX" "EE" "" (source_code content) ++ continue rest
       | Math s -> math s ++ continue rest
-      | Footnote f -> env "FS" "FE" "" (str "%s" f) ++ continue rest
       | Verbatim content -> env "EX" "EE" "" (str "%s" content) ++ continue rest
       | Raw_markup t -> raw_markup t ++ continue rest)
 

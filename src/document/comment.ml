@@ -170,6 +170,7 @@ let leaf_inline_element : Comment.leaf_inline_element -> Inline.one = function
   | `Word s -> inline @@ Text (collapse_whitespace s)
   | `Code_span s -> inline @@ Source (source_of_code s)
   | `Math_span s -> inline @@ Math s
+  | `Footnote s -> inline @@ Footnote s
   | `Raw_markup (target, s) -> inline @@ Raw_markup (target, s)
 
 let rec non_link_inline_element : Comment.non_link_inline_element -> Inline.one
@@ -252,7 +253,6 @@ let rec nestable_block_element :
       ]
       @ rest
   | `Math_block s -> [ block @@ Math s ]
-  | `Footnote s -> [ block @@ Footnote s ]
   | `Verbatim s -> [ block @@ Verbatim s ]
   | `Modules ms -> [ module_references ms ]
   | `List (kind, items) ->

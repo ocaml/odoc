@@ -276,6 +276,7 @@ and inline ~config ~in_source ~verbatim (l : Inline.t) =
     | Math s -> [ Raw (Format.asprintf "%a" Raw.math s) ]
     | Raw_markup r -> raw_markup r
     | Entity s -> [ entity ~in_source ~verbatim s ]
+    | Footnote s -> [ Footnote s ]
   in
 
   let take_text (l : Inline.t) =
@@ -359,7 +360,6 @@ let rec block ~config ~in_source (l : Block.t) =
           Raw (Format.asprintf "%a" Raw.equation s);
           Break Paragraph;
         ]
-    | Footnote s -> [Footnote s]
   in
   Odoc_utils.List.concat_map one l
 

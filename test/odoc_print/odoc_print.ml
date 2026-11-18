@@ -227,7 +227,7 @@ module Refs = struct
     | `Reference (r, _) -> print_ref c indent r
     | `Styled (_, xs) -> List.iter (inline c indent) xs
     | `Space _ | `Word _ | `Code_span _ | `Math_span _ | `Raw_markup _ | `Link _
-      ->
+    | `Footnote _ ->
         ()
 
   and nestable c indent
@@ -235,7 +235,7 @@ module Refs = struct
     match x.value with
     | `Paragraph p -> List.iter (inline c indent) p
     | `Code_block (_, _, Some output) -> List.iter (nestable c indent) output
-    | `Code_block (_, _, None) | `Math_block _ | `Verbatim _ | `Footnote _ -> ()
+    | `Code_block (_, _, None) | `Math_block _ | `Verbatim _ -> ()
     | `Modules ms -> List.iter (module_entry c indent) ms
     | `Table { data; _ } ->
         List.iter

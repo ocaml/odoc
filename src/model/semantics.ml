@@ -110,6 +110,7 @@ type ast_leaf_inline_element =
   | `Word of string
   | `Code_span of string
   | `Math_span of string
+  | `Footnote of string
   | `Raw_markup of string option * string ]
 
 type sections_allowed = [ `All | `No_titles | `None ]
@@ -127,7 +128,9 @@ let leaf_inline_element :
     Comment.leaf_inline_element with_location =
  fun element ->
   match element with
-  | { value = `Word _ | `Code_span _ | `Math_span _; _ } as element -> element
+  | { value = `Word _ | `Code_span _ | `Math_span _ | `Footnote _; _ } as
+    element ->
+      element
   | { value = `Space s; _ } -> Location.same element (`Space s)
   | { value = `Raw_markup (target, s); location } -> (
       match target with
@@ -329,7 +332,6 @@ let rec nestable_block_element :
       let content = Location.at content.location trimmed_content in
       Location.at location (`Code_block (lang_tag, content, outputs))
   | { value = `Math_block s; location } -> Location.at location (`Math_block s)
-  | { value = `Footnote s; location } -> Location.at location (`Footnote s)
   | { value = `Verbatim v; location } ->
       let v, warnings = Odoc_parser.codeblock_content location v in
       let warnings = List.map Error.t_of_parser_t warnings in
@@ -482,6 +484,7 @@ let generate_heading_label : Comment.inline_element with_location list -> string
               anchor
           | `Styled (_, content) ->
               content |> strip_locs |> scan_inline_elements anchor
+          | `Footnote s -> anchor ^ "TODO"
           | `Reference (_, content) | `Link (_, content) ->
               content |> strip_locs
               |> List.map (fun (ele : Comment.non_link_inline_element) ->

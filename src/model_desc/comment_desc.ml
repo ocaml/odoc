@@ -10,6 +10,7 @@ type general_inline_element =
   | `Word of string
   | `Code_span of string
   | `Math_span of string
+  | `Footnote of string
   | `Raw_markup of raw_markup_target * string
   | `Styled of style * general_inline_element with_location list
   | `Reference of Paths.Reference.t * general_link_content
@@ -78,6 +79,7 @@ let rec inline_element : general_inline_element t =
     | `Word x -> C ("`Word", x, string)
     | `Code_span x -> C ("`Code_span", x, string)
     | `Math_span x -> C ("`Math_span", x, string)
+    | `Footnote x -> C ("`Footnote", x, string)
     | `Raw_markup (x1, x2) -> C ("`Raw_markup", (x1, x2), Pair (string, string))
     | `Styled (x1, x2) -> C ("`Styled", (x1, x2), Pair (style, link_content))
     | `Reference (x1, x2) ->

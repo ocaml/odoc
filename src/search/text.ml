@@ -20,6 +20,7 @@ module Of_document = struct
       | Link { content; _ } -> inline content
       | Source s -> source s
       | Math m -> m
+      | Footnote f -> f
       | Raw_markup _ -> ""
     in
     String.concat "" @@ List.map one i
@@ -58,7 +59,6 @@ module Of_comments = struct
     | `Code_block (_, s, _todo) -> s |> get_value
     | `Verbatim v -> v
     | `Math_block m -> m
-    | `Footnote f -> f
     | `Media (_, _, is) -> is
     | `Table _ -> (* TODO *) ""
 
@@ -73,6 +73,7 @@ module Of_comments = struct
     | `Code_span s -> s
     | `Word w -> w
     | `Math_span m -> m
+    | `Footnote f -> f
     | `Space s -> s
     | `Reference (_, c) -> link_content c
     | `Link (_, c) -> link_content c

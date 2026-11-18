@@ -73,7 +73,7 @@ end = struct
                  | Tag (tag, t) -> Tag (tag, List.map f t)
                in
                return @@ Source (List.map f l)
-           | (Math _ | Raw_markup _) as t -> return t)
+           | (Math _ | Raw_markup _ | Footnote _) as t -> return t)
     |> List.concat
 
   let classify ~on_sub (i : Item.t) : _ Rewire.action =
@@ -401,7 +401,6 @@ end = struct
       | Table { data; align = _ } ->
           List.exists (List.exists (fun (cell, _) -> block cell)) data
       | Description x -> description x
-      | Footnote _ -> true
       | Math _ -> true
       | Audio (_, _)
       | Video (_, _)
@@ -420,7 +419,7 @@ end = struct
       match x.desc with
       | Styled (_, x) -> inline x
       | Link { content = t; _ } -> inline t
-      | Math _ -> true
+      | Math _ | Footnote _ -> true
       | Text _ | Entity _ | Linebreak | Source _ | Raw_markup _ -> false
     in
     List.exists inline_ x
