@@ -179,15 +179,15 @@ version \-1
 
 Here is a quote block
 
-> hello
+>
+hello
+
 
 Quotes eat any formatting inside, and nested quotes are not supported.
 
-> This quote tries to have {b formatting
+>
+This quote tries to have **formatting**.
 
-.
-
-}
 
 , but it is ignored, and the second closing brocket escapes.
 
