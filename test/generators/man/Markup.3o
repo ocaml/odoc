@@ -408,15 +408,19 @@ Each comment can end with zero or more tags\. Here are some examples:
 .fi 
 Here is a quote block
 .sp 
- hello
+.in +5
+.ll -5
+hello
+.ll 
+.in 
 .sp 
 Quotes eat any formatting inside, and nested quotes are not supported\.
 .sp 
- This quote tries to have {b formatting
-.sp 
-\.
-.sp 
-}
+.in +5
+.ll -5
+This quote tries to have \fBformatting\fR\.
+.ll 
+.in 
 .sp 
 , but it is ignored, and the second closing brocket escapes\.
 .nf 
