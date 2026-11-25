@@ -6,15 +6,16 @@ so it cannot find [mk] (KNOWN LIMITATION):
   $ odoc link a.odoc
   $ odoc markdown-generate -o md a.odocl
   $ cat md/A.md
-  
   # Module `A`
   
   ```ocaml
   module M : sig ... end
   ```
+  
   ```ocaml
   type o : mk
   ```
+  
   ```ocaml
   type b : immediate
   ```

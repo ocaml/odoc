@@ -1,6 +1,4 @@
-
 # Module `Oxcaml.F_kind`
-
 
 ## Parameters
 
@@ -13,4 +11,5 @@ module X : S_kind
 ```ocaml
 kind_ functor_kind = value mod portable
 ```
+
 A kind declared in a module type.

@@ -15,6 +15,9 @@
   nested `open struct` (@KushagraGupta02, #1554)
 - Fix the parent pages of `--source-id` on Windows, which added an extra level to
   the sidebar (@algabis, #1555)
+- Markdown: separate blocks with exactly one blank line, so that lists, code
+  blocks, tables and consecutive paragraphs no longer run into what follows
+  them, and end pages with a newline (@davesnx, #1557)
 
 # 3.3.0
 

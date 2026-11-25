@@ -8,7 +8,6 @@ exported, so `u` shows how the type is expanded.
   $ odoc html-generate -o html a.odocl
   $ odoc markdown-generate -o markdown a.odocl
   $ cat markdown/A.md
-  
   # Module `A`
   
   ```ocaml

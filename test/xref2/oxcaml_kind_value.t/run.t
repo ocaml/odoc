@@ -48,57 +48,71 @@ default, so it is hidden. The later [value] on [t] is the abbreviation above,
 so it is rendered:
 
   $ cat md/M.md
-  
   # Module `M`
   
   ```ocaml
   kind_ value = value mod portable
   ```
+  
   ```ocaml
   type t_unannotated
   ```
+  
   ```ocaml
   val poly_unannotated : 'a. 'a -> 'a
   ```
+  
   ```ocaml
   type t : value
   ```
+  
   ```ocaml
   kind_ k
   ```
+  
   ```ocaml
   type u : k
   ```
+  
   ```ocaml
   module K : sig ... end
   ```
+  
   ```ocaml
   type v : K.k
   ```
+  
   ```ocaml
   type 'a w : immutable_data with 'a
   ```
+  
   ```ocaml
   type p : float64 & immediate
   ```
+  
   ```ocaml
   type m : immediate = int
   ```
+  
   ```ocaml
   type n : value mod portable = int
   ```
+  
   ```ocaml
   type unboxed_record = #{
     p : float#;
     q : int;
   }
   ```
+  
   ```ocaml
   module F (X : sig ... end) : sig ... end
   ```
+  
   ```ocaml
   type applied : F(K).k
   ```
+  
   ```ocaml
   type ('a, 'b) two_with : (immutable_data with 'a @@ many) with 'b @@ contended
   ```
@@ -131,57 +145,71 @@ inferred kind is not rendered since its definition is known. The with-bounds of
   $ odoc link m.odoc
   $ odoc markdown-generate -o md m.odocl
   $ cat md/M.md
-  
   # Module `M`
   
   ```ocaml
   kind_ value = value mod portable
   ```
+  
   ```ocaml
   type t_unannotated
   ```
+  
   ```ocaml
   val poly_unannotated : 'a -> 'a
   ```
+  
   ```ocaml
   type t : value mod portable
   ```
+  
   ```ocaml
   kind_ k
   ```
+  
   ```ocaml
   type u : k
   ```
+  
   ```ocaml
   module K : sig ... end
   ```
+  
   ```ocaml
   type v : K.k
   ```
+  
   ```ocaml
   type 'a w : immutable_data with 'a
   ```
+  
   ```ocaml
   type p : (float64 & value non_pointer) mod external_
   ```
+  
   ```ocaml
   type m : immediate = int
   ```
+  
   ```ocaml
   type n : immediate = int
   ```
+  
   ```ocaml
   type unboxed_record = #{
     p : float#;
     q : int;
   }
   ```
+  
   ```ocaml
   module F (X : sig ... end) : sig ... end
   ```
+  
   ```ocaml
   type applied : F(K).k
   ```
+  
   ```ocaml
   type ('a, 'b) two_with : (immutable_data with 'b @@ contended) with 'a @@ many
   ```

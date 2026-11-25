@@ -1,6 +1,4 @@
-
 # Module `Oxcaml.F_nested`
-
 
 ## Parameters
 
@@ -13,6 +11,7 @@ module X : S_kind
 ```ocaml
 kind_ abstract_kind
 ```
+
 An abstract kind.
 
 ```ocaml

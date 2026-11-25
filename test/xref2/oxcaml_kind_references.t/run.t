@@ -19,28 +19,32 @@ The references resolve to the declarations' anchors. The kind [k] and the type
 [k] have distinct anchors:
 
   $ cat md/A.md
-  
   # Module `A`
   
   ```ocaml
   kind_ k = value mod portable
   ```
+  
   A kind abbreviation.
   
   ```ocaml
   type k
   ```
+  
   A type with the same name as the kind.
   
   ```ocaml
   module M : sig ... end
   ```
+  
   ```ocaml
   module type S = sig ... end
   ```
+  
   ```ocaml
   type t
   ```
+  
   References:
   
   - [`k`](#kind-k) at the toplevel, distinct from [`k`](#type-k);
@@ -54,10 +58,10 @@ The references resolve to the declarations' anchors. The kind [k] and the type
 References from another unit:
 
   $ cat md/B.md
-  
   # Module `B`
   
   ```ocaml
   type t
   ```
+  
   [`A.k`](./A.md#kind-k) and [`A.M.mk`](./A-M.md#kind-mk) in another unit.

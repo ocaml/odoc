@@ -249,7 +249,6 @@ it away so the output is stable.
 The library parameters are reported as such:
 
   $ md a_param A_param
-  
   # Library parameter `A_param`
   
   The `A_param` library parameter.
@@ -257,25 +256,29 @@ The library parameters are reported as such:
   ```ocaml
   type t
   ```
+  
   Abstract elements.
   
   ```ocaml
   val name : string
   ```
+  
   ```ocaml
   val make : int -> t
   ```
+  
   ```ocaml
   val to_string : t -> string
   ```
+  
   ```ocaml
   module Sub : sig ... end
   ```
+  
   ```ocaml
   module type ORDER = sig ... end
   ```
   $ md b_param B_param
-  
   # Library parameter `B_param`
   
   The `B_param` library parameter.
@@ -283,15 +286,19 @@ The library parameters are reported as such:
   ```ocaml
   type u
   ```
+  
   ```ocaml
   val tag : u
   ```
+  
   ```ocaml
   val of_int : int -> u
   ```
+  
   ```ocaml
   val combine : u -> u -> u
   ```
+  
   ```ocaml
   val show : u -> string
   ```
@@ -300,7 +307,6 @@ The implementations show which parameter they implement, with a link to the
 parameter documentation:
 
   $ md a1 A1
-  
   # Module `A1`
   
   Implements the library parameter [`A_param`](./../a_param@HASH/A_param.md).
@@ -308,23 +314,27 @@ parameter documentation:
   ```ocaml
   type t = int
   ```
+  
   ```ocaml
   val name : string
   ```
+  
   ```ocaml
   val make : 'a -> 'a
   ```
+  
   ```ocaml
   val to_string : int -> string
   ```
+  
   ```ocaml
   module Sub : sig ... end
   ```
+  
   ```ocaml
   module type ORDER = sig ... end
   ```
   $ md a2 A2
-  
   # Module `A2`
   
   Implements the library parameter [`A_param`](./../a_param@HASH/A_param.md).
@@ -332,23 +342,27 @@ parameter documentation:
   ```ocaml
   type t = string
   ```
+  
   ```ocaml
   val name : string
   ```
+  
   ```ocaml
   val make : int -> string
   ```
+  
   ```ocaml
   val to_string : 'a -> 'a
   ```
+  
   ```ocaml
   module Sub : sig ... end
   ```
+  
   ```ocaml
   module type ORDER = sig ... end
   ```
   $ md b1 B1
-  
   # Module `B1`
   
   Implements the library parameter [`B_param`](./../b_param@HASH/B_param.md).
@@ -356,24 +370,26 @@ parameter documentation:
   ```ocaml
   type u = int
   ```
+  
   ```ocaml
   val tag : int
   ```
+  
   ```ocaml
   val of_int : 'a -> 'a
   ```
+  
   ```ocaml
   val combine : int -> int -> int
   ```
+  
   ```ocaml
   val show : int -> string
   ```
   $ md a_of_b A_of_b
-  
   # Module `A_of_b`
   
   Implements the library parameter [`A_param`](./../a_param@HASH/A_param.md).
-  
   
   ## Library parameters
   
@@ -386,18 +402,23 @@ parameter documentation:
   ```ocaml
   type t = B_param.u
   ```
+  
   ```ocaml
   val name : string
   ```
+  
   ```ocaml
   val make : int -> B_param.u
   ```
+  
   ```ocaml
   val to_string : B_param.u -> string
   ```
+  
   ```ocaml
   module Sub : sig ... end
   ```
+  
   ```ocaml
   module type ORDER = sig ... end
   ```
@@ -409,11 +430,9 @@ instance syntax as `Only_a[A_param:A1]` and `Both_ab[A_param:A1][B_param:B1]`
 rather than through the internal wrapper modules:
 
   $ md only_a Only_a
-  
   # Module `Only_a`
   
   Helpers built on top of the [`A_param`](./../a_param@HASH/A_param.md) parameter.
-  
   
   ## Library parameters
   
@@ -429,40 +448,47 @@ rather than through the internal wrapper modules:
     label : string;
   }
   ```
+  
   ```ocaml
   val wrap : A_param.t -> wrapped
   ```
+  
   ```ocaml
   val default : int -> wrapped
   ```
+  
   ```ocaml
   val show : wrapped -> string
   ```
+  
   ```ocaml
   module Alias = A_param.Sub
   ```
+  
   ```ocaml
   module Make (O : A_param.ORDER) : sig ... end
   ```
+  
   ```ocaml
   module type S = sig ... end
   ```
+  
   ```ocaml
   module Inner : sig ... end
   ```
+  
   ```ocaml
   val pick : (module A_param.ORDER with type o = 'a) -> 'a -> 'a -> 'a
   ```
   $ md both_ab Both_ab
-  
   # Module `Both_ab`
-  
   
   ## Library parameters
   
   ```ocaml
   parameter A_param
   ```
+  
   ```ocaml
   parameter B_param
   ```
@@ -475,72 +501,90 @@ rather than through the internal wrapper modules:
     b : B_param.u;
   }
   ```
+  
   ```ocaml
   val make : int -> combined
   ```
+  
   ```ocaml
   val demo_a1 : Only_a[A_param:A1].wrapped
   ```
+  
   ```ocaml
   val demo_a_of_b : Only_a[A_param:A_of_b].wrapped
   ```
+  
   ```ocaml
   module Nested = Only_a[A_param:A1].Inner
   ```
+  
   ```ocaml
   val nested : Only_a[A_param:A1].Inner.i
   ```
+  
   ```ocaml
   module type Sig = Only_a[A_param:A1].S
   ```
+  
   ```ocaml
   val packed : (module Only_a[A_param:A1].S) option
   ```
   $ md final Final
-  
   # Module `Final`
   
   ```ocaml
   val x : Both_ab[A_param:A1][B_param:B1].combined
   ```
+  
   ```ocaml
   val y : Both_ab[A_param:A2][B_param:B1].combined
   ```
+  
   ```ocaml
   val combos : 
     Both_ab[A_param:A1][B_param:B1].combined
     * Both_ab[A_param:A2][B_param:B1].combined
   ```
+  
   ```ocaml
   type combined = Both_ab[A_param:A1][B_param:B1].combined = {
     a : A1.t;
     b : B1.u;
   }
   ```
+  
   ```ocaml
   val make : int -> combined
   ```
+  
   ```ocaml
   val demo_a1 : Only_a[A_param:A1].wrapped
   ```
+  
   ```ocaml
   val demo_a_of_b : Only_a[A_param:A_of_b].wrapped
   ```
+  
   ```ocaml
   module Nested = Both_ab[A_param:A1][B_param:B1].Nested
   ```
+  
   ```ocaml
   val nested : Only_a[A_param:A1].Inner.i
   ```
+  
   ```ocaml
   module type Sig = Both_ab[A_param:A1][B_param:B1].Sig
   ```
+  
   ```ocaml
   val packed : (module Only_a[A_param:A1].S) option
   ```
+  
   ```ocaml
   val documented : int
   ```
+  
   See `Both_a1_b1.combined` and `Both_a1_b1.make`.
 
 Checking the resolved links:
