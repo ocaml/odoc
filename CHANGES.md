@@ -7,6 +7,8 @@
 ### Fixed
 - Markdown: code spans whose content contains backticks, such as `` `Partial
   ``, use a longer delimiter instead of breaking (@davesnx, #1550)
+- Markdown: render links to an anchor on the current page as `#anchor` instead
+  of `./#anchor`, as the HTML backend does (@davesnx, #1553)
 
 # 3.3.0
 
