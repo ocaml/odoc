@@ -9,6 +9,8 @@
   ``, use a longer delimiter instead of breaking (@davesnx, #1550)
 - Markdown: render links to an anchor on the current page as `#anchor` instead
   of `./#anchor`, as the HTML backend does (@davesnx, #1553)
+- Markdown: escape characters that could start a block, such as `+` or `-`,
+  only at the start of a line (@davesnx, #1556)
 
 # 3.3.0
 
@@ -50,8 +52,6 @@
   resolution (@jonludlam, #1487)
 
 ### Fixed
-- Require tyxml >= 5.0.0 in `odoc.opam`: the HTML backend renders strikethrough
-  text with `Html.s`, which older tyxml versions lack (@andretorresdg)
 - `odoc compile` and `odoc link` look up a unit that an identifier names by
   that identifier. They look it up by name only if no single file holds it.
   This removes repeated "Ambiguous lookup" warnings (@jonludlam, #1511)
