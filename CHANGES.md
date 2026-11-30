@@ -19,6 +19,8 @@
 - Allow to break link into multiple lines (@Tim-ats-d, #1439)
 - Support for atomic annotation (@ElectreAAS, #1496)
 - Support for OxCaml parameterized libraries (@art-w, #1464)
+- `odoc count-occurrences`: add `--file-list` to pass a file listing `.odocl`
+  files to count in addition to directory arguments (@jonludlam, #1537)
 - `{!modules: ...}` lists accept path references such as
   `{!modules: /lib/Module}` (@jonludlam, #1503)
 - Support for strikethrough text (@Leonidas-from-XIV, #1515)

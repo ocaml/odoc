@@ -24,16 +24,6 @@ let fold_dirs ~dirs ~f ~init =
            acc dir)
        (Ok init)
 
-let count ~dst ~warnings_options:_ directories include_hidden =
-  let htbl = Odoc_occurrences.Table.v () in
-  let f () (unit : Odoc_model.Lang.Implementation.t) =
-    Odoc_occurrences.of_impl ~include_hidden unit htbl
-  in
-  fold_dirs ~dirs:directories ~f ~init:() >>= fun () ->
-  Fs.Directory.mkdir_p (Fs.File.dirname dst);
-  Io_utils.marshal (Fs.File.to_string dst) htbl;
-  Ok ()
-
 let parse_input_file input =
   let is_sep = function '\n' | '\r' -> true | _ -> false in
   Fs.File.read input >>= fun content ->
@@ -49,6 +39,26 @@ let parse_input_files input =
       parse_input_file file >>= fun files -> Ok (files :: acc))
     (Ok []) input
   >>= fun files -> Ok (List.concat files)
+
+(* The files listed in [file_list] are counted as well as those found in
+   [directories], so that a caller can count some units without those that
+   share their directory. *)
+let count ~dst ~warnings_options:_ directories file_list include_hidden =
+  let htbl = Odoc_occurrences.Table.v () in
+  let f () (unit : Odoc_model.Lang.Implementation.t) =
+    Odoc_occurrences.of_impl ~include_hidden unit htbl
+  in
+  fold_dirs ~dirs:directories ~f ~init:() >>= fun () ->
+  parse_input_files file_list >>= fun files ->
+  List.fold_left
+    (fun acc file ->
+      acc >>= fun () ->
+      handle_file file ~f:(f ()) >>= fun _ -> Ok ())
+    (Ok ()) files
+  >>= fun () ->
+  Fs.Directory.mkdir_p (Fs.File.dirname dst);
+  Io_utils.marshal (Fs.File.to_string dst) htbl;
+  Ok ()
 
 let read_occurrences file : Odoc_occurrences.Table.t =
   Io_utils.unmarshal (Fpath.to_string file)
