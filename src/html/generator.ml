@@ -154,6 +154,9 @@ and inline ~config ?(emph_level = 0) ~resolve (l : Inline.t) :
         internallink ~config ~emph_level ~resolve ~a t content tooltip
     | Source c -> source (inline ~config ~emph_level ~resolve) ~a c
     | Math s -> [ inline_math s ]
+    | Footnote _ ->
+        (* TODO handle footnotes *)
+        []
     | Raw_markup r -> raw_markup r
   in
   List.concat_map one l
@@ -175,6 +178,9 @@ and inline_nolink ?(emph_level = 0) (l : Inline.t) :
     | Link _ -> assert false
     | Source c -> source (inline_nolink ~emph_level) ~a c
     | Math s -> [ inline_math s ]
+    | Footnote _ ->
+        (* TODO generate footnote *)
+        []
     | Raw_markup r -> raw_markup r
   in
   List.concat_map one l

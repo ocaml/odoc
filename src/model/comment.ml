@@ -20,6 +20,7 @@ type leaf_inline_element =
   | `Word of string
   | `Code_span of string
   | `Math_span of string
+  | `Footnote of string
   | `Raw_markup of raw_markup_target * string ]
 
 type non_link_inline_element =
@@ -156,6 +157,7 @@ let to_string (l : link_content) =
     | `Code_span s -> s
     | `Word w -> w
     | `Math_span m -> m
+    | `Footnote f -> f
     | `Space s -> s
     | `Styled (_, is) -> s_of_is is
     | `Raw_markup (_, r) -> r

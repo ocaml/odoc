@@ -236,7 +236,7 @@ let rec comment_inline_element_needs_resolving (x : Comment.inline_element) =
         (fun e -> comment_inline_element_needs_resolving e.Location_.value)
         xs
   | `Space _ | `Word _ | `Code_span _ | `Math_span _ | `Raw_markup _ | `Link _
-    ->
+  | `Footnote _ ->
       false
 
 let rec comment_nestable_block_element_needs_resolving
