@@ -10,6 +10,16 @@ odoc_driver <pkg>
 ]}
 
 The output will appear in the directory `_html` by default.
+{2 Using odoc_driver with Dune}
+
+If you are working on a package in a Dune project, you can run [odoc_driver] using [dune exec] instead of installing the package in your opam switch:
+
+{@sh[
+dune exec -- odoc_driver \<pkg>
+]}
+
+This allows [odoc_driver] to discover packages from Dune's install tree, without requiring them to be installed in the opam switch.
+
 
 {1 Introduction}
 
