@@ -130,7 +130,7 @@ inferred kind is not rendered since its definition is known. The with-bounds of
   # Module `M`
   
   ```ocaml
-  kind_ value
+  kind_ value = value mod portable
   ```
   ```ocaml
   type t_unannotated
