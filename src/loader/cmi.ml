@@ -1267,41 +1267,45 @@ let read_class_constraints env params =
          Constraint { Constraint.left; right; doc = empty_doc env })
 
 #if defined OXCAML
-let read_jkind_of_types env (jkind : _ Types.jkind) =
+let read_jkind_const : type l r. env -> (l * r) Jkind.Const.t -> Odoc_model.Lang.Kind.t =
+ fun env const ->
   let open Kind in
+  let desc = const in
+  let rec conv = function
+    | Outcometree.Ojkind_const_default -> Default
+    | Ojkind_const_abbreviation (name, []) -> Abbreviation name
+    | Ojkind_const_abbreviation (name, axes) ->
+        Abbreviation (String.concat " " (name :: axes))
+    | Ojkind_const_mod (Some k, modes) -> Mod (conv k, modes)
+    | Ojkind_const_mod (None, modes) -> Mod (Default, modes)
+    | Ojkind_const_product ks -> Product (List.map conv ks)
+    | Ojkind_const_kind_of _ -> invalid_arg "unexpected kind of"
+    | Ojkind_const_with _ -> invalid_arg "kind with nested bound"
+  in
+  let rec conv_with = function
+    | Outcometree.Ojkind_const_with (k, _, modalities) -> (
+        let with_bounds, k = conv_with k in
+        match Seq.uncons with_bounds with
+        | None -> invalid_arg "kind expected with bound"
+        | Some ((ty, _), with_bounds) ->
+            with_bounds, With (k, read_type_expr env ty, modalities))
+    | out_jkind_const ->
+        let with_bounds =
+          match desc.with_bounds with
+          | No_with_bounds -> Seq.empty
+          | With_bounds tys -> With_bounds_types.to_seq tys
+        in
+        with_bounds, conv out_jkind_const
+  in
+  let with_bounds, kind = conv_with (Jkind.Const.to_out_jkind_const ocaml_empty_env const) in
+  assert (Seq.is_empty with_bounds);
+  kind
+
+let read_jkind_of_types env (jkind : _ Types.jkind) =
   let desc = Jkind.get jkind in
   match Jkind.Desc.get_const desc with
-  | None -> Default
-  | Some const ->
-      let rec conv = function
-        | Outcometree.Ojkind_const_default -> Default
-        | Ojkind_const_abbreviation (name, []) -> Abbreviation name
-        | Ojkind_const_abbreviation (name, axes) ->
-            Abbreviation (String.concat " " (name :: axes))
-        | Ojkind_const_mod (Some k, modes) -> Mod (conv k, modes)
-        | Ojkind_const_mod (None, modes) -> Mod (Default, modes)
-        | Ojkind_const_product ks -> Product (List.map conv ks)
-        | Ojkind_const_kind_of _ -> invalid_arg "unexpected kind of"
-        | Ojkind_const_with _ -> invalid_arg "kind with nested bound"
-      in
-      let rec conv_with = function
-        | Outcometree.Ojkind_const_with (k, _, modalities) -> (
-            let with_bounds, k = conv_with k in
-            match Seq.uncons with_bounds with
-            | None -> invalid_arg "kind expected with bound"
-            | Some ((ty, _), with_bounds) ->
-                with_bounds, With (k, read_type_expr env ty, modalities))
-        | out_jkind_const ->
-            let with_bounds =
-              match desc.with_bounds with
-              | No_with_bounds -> Seq.empty
-              | With_bounds tys -> With_bounds_types.to_seq tys
-            in
-            with_bounds, conv out_jkind_const
-      in
-      let with_bounds, kind = conv_with (Jkind.Const.to_out_jkind_const ocaml_empty_env const) in
-      assert (Seq.is_empty with_bounds);
-      kind
+  | None -> Kind.Default
+  | Some const -> read_jkind_const env const
 #endif
 
 let read_type_declaration env parent id decl =
@@ -1645,11 +1649,8 @@ and read_kind_abbreviation_from_types env parent id (jkd : Types.jkind_declarati
     Doc_attr.attached_no_tag ~warnings_tag:env.warnings_tag container
       jkd.jkind_attributes
   in
-  (* TODO: [jkd.jkind_manifest] holds the manifest in normalised typed form,
-     so rendering it would print the expansion rather than the source. Until
-     that is converted, a concrete abbreviation read from a [.cmi] is
-     indistinguishable from an abstract one. *)
-  { id = identifier; source_loc; doc; manifest = None }
+  let manifest = Option.map (read_jkind_const env) jkd.jkind_manifest in
+  { id = identifier; source_loc; doc; manifest }
 #endif
 
 and read_signature_noenv env parent (items : Odoc_model.Compat.signature) =
