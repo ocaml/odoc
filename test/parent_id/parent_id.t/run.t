@@ -6,6 +6,89 @@
   $ odoc compile --output-dir _odoc/ --parent-id pkg index.mld
   $ odoc compile --output-dir _odoc/ --parent-id pkg/libname unit.cmt
 
+Passing -o overrides the output path computed from --parent-id and
+--output-dir. The parent id is still used for the identifier:
+
+  $ odoc compile --output-dir _odoc/ --parent-id pkg -o custom/page-renamed.odoc file.mld
+  $ ls custom
+  page-renamed.odoc
+  $ odoc_print custom/page-renamed.odoc | jq ".name"
+  {
+    "`LeafPage": [
+      {
+        "Some": {
+          "`Page": [
+            "None",
+            "pkg"
+          ]
+        }
+      },
+      "renamed"
+    ]
+  }
+
+--output-dir is not required when -o is passed. The module's identifier
+should still be [Unit] below [pkg/libname]; any other parent would be wrong:
+
+  $ odoc compile --parent-id pkg/libname -o custom/unit.odoc unit.cmt
+  $ ls custom
+  page-renamed.odoc
+  unit.odoc
+  $ odoc_print custom/unit.odoc | jq -c ".id"
+  {"`Root":[{"Some":{"`Page":[{"Some":{"`Page":["None","pkg"]}},"libname"]}},"Unit"]}
+
+compile-impl also honours -o, writing to the given path instead of the one
+computed from --parent-id and --output-dir. An implementation's identifier
+is its source page, so it should be [unit.ml] below [pkg/src], from
+--source-id; a page named after the -o file would be wrong:
+
+  $ odoc compile-impl --parent-id pkg/libname --source-id pkg/src/unit.ml -o custom/impl-unit.odoc unit.cmt
+  $ ls custom
+  impl-unit.odoc
+  page-renamed.odoc
+  unit.odoc
+  $ odoc_print custom/impl-unit.odoc | jq -c ".id"
+  {"Some":{"`SourcePage":[{"`Page":[{"Some":{"`Page":["None","pkg"]}},"src"]},"unit.ml"]}}
+
+An implementation's .odoc file is saved with the prefix [impl-]. So
+compile-impl should reject a name given with -o that lacks it, as the file
+would not be where -o says:
+
+  $ odoc compile-impl --parent-id pkg/libname --source-id pkg/src/unit.ml -o custom/unit-impl.odoc unit.cmt
+  ERROR: the name of the .odoc file produced from a .cmt must start with 'impl-'
+  [1]
+  $ ls custom
+  impl-unit.odoc
+  page-renamed.odoc
+  unit.odoc
+
+compile-asset also takes -o:
+
+  $ odoc compile-asset --parent-id pkg --name img.png -o custom/asset-img.png.odoc
+  $ ls custom
+  asset-img.png.odoc
+  impl-unit.odoc
+  page-renamed.odoc
+  unit.odoc
+
+An asset's .odoc file is saved with the prefix [asset-], so compile-asset
+should reject a -o filename that lacks it:
+
+  $ odoc compile-asset --parent-id pkg --name img.png -o custom/img.odoc
+  ERROR: the name of the .odoc file produced for an asset must start with 'asset-'
+  [1]
+  $ ls custom
+  asset-img.png.odoc
+  impl-unit.odoc
+  page-renamed.odoc
+  unit.odoc
+
+Either -o or --output-dir must be passed with --parent-id:
+
+  $ odoc compile --parent-id pkg file.mld
+  --output-dir or -o is required when passing --parent-id.
+  [2]
+
   $ odoc link _odoc/pkg/page-file.odoc 2>&1 >/dev/null | grep 'Failure'
   [1]
   $ odoc link -P pkg:_odoc/pkg/ _odoc/pkg/page-file.odoc
