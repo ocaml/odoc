@@ -32,6 +32,9 @@
 - Cache Shape_reduce functor instantiation per environment during source resolution (@jonludlam, #1487)
 
 ### Fixed
+- Require tyxml >= 5.0.0 in `odoc.opam`: the HTML backend renders
+  strikethrough text with `Html.s`, which older tyxml versions lack
+  (@andretorresdg)
 - `odoc compile` and `odoc link` look up a unit that an identifier names by
   that identifier. They look it up by name only if no single file holds it.
   This removes repeated "Ambiguous lookup" warnings (@jonludlam, #1511)
