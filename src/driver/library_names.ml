@@ -9,7 +9,7 @@ open Bos
     it seems this step is now skipped.
 
     This code assumes that the META file lists for every library an archive
-    [archive_name], and that for this cma archive exists a corresponsing
+    [archive_name], and that for this cma archive exists a corresponding
     [archive_name].ocamlobjinfo file. *)
 
 type library = {

@@ -128,7 +128,7 @@ let warnings t = t.warnings
 let ast t = t.ast
 
 (** [deindent ~what input ~start_offset s] "deindents" [s] by an offset computed
-    from [start_offset] and [input], corresponding to the begining of a code
+    from [start_offset] and [input], corresponding to the beginning of a code
     block or verbatim. If that is not possible (eg there is a non-whitespace
     line starting with less than [offset] whitespaces), it unindents as much as
     possible and raises a warning. *)

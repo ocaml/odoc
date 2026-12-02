@@ -42,7 +42,7 @@ val map : ('a -> 'b) -> 'a with_location -> 'b with_location
 (** Map over a located value without changing its location *)
 
 val same : _ with_location -> 'b -> 'b with_location
-(** [same x y] retuns the value y wrapped in a {!with_location} whose location
+(** [same x y] returns the value y wrapped in a {!with_location} whose location
     is that of [x] *)
 
 val spans_multiple_lines : _ with_location -> bool

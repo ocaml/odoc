@@ -255,7 +255,7 @@ let compute_produced_cmd cmd =
     ("files produced by 'odoc " ^ cmd ^ "'")
     sizes
 
-(** Analyze the size of files outputed to the given directory. *)
+(** Analyze the size of files output to the given directory. *)
 let compute_produced_tree cmd dir =
   let acc_file_sizes path acc =
     match Bos.OS.Path.stat path with

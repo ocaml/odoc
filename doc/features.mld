@@ -340,7 +340,7 @@ simply as
 module M : sig ... end
 ]}
 
-with the type substitution dropped. This is because the simple signature's type substitition
+with the type substitution dropped. This is because the simple signature's type substitution
 isn't useful for the reader. The link [t] would
 have no destination. This example is rendered {{!Odoc_examples.Expansion.TypeSubstitution}here}.
 

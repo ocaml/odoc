@@ -276,8 +276,8 @@ module Labels : sig
   val disambiguate_page : enter_subpages:bool -> Page.t -> Page.t
   (** Colliding labels are allowed in the model but don't make sense in
       generators because we need to link to everything (eg. the TOC).
-      Post-process the doctree, add a "_N" suffix to dupplicates, the first
-      occurence is unchanged. Iterate through subpages. *)
+      Post-process the doctree, add a "_N" suffix to duplicates, the first
+      occurrence is unchanged. Iterate through subpages. *)
 end = struct
   module StringMap = Map.Make (String)
 
@@ -318,7 +318,7 @@ end
 module PageTitle : sig
   val render_title : ?source_anchor:Url.t -> Page.t -> Item.t list * Item.t list
   (** Also returns the "new" preamble, since in the case of pages, the title may
-      be extracted from the preamle *)
+      be extracted from the preamble *)
 
   val render_src_title : Source_page.t -> Item.t list
 end = struct

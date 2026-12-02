@@ -160,7 +160,7 @@ module Db = struct
     in
 
     (* Compute the mapping between full path of an archive to the
-       name of the libary *)
+       name of the library *)
     let libname_of_archive =
       List.fold_left
         (fun map (lib, dir, archives) ->

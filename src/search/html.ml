@@ -9,7 +9,7 @@ let url { Entry.id; kind; doc = _ } =
   let stop_before =
     (* Some module/module types/... might not have an expansion, so we need to
        be careful and set [stop_before] to [true] for those kind of search
-       entries, to avoid linking to an inexistant page.
+       entries, to avoid linking to a nonexistent page.
 
        Docstring do not have an ID in the model, and use the ID from the parent
        signature in search entries. Therefore, links to doc comments need

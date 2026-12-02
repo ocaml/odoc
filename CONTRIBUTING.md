@@ -80,7 +80,7 @@ You can then open `_coverage/index.html` and see the coverage of the code you’
 
 `odoc` is tested by [OCaml-CI](https://ci.ocamllabs.io/) and by GitHub workflows. One of these also does a coverage build, so we have up-to-date coverage stats on [Coveralls](https://coveralls.io/github/ocaml/odoc).
 
-The tests cover esy and opam builds on Windows, macOS, and Linux. The Linux tests cover all supported versions of OCaml. We strive to retain compatibility back as far as we can (currently 4.02) which is important for supporting [ocaml.org/docs](https://ocaml.org/docs/).
+The tests cover opam builds on Windows, macOS, and Linux. The Linux tests cover all supported versions of OCaml. We strive to retain compatibility back as far as we can (currently 4.08, see `odoc.opam`) which is important for supporting [ocaml.org/docs](https://ocaml.org/docs/).
 
 ## API Reference
 

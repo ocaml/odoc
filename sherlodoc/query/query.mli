@@ -25,7 +25,7 @@ module Make (Io : IO) : sig
         and is only set to [false] for debugging purposes.
 
       - [query] is the query string whose shape is a list of space-separated
-        words, followed by an optionnal [: ...] type annotation that filters the
+        words, followed by an optional [: ...] type annotation that filters the
         results by type. The type annotation accepts [_] as a wildcard : [: string
       -> _] will return entries that take a [string] as argument, but returns
         anything.
