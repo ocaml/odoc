@@ -107,16 +107,27 @@ let make_test_case case_name =
 let read_test_cases () =
   read_files_from_dir test_cases_dir |> List.map make_test_case |> List.concat
 
+type backends = Html | Latex | Man | Markdown
+
+let backend_to_rule = function
+  | Html -> (html_target_rule, Fpath.v "html", Some "--flat")
+  | Latex -> (latex_target_rule, Fpath.v "latex", None)
+  | Man -> (man_target_rule, Fpath.v "man", None)
+  | Markdown -> (markdown_target_rule, Fpath.v "markdown", None)
+
+(** A list of tests that only need to be rendered on some backends. *)
+let exceptions : (string * backends list) list = []
+
 let () =
-  let cases = read_test_cases () in
-  let stanzas =
-    Gen_rules_lib.gen_rule
-      [
-        (html_target_rule, Fpath.v "html", Some "--flat");
-        (latex_target_rule, Fpath.v "latex", None);
-        (man_target_rule, Fpath.v "man", None);
-        (markdown_target_rule, Fpath.v "markdown", None);
-      ]
-      cases
+  let cases =
+    read_test_cases ()
+    |> List.map (fun case ->
+        let case_name = Fpath.basename case.Gen_rules_lib.input in
+        let backends =
+          List.assoc_opt case_name exceptions
+          |> Option.value ~default:[ Html; Latex; Man; Markdown ]
+        in
+        (case, List.map backend_to_rule backends))
   in
+  let stanzas = Gen_rules_lib.gen_rule cases in
   List.iter (Sexplib0.Sexp.pp Format.std_formatter) stanzas
