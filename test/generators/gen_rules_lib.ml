@@ -172,13 +172,11 @@ let gen_backend_rule enabledif backend_target_rules path =
     backend_target_rules
   |> List.flatten
 
-let gen_rule backend_target_rules test_cases =
+let gen_rule input =
   List.concat
     [
-      List.(concat (map gen_rule_for_source_file test_cases));
-      List.map
-        (fun case ->
-          gen_backend_rule case.enabledif backend_target_rules case.odocl)
-        test_cases
-      |> List.flatten;
+      List.concat_map (fun (case, _) -> gen_rule_for_source_file case) input;
+      List.concat_map
+        (fun (case, stuff) -> gen_backend_rule case.enabledif stuff case.odocl)
+        input;
     ]
