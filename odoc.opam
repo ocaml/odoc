@@ -46,7 +46,7 @@ depends: [
   "dune" {>= "3.21.0"}
   "fpath" {>= "0.7.3"}
   "ocaml" {>= "4.08.0" & < "5.7"}
-  "tyxml" {>= "4.4.0"}
+  "tyxml" {>= "5.0.0"}
   "fmt"
   "crunch" {>= "3.3.0"}
   "ocamlfind" {>= "1.9.8" & with-test}
