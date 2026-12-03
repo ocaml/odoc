@@ -36,10 +36,10 @@
     an [Out_channel.t].
 
     There is however a complication. If the user queries for [int -> int -> string],
-    then the polarities will be [-int], [-int] and [+string]. An entry of type [int
-tring] would be included in the intersection of these polarities. But the
-    user explicitely asked for two integers to be consumed. To fix this issue, we
-    track the number of occurences of each polarity.
+    then the polarities will be [-int], [-int] and [+string]. An entry of type
+    [int -> string] would be included in the intersection of these polarities. But the
+    user explicitly asked for two integers to be consumed. To fix this issue, we
+    track the number of occurrences of each polarity.
 
     The polarities for [int -> int -> string], become [(-int, 2)] and [(+string, 1)]
     and allows us to filter entries according to this information.
@@ -60,7 +60,7 @@ end
 type t = string * int * Sign.t
 (** The search database is a suffix tree structure, implemented in
     {!Suffix_tree}. It is a solely text-based datastructure. Therefore, we need
-    a text represention for the polarities.
+    a text representation for the polarities.
 
     The polarity [+t] is represented by ["+t"], and the polarity [-t] is
     represented by ["-t"].
@@ -69,7 +69,7 @@ type t = string * int * Sign.t
     ["+float"], but ["flo+"] is not a prefix nor a suffix of ["float+"]. This
     allows to answer incomplete queries.
 
-    The integer represents the occurences of the polarity, as explained in the
+    The integer represents the occurrences of the polarity, as explained in the
     toplevel documentation of the module. *)
 
 val of_typ : any_is_poly:bool -> Typexpr.t -> t Seq.t

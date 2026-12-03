@@ -1615,7 +1615,7 @@ module Occurrences = struct
       in
       let input =
         let doc =
-          "Directories to recursively traverse, agregating occurrences from \
+          "Directories to recursively traverse, aggregating occurrences from \
            $(i,impl-*.odocl) files. Can be present several times."
         in
         Arg.(

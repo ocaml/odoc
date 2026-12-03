@@ -33,7 +33,7 @@ What follows applies mostly to the first of these.
 {2 Documentation errors}
 
 [odoc_driver] will report errors that it discovers while generating documentation. In order that these
-errors can be fixed easily, it will ony report errors that are found within the packages that are selected
+errors can be fixed easily, it will only report errors that are found within the packages that are selected
 on the command line, as opposed to those found in dependency packages. The errors will be reported on
 completion of the run. For example:
 

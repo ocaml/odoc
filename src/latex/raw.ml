@@ -1,6 +1,6 @@
 (** Raw latex primitives:
     - macro definitions
-    - env defitions
+    - env definitions
     - text escaping *)
 
 type pr = Format.formatter -> unit

@@ -76,7 +76,7 @@ let packages ~dirs ~extra_paths ~remap ~indices_style (pkgs : Packages.t list) :
           | Some path -> Some (dash_p pkgname path))
         packages
     in
-    (* Add all liraries from added packages *)
+    (* Add all libraries from added packages *)
     let libraries_from_pkgs =
       List.filter_map
         (fun pkgname -> Util.StringMap.find_opt pkgname libs_of_pkg)

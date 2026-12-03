@@ -18,7 +18,7 @@ val of_strings :
 (** [of_string] generates the html of an entry using strings associated to the
     relevant parts of the entry. If the strings have the correct values, it will
     return the same HTML as {!Odoc_search.Html.of_entry}. Correct values are
-    given by {!Odoc_search.Html}, and for kinds, bellow. *)
+    given by {!Odoc_search.Html}, and for kinds, below. *)
 
 val kind_doc : string
 (** Kinds *)

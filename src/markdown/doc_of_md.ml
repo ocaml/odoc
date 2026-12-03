@@ -605,7 +605,7 @@ let rec block_to_ast ~locator defs acc b : ast_acc =
   | Block.Blocks (bs, _) ->
       List.fold_left (block_to_ast ~locator defs) acc (List.rev bs)
   | b ->
-      (* We can't go directy with acc because of nestable typing. *)
+      (* We can't go directly with acc because of nestable typing. *)
       let bs, ws = acc in
       let bs', ws = block_to_nestable_block_elements ~locator defs ([], ws) b in
       (List.rev_append (List.rev (bs' :> Ast.t)) bs, ws)

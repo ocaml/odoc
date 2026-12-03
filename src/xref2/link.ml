@@ -53,7 +53,7 @@ let ambiguous_label_warning label_name labels =
     Location_.pp_span_start fmt x.Component.Label.location
   in
   Lookup_failures.report_warning
-    "@[<2>Label '%s' is ambiguous. The other occurences are:@ %a@]" label_name
+    "@[<2>Label '%s' is ambiguous. The other occurrences are:@ %a@]" label_name
     (Format.pp_print_list ~pp_sep:Format.pp_force_newline pp_label_loc)
     labels
 

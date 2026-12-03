@@ -177,7 +177,7 @@ let emit_verbatim input start_offset buffer =
 let emit_code_block ~start_offset content_offset input metadata delim terminator
     c has_results =
   let c = Buffer.contents c in
-  (* We first handle the case wehere there is no line at the beginning, then
+  (* We first handle the case where there is no line at the beginning, then
      remove trailing, leading lines and deindent *)
   let c =
     with_location_adjustments ~adjust_end_by:terminator

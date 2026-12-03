@@ -1,7 +1,7 @@
 (** Typed names for paths, identifiers, references and fragments.
 
     This module contains a module per type of named object in our internal
-    representation of the langage, each containing an opaque type [t]. This
+    representation of the language, each containing an opaque type [t]. This
     allows us to ensure that, for example, we never mistake a module name for a
     module type name. *)
 
