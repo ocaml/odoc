@@ -116,7 +116,8 @@ let backend_to_rule = function
   | Markdown -> (markdown_target_rule, Fpath.v "markdown", None)
 
 (** A list of tests that only need to be rendered on some backends. *)
-let exceptions : (string * backends list) list = []
+let exceptions : (string * backends list) list =
+  [ ("line_starting_with_dot.mli", [ Man ]) ]
 
 let () =
   let cases =
