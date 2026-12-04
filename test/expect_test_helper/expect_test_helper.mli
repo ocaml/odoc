@@ -81,11 +81,11 @@
     [expected/<old_name>.expected]; then [dune build --auto-promote] updates
     [dune.inc]. *)
 
-val print : input:string -> output:string -> unit
+val print : description:string option -> input:string -> output:string -> unit
 (** [print ~input ~output] frames a pair of strings with [--- input ---] /
     [--- output ---] headers and trailing newlines, writing to stdout. *)
 
-val expect : input:string -> (Format.formatter -> unit) -> unit
+val expect : description:string option -> input:string -> (Format.formatter -> unit) -> unit
 (** [expect ~input format_output] is like {!print}, but the output is produced
     by a [Format.formatter -> unit] callback. Useful when the serializer writes
     through {!Format}. *)
