@@ -401,30 +401,6 @@
   (>= %{ocaml_version} 4.09)))
 
 (rule
- (target line_starting_with_dot.cmti)
- (package odoc)
- (action
-  (run
-   ocamlc
-   -c
-   -bin-annot
-   -o
-   %{target}
-   %{dep:cases/line_starting_with_dot.mli})))
-
-(rule
- (target line_starting_with_dot.odoc)
- (package odoc)
- (action
-  (run odoc compile -o %{target} %{dep:line_starting_with_dot.cmti})))
-
-(rule
- (target line_starting_with_dot.odocl)
- (package odoc)
- (action
-  (run odoc link -o %{target} %{dep:line_starting_with_dot.odoc})))
-
-(rule
  (target markup.cmti)
  (package odoc)
  (action
@@ -4644,41 +4620,6 @@
    (diff labels.targets labels.targets.gen))
   (enabled_if
    (>= %{ocaml_version} 4.09))))
-
-(subdir
- man
- (rule
-  (targets Line_starting_with_dot.3o.gen)
-  (package odoc)
-  (action
-   (run
-    odoc
-    man-generate
-    -o
-    .
-    --extra-suffix
-    gen
-    %{dep:../line_starting_with_dot.odocl})))
- (rule
-  (alias runtest)
-  (package odoc)
-  (action
-   (diff Line_starting_with_dot.3o Line_starting_with_dot.3o.gen))))
-
-(subdir
- man
- (rule
-  (target line_starting_with_dot.targets.gen)
-  (package odoc)
-  (action
-   (with-outputs-to
-    line_starting_with_dot.targets.gen
-    (run odoc man-targets -o . %{dep:../line_starting_with_dot.odocl}))))
- (rule
-  (alias runtest)
-  (package odoc)
-  (action
-   (diff line_starting_with_dot.targets line_starting_with_dot.targets.gen))))
 
 (subdir
  html
