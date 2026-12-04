@@ -81,14 +81,22 @@
     [expected/<old_name>.expected]; then [dune build --auto-promote] updates
     [dune.inc]. *)
 
-val print : input:string -> output:string -> unit
-(** [print ~input ~output] frames a pair of strings with [--- input ---] /
-    [--- output ---] headers and trailing newlines, writing to stdout. *)
+val print : description:string option -> input:string -> output:string -> unit
+(** [print ~description ~input ~output] frames a pair of strings with
+    [--- input ---] / [--- output ---] headers and trailing newlines, writing to
+    stdout.
 
-val expect : input:string -> (Format.formatter -> unit) -> unit
-(** [expect ~input format_output] is like {!print}, but the output is produced
-    by a [Format.formatter -> unit] callback. Useful when the serializer writes
-    through {!Format}. *)
+    If a [description] is provided the blocks are prefixed with a
+    [--- description ---] block. *)
+
+val expect :
+  description:string option ->
+  input:string ->
+  (Format.formatter -> unit) ->
+  unit
+(** [expect ~description ~input format_output] is like {!print}, but the output
+    is produced by a [Format.formatter -> unit] callback. Useful when the
+    serializer writes through {!Format}. *)
 
 val lexing_position :
   ?filename:string -> ?line:int -> ?column:int -> unit -> Lexing.position

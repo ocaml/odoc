@@ -32,6 +32,8 @@ foo}
     (paragraph
      (((f.ml (1 0) (2 5)) (subscript (((f.ml (2 1) (2 4)) (word foo))))))))))
  (warnings ()))
+--- description ---
+No whitespace
 --- input ---
 {_foo}
 --- output ---

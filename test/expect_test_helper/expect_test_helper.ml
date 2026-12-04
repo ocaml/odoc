@@ -1,6 +1,12 @@
 let ends_with_newline s = String.length s > 0 && s.[String.length s - 1] = '\n'
 
-let print_to oc ~input ~output =
+let print_to ~description oc ~input ~output =
+  (match description with
+  | Some description ->
+      output_string oc "--- description ---\n";
+      output_string oc description;
+      output_char oc '\n'
+  | None -> ());
   output_string oc "--- input ---\n";
   output_string oc input;
   if not (ends_with_newline input) then output_char oc '\n';
@@ -8,14 +14,15 @@ let print_to oc ~input ~output =
   output_string oc output;
   if not (ends_with_newline output) then output_char oc '\n'
 
-let print ~input ~output = print_to stdout ~input ~output
+let print ~description ~input ~output =
+  print_to ~description stdout ~input ~output
 
-let expect ~input format_output =
+let expect ~description ~input format_output =
   let buf = Buffer.create 256 in
   let fmt = Format.formatter_of_buffer buf in
   format_output fmt;
   Format.pp_print_flush fmt ();
-  print ~input ~output:(Buffer.contents buf)
+  print ~description ~input ~output:(Buffer.contents buf)
 
 let lexing_position ?(filename = "f.ml") ?(line = 1) ?(column = 0) () =
   {
