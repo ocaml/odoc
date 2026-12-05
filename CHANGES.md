@@ -54,6 +54,8 @@
 - Fix includes being re-expanded in dependent modules, which could lose type
   equations; also makes `.odoc` files smaller, particularly on OxCaml (@jonludlam, #1481)
 - Fix OxCaml unboxed records in cmi (@art-w, #1523)
+- HTML: verbatim blocks wrap long lines like code blocks, instead of widening
+  the whole page (@Catalyst-733, #1543)
 
 # 3.2.1
 
