@@ -879,6 +879,20 @@ let resolved3 (r, _, _) = resolved1 r
 
 and resolved2 (r, _) = resolved1 r
 
+(** The content of the [{0 ...}] heading of a page, if it has one. *)
+let page_title (p : Odoc_model.Lang.Page.t) =
+  List.find_map
+    (fun x ->
+      match Odoc_model.Location_.value x with
+      | `Heading ({ Odoc_model.Comment.heading_level = `Title; _ }, _, content)
+        ->
+          Some content
+      | _ -> None)
+    p.Odoc_model.Lang.Page.content.elements
+
+(** Use the title of the page as the text of the reference. *)
+let resolved_page (r, p) = Ok ((r :> Resolved.t), page_title p)
+
 let resolve_asset_reference env (r : Reference.Asset.t) : Asset.t ref_result =
   match r with `Resolved r -> Ok r | `Asset_path p -> Path.asset_in_env env p
 
@@ -889,7 +903,7 @@ let resolved_type_lookup = function
 
 let resolved_page_path_lookup = function
   | `S (r, _, _) -> resolved1 r
-  | `P (r, _) -> resolved1 r
+  | `P p -> resolved_page p
 
 let resolve_reference_dot_sg env ~parent_path ~parent_ref ~parent_sg name =
   let parent_path = Tools.reresolve_parent env parent_path in
@@ -980,7 +994,7 @@ let resolve_reference :
         | `ExtensionDecl (id, _) -> identifier id
         | `Field (id, _) -> identifier id
         | `UnboxedField (id, _) -> identifier id
-        | `Page (id, _) -> identifier id)
+        | `Page (id, p) -> identifier ?text:(page_title p) id)
     | `Resolved r -> Ok (r, None)
     | `Root (name, (`TModule | `TChildModule)) -> M.in_env env name >>= resolved
     | `Module (parent, name) ->
@@ -1011,7 +1025,8 @@ let resolve_reference :
     | `Label (parent, name) ->
         resolve_label_parent_reference env parent >>= fun p ->
         L.in_label_parent env p name >>= resolved_with_text
-    | `Root (name, (`TPage | `TChildPage)) -> Page.in_env env name >>= resolved2
+    | `Root (name, (`TPage | `TChildPage)) ->
+        Page.in_env env name >>= resolved_page
     | `Root (name, `TAsset) -> Asset.in_env env name >>= resolved1
     | `Dot (parent, name) -> resolve_reference_dot env parent name
     | `Root (name, `TConstructor) -> CS.in_env env name >>= resolved1
@@ -1046,7 +1061,7 @@ let resolve_reference :
     | `InstanceVariable (parent, name) ->
         resolve_class_signature_reference env parent >>= fun p ->
         MV.in_class_signature env p name >>= resolved1
-    | `Page_path p -> Path.page_in_env env p >>= resolved2
+    | `Page_path p -> Path.page_in_env env p >>= resolved_page
     | `Asset_path a -> Path.asset_in_env env a >>= resolved1
     | `Module_path p ->
         Path.module_in_env env p

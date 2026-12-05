@@ -19,8 +19,8 @@ We should be able to remap the links to one of the packages:
 Page links should also be remapped:
 
   $ grep otherpage.html _html/prefix/mypkg/Test/index.html _html2/prefix/mypkg/Test/index.html
-  _html/prefix/mypkg/Test/index.html:    <a href="../../otherpkg/otherpage.html"><code>otherpage</code></a>
-  _html2/prefix/mypkg/Test/index.html:    <a href="https://mysite.org/p/otherpkg/1.2.3/otherpage.html">
+  _html/prefix/mypkg/Test/index.html:    <a href="../../otherpkg/otherpage.html" title="otherpage">Other Page</a>
+  _html2/prefix/mypkg/Test/index.html:    <a href="https://mysite.org/p/otherpkg/1.2.3/otherpage.html"
 
 This shouldn't stop us from outputting the remapped package though, and the following should complete without error
 

@@ -312,8 +312,8 @@ let rec comment_inline_element :
       with
       | Ok (ref_, c) ->
           let content =
-            (* In case of labels, use the heading text as reference text if
-               it's not specified. *)
+            (* In case of labels and pages, use the heading text as reference
+               text if it's not specified. *)
             match (content, c) with
             | [], Some content ->
                 Comment.link_content_of_inline_elements content
