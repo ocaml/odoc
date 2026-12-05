@@ -1118,6 +1118,10 @@ you can use the following syntax:
 See {!page-a.foo} for details
 v}
 
+A reference to a page that has no text, such as [{!page-a}], uses the title
+of the page, its [{0 ...}] heading, as text. If the page has no title, the
+reference is rendered with the name of the page.
+
 {1:config-file Configuration file}
 
 [odoc] 3.0 introduced a per-package configuration file, [odoc-config.sexp]. This file is required if you
