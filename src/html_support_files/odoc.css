@@ -352,6 +352,11 @@ body.odoc-src {
 
 .odoc-content {
   grid-area: content;
+  /* Grid items do not shrink below their content by default, so a long line
+     in a verbatim block would widen the whole page. With this, the block
+     scrolls instead, and long words in text are broken. */
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .odoc-content > *:first-child {
@@ -371,6 +376,9 @@ header.odoc-preamble:has(> :nth-child(2)) {
 
 header.odoc-preamble {
   grid-area: preamble;
+  /* See .odoc-content */
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 nav {
