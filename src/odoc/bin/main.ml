@@ -1597,9 +1597,10 @@ module Occurrences = struct
     else Ok f
 
   module Count = struct
-    let count directories dst warnings_options include_hidden =
+    let count directories file_list dst warnings_options include_hidden =
       dst_of_string dst >>= fun dst ->
-      Occurrences.count ~dst ~warnings_options directories include_hidden
+      Occurrences.count ~dst ~warnings_options directories file_list
+        include_hidden
 
     let cmd =
       let dst =
@@ -1623,15 +1624,26 @@ module Occurrences = struct
           & pos_all (convert_directory ()) []
           & info ~docs ~docv:"DIR" ~doc [])
       in
+      let inputs_in_file =
+        let doc =
+          "Input text file containing a line-separated list of paths to \
+           $(i,impl-*.odocl) files to count, besides those in the directories. \
+           Can be present several times."
+        in
+        Arg.(
+          value & opt_all convert_fpath []
+          & info ~doc ~docv:"FILE" [ "file-list" ])
+      in
       Term.(
         const handle_error
-        $ (const count $ input $ dst $ warnings_options $ include_hidden))
+        $ (const count $ input $ inputs_in_file $ dst $ warnings_options
+         $ include_hidden))
 
     let info ~docs =
       let doc =
         "Generate a hashtable mapping identifiers to number of occurrences, as \
          computed from the implementations of .odocl files found in the given \
-         directories."
+         directories or listed with $(b,--file-list)."
       in
       Cmd.info "count-occurrences" ~docs ~doc
   end
