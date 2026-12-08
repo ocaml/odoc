@@ -1252,9 +1252,6 @@ and consume_block_quote ~parent_markup input =
     | `Right_brace ->
         junk input;
         (List.rev acc, next_token.location)
-    | `Space _ | `Single_newline _ | `Blank_line _ ->
-        junk input;
-        consume_quote_contents acc
     | token ->
         let content, token_after_quote_content, _where_in_line =
           block_element_list In_quote ~parent_markup input

@@ -205,9 +205,10 @@ let rec merge_ast_nestable elt =
           grid
       in
       { elt with Location_.value = `Table ((grid, align), weight) }
-  | `Code_block _ | `Block_quote _ | `Verbatim _ | `Modules _ | `Math_block _
-  | `Media _ ->
-      elt
+  | `Block_quote contents ->
+      let contents' = List.map merge_ast_nestable contents in
+      { elt with Location_.value = `Block_quote contents' }
+  | `Code_block _ | `Verbatim _ | `Modules _ | `Math_block _ | `Media _ -> elt
 
 (* Internal tags are skipped: they parse their payload word by word. *)
 let merge_ast (ast : Ast.t) : Ast.t =

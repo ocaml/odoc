@@ -180,7 +180,7 @@ version \-1
 A few examples
 
 >
-This is a normal quote. \- author
+This is a normal quote. - author
 
 
 a separating comment, the next quote only has one word
@@ -203,7 +203,7 @@ and also nested quotes
 nested
 
 
-return to quote level 1\.
+return to quote level 1.
 
 
 And an empty quote:

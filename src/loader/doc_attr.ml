@@ -196,7 +196,11 @@ let rec nestable_block_element_needs_own_location
                    (Odoc_parser.Loc.value e))
                cell))
         grid
-  | `Code_block _ | `Verbatim _ | `Math_block _ | `Block_quote _ -> false
+  | `Block_quote contents ->
+      List.exists (fun e ->
+                    nestable_block_element_needs_own_location (Odoc_parser.Loc.value e))
+        contents
+  | `Code_block _ | `Verbatim _ | `Math_block _  -> false
 
 let tag_needs_own_location (x : Odoc_parser.Ast.tag) =
   match x with
