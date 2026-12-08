@@ -217,7 +217,7 @@ module Context = struct
     c.renderer.block c d
 end
 
-type indent = [ `I of int | `L of int * string * int * Uchar.t option ]
+type indent = [ `I of string | `L of int * string * int * Uchar.t option ]
 
 type state = {
   newline_to_output : string;
@@ -367,8 +367,8 @@ let pop_indent c =
 let rec indent c =
   let rec loop c acc = function
     | [] -> acc
-    | (`I n as i) :: is ->
-        nchars c n ' ';
+    | (`I s as i) :: is ->
+        Context.string c s;
         loop c (i :: acc) is
     | `L (before, m, after, task) :: is ->
         nchars c before ' ';
@@ -384,7 +384,8 @@ let rec indent c =
               after + 4
         in
         (* On the next call we'll just indent for the list item *)
-        loop c (`I (before + String.length m + after) :: acc) is
+        let new_indent = String.make (before + String.length m + after) ' ' in
+        loop c (`I new_indent :: acc) is
     | _ -> []
   in
   let state = get_state c in
@@ -508,7 +509,7 @@ let code_block c (cb : Block.code_block) =
   let info_string = cb.info_string in
   let code = cb.code in
   newline c;
-  push_indent c (`I 0);
+  push_indent c (`I "");
   indent c;
   Context.string c opening;
   string_node_option c info_string;
@@ -604,7 +605,12 @@ let table c t =
   in
   List.iter (row c) (Block.Table.rows t)
 
-let rec block c = function
+let block_quote c (q : doc list) =
+  push_indent c (`I "> ");
+  List.iter (fun d -> Context.block c d) q;
+  pop_indent c
+
+let block c = function
   | Block.Blank_line -> blank_line c ""
   | Block.Blocks bs -> List.iter (Context.block c) bs
   | Block.Code_block cb -> code_block c cb
@@ -615,12 +621,6 @@ let rec block c = function
   | Block.Paragraph p -> paragraph c p
   | Block.Table t -> table c t
   | Block.Block_quote q -> block_quote c q
-
-and block_quote c (q : doc list) =
-  newline c;
-  Context.byte c '>';
-  List.iter (fun d -> block c d) q;
-  newline c
 
 let to_string d =
   let t = { init_context; inline; block } in

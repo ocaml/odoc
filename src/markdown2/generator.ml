@@ -158,7 +158,7 @@ let rec block ~config ~resolve l =
           Renderer.Block.Code_block { info_string = None; code = [ s ] }
         in
         [ block ]
-    | Block_quote s -> [ Renderer.Block.Block_quote (block ~config ~resolve s) ]
+    | Block_quote s -> block_quote (block ~config ~resolve s)
     | Raw_markup (target, content) -> (
         match Astring.String.Ascii.lowercase target with
         | "html" ->
@@ -380,6 +380,16 @@ and documentedSrc ~config ~resolve t =
 
 and subpage ~config ~resolve (subp : Types.Subpage.t) =
   items ~config ~resolve subp.content.items
+
+and block_quote block =
+  match List.rev block with
+  | [] -> [ Block_quote [ Blank_line ] ]
+  | Renderer.Block.Blank_line :: rev_rest ->
+      (* Paragraphs add a blank line at the end of blocks.
+         We need to move that blank outside of the Block_quote constructor,
+         to separate the quote from the rest of the document. *)
+      [ Block_quote (List.rev rev_rest); Blank_line ]
+  | _ -> [ Block_quote block ]
 
 module Page = struct
   let on_sub = function

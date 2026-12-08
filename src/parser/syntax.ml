@@ -940,10 +940,6 @@ let rec block_element_list : type block stops_at_which_tokens.
         let items, brace_location =
           consume_block_quote ~parent_markup:token input
         in
-        if items = [] then
-          Parse_error.should_not_be_empty ~what:(Token.describe token) location
-          |> add_warning input;
-
         let location = Loc.span [ location; brace_location ] in
 
         let block = accepted_in_all_contexts context (`Block_quote items) in
