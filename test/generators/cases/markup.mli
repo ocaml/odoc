@@ -255,7 +255,10 @@ v}
 
     and also nested quotes
     {quote nested}
-    return to quote level 1} *)
+    return to quote level 1.}
+    And an empty quote:
+    {quote}
+    some text afterwards. *)
 
 val foo : unit
 (** Comments in structure items {b support} {e markup}, t{^o}{_o}. *)

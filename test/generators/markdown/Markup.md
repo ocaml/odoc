@@ -203,8 +203,14 @@ and also nested quotes
 nested
 
 
-return to quote level 1
+return to quote level 1\.
 
+
+And an empty quote:
+
+>
+
+some text afterwards.
 
 ```ocaml
 val foo : unit

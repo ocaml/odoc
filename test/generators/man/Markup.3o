@@ -442,9 +442,18 @@ nested
 .ll 
 .in 
 .sp 
-return to quote level 1
+return to quote level 1\.
 .ll 
 .in 
+.sp 
+And an empty quote:
+.sp 
+.in +5
+.ll -5
+.ll 
+.in 
+.sp 
+some text afterwards\.
 .nf 
 .sp 
 \f[CB]val\fR foo : unit
