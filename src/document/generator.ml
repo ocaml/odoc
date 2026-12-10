@@ -151,6 +151,9 @@ module Make (Syntax : SYNTAX) = struct
       | `DotV (prefix, suffix) ->
           let link = from_path (prefix :> Path.t) in
           link ++ O.txt ("." ^ ValueName.to_string suffix)
+      | `DotK (prefix, suffix) ->
+          let link = from_path (prefix :> Path.t) in
+          link ++ O.txt ("." ^ KindName.to_string suffix)
       | `Apply (p1, p2) ->
           let link1 = from_path (p1 :> Path.t) in
           let link2 = from_path (p2 :> Path.t) in
@@ -480,7 +483,8 @@ module Make (Syntax : SYNTAX) = struct
       in
       match k with
       | Default -> O.noop
-      | Abbreviation name -> O.txt name
+      | Abbreviation p -> kind_abbreviation_path p
+      | Unresolved name -> O.txt name
       | Operator (base, axes) ->
           let res =
             kind_operand base ++ O.txt (" " ^ String.concat ~sep:" " axes)
@@ -512,13 +516,22 @@ module Make (Syntax : SYNTAX) = struct
 
     and kind_operand (k : Odoc_model.Lang.Kind.t) =
       match k with
-      | Abbreviation _ | Operator _ -> kind_annotation k
+      | Abbreviation _ | Unresolved _ | Operator _ -> kind_annotation k
       | _ -> kind_annotation ~needs_parentheses:true k
 
+    and kind_abbreviation_path : Paths.Path.KindAbbreviation.t -> text =
+      function
+      | `Resolved (`Identifier (`KindAbbreviation (_, name)))
+      | `Identifier (`KindAbbreviation (_, name), _)
+        when Odoc_model.Names.KindName.is_hidden name ->
+          (* No links for hidden/shadowed abbreviations *)
+          O.txt (Odoc_model.Names.KindName.to_string_unsafe name)
+      | p -> Link.from_path (p :> Paths.Path.t)
+
     and kind_is_default = function
-      | Odoc_model.Lang.Kind.Default | Abbreviation "value" ->
-          (* The compiler may insert ["value"] as the built-in default. *)
-          true
+      | Odoc_model.Lang.Kind.Default -> true
+      | Abbreviation (`Resolved (`CoreKind name)) ->
+          Odoc_model.Names.KindName.to_string name = "value"
       | _ -> false
 
     and with_kind_annotation kind base =

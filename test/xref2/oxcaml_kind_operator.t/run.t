@@ -24,10 +24,10 @@ Scannable axis annotations, like [non_pointer], can follow any kind.
   type t4 : any non_null separable
   ```
   ```ocaml
-  type h1 : Hidden__.hk non_pointer
+  type h1 : (value mod contended) non_pointer
   ```
   ```ocaml
-  type h2 : Hidden__.hv non_null
+  type h2 : value_or_null non_null
   ```
 
 The same declarations, read from the [.cmi]:

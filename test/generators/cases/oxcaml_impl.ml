@@ -126,9 +126,9 @@ module Anonymous_functor = struct
 end
 
 module Include_functor_kind = struct
-(** A kind abbreviation reaching the functor through its argument. [T.k] is
-    rendered as plain text: it is a reference through the parameter, which the
-    wrapper the functor is applied to does not bind. *)
+(** A kind abbreviation reaching the functor through its argument. [T.k] links
+    to the [k] declared before the [include functor], which the wrapper the
+    functor is applied to binds. *)
   module Make (T : sig kind_ k end) = struct
     type inherited : T.k
   end

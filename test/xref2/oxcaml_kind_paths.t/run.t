@@ -36,7 +36,7 @@ Uses of a kind abbreviation link to its declaration, like uses of a type:
   type t2 = u
   ```
   ```ocaml
-  type h : Hidden__.hk
+  type h : value mod contended
   ```
   ```ocaml
   module type S = sig ... end
@@ -68,6 +68,7 @@ Uses of a kind abbreviation link to its declaration, like uses of a type:
   $ grep -o '<a href="[^"]*">[^<]*</a>' html/A/index.html | grep -v 'class="anchor"'
   <a href="../index.html">Up</a>
   <a href="../index.html">Index</a>
+  <a href="#kind-k">k</a>
   <a href="#type-u">u</a>
   <a href="module-type-S/index.html">S</a>
   <a href="F/index.html">F</a>
@@ -77,6 +78,7 @@ Uses of a kind abbreviation link to its declaration, like uses of a type:
   <a href="module-type-S/index.html">S</a>
   <a href="App/index.html">App</a>
   <a href="Local/index.html">Local</a>
+  <a href="Local/index.html#kind-lk">Local.lk</a>
   <a href="C/index.html">C</a>
   <a href="D/index.html">D</a>
 
@@ -117,7 +119,7 @@ like [t2 = u]:
   type t2 = u
   ```
   ```ocaml
-  type h : Hidden__.hk
+  type h : value mod contended
   ```
   ```ocaml
   module type S = sig ... end
@@ -150,6 +152,7 @@ like [t2 = u]:
   <a href="../index.html">Up</a>
   <a href="../index.html">Index</a>
   <a href="../A/index.html">A</a>
+  <a href="#kind-k">k</a>
   <a href="#type-u">u</a>
   <a href="module-type-S/index.html">S</a>
   <a href="F/index.html">F</a>
@@ -159,6 +162,7 @@ like [t2 = u]:
   <a href="module-type-S/index.html">S</a>
   <a href="App/index.html">App</a>
   <a href="Local/index.html">Local</a>
+  <a href="Local/index.html#kind-lk">Local.lk</a>
   <a href="C/index.html">C</a>
   <a href="D/index.html">D</a>
 
@@ -172,12 +176,13 @@ A kind in a module with a canonical alias links to the canonical module:
   module Canon : sig ... end
   ```
   ```ocaml
-  type c : Canon__.ck
+  type c : Canon.ck
   ```
   $ grep -o '<a href="[^"]*">[^<]*</a>' html/C/index.html | grep -v 'class="anchor"'
   <a href="../index.html">Up</a>
   <a href="../index.html">Index</a>
   <a href="Canon/index.html">Canon</a>
+  <a href="Canon/index.html#kind-ck">Canon.ck</a>
 
 A qualified kind keeps its path through [include module type of C], like the
 type path [Local.t]:
@@ -197,4 +202,5 @@ type path [Local.t]:
   <a href="../../index.html">Index</a>
   <a href="../index.html">A</a>
   <a href="../C/index.html">C</a>
+  <a href="../Local/index.html#kind-lk">Local.lk</a>
   <a href="../Local/index.html#type-t">Local.t</a>

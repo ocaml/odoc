@@ -402,7 +402,8 @@ and kind_annotation =
   Variant
     (function
     | Default -> C0 "Default"
-    | Abbreviation x -> C ("Abbreviation", x, string)
+    | Abbreviation x -> C ("Abbreviation", (x :> Paths.Path.t), Paths_desc.path)
+    | Unresolved x -> C ("Unresolved", x, string)
     | Operator (x1, x2) ->
         C ("Operator", (x1, x2), Pair (kind_annotation, List string))
     | Mod (x1, x2) -> C ("Mod", (x1, x2), Pair (kind_annotation, List string))
