@@ -32,7 +32,8 @@ let test ?(tags_allowed = true) ?(location = { Location_.line = 1; column = 0 })
       ~tags_allowed ~containing_definition:dummy_page ~location ~text:str
   in
   let yojson = Type_desc_to_yojson.to_yojson parser_output_desc parser_output in
-  Expect_test_helper.print ~input:str ~output:(Yojson.Basic.to_string yojson)
+  Expect_test_helper.print ~description:None ~input:str
+    ~output:(Yojson.Basic.to_string yojson)
 
 [@@@ocaml.warning "-32"]
 

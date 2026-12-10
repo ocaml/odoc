@@ -267,13 +267,14 @@ let parser_output formatter v =
   Sexplib0.Sexp.pp_hum formatter output;
   Format.pp_print_flush formatter ()
 
-let test ?(location = { Loc.line = 1; column = 0 }) str =
+let test ?description ?(location = { Loc.line = 1; column = 0 }) str =
   let location =
     Expect_test_helper.lexing_position ~line:location.line
       ~column:location.column ()
   in
   let ast = Odoc_parser.parse_comment ~location ~text:str in
-  Expect_test_helper.expect ~input:str (fun f -> parser_output f ast)
+  Expect_test_helper.expect ~description ~input:str (fun f ->
+      parser_output f ast)
 
 [@@@ocaml.warning "-32"]
 
@@ -562,7 +563,7 @@ let subscript () =
 
     let leading_newline_and_whitespace = test "{_\n foo}"
 
-    let no_whitespace = test "{_foo}"
+    let no_whitespace = test ~description:"No whitespace" "{_foo}"
 
     let v_verbose = test "{_uv}"
   end in
@@ -1769,7 +1770,8 @@ let locations () =
           Lexing.{ pos_bol = 0; pos_cnum = 0; pos_lnum = 1; pos_fname = "none" })
         text =
       let ast = Odoc_parser.parse_comment ~location ~text in
-      Expect_test_helper.expect ~input:text (fun f -> parser_output f ast)
+      Expect_test_helper.expect ~description:None ~input:text (fun f ->
+          parser_output f ast)
 
     let non_offset_location = test "one\n two\n  three"
 
