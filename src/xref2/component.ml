@@ -1870,6 +1870,11 @@ module Fmt = struct
           (model_resolved_reference c)
           (parent :> t)
           (TypeName.to_string name)
+    | `KindAbbreviation (parent, name) ->
+        Format.fprintf ppf "%a.%s"
+          (model_resolved_reference c)
+          (parent :> t)
+          (KindName.to_string name)
     | `Constructor (parent, name) ->
         Format.fprintf ppf "%a.%s"
           (model_resolved_reference c)
@@ -1978,6 +1983,10 @@ module Fmt = struct
         Format.fprintf ppf "%a.%s" (model_reference c)
           (parent :> t)
           (TypeName.to_string name)
+    | `KindAbbreviation (parent, name) ->
+        Format.fprintf ppf "%a.%s" (model_reference c)
+          (parent :> t)
+          (KindName.to_string name)
     | `Constructor (parent, name) ->
         Format.fprintf ppf "%a.%s" (model_reference c)
           (parent :> t)
