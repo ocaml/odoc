@@ -554,23 +554,31 @@ let read_parsetree_modes (modes : Parsetree.modes) =
     let (Parsetree.Mode s) = m.txt in s)
     modes
 
-let read_kind_abbreviation lid =
-  Kind.Abbreviation (Format.asprintf "%a" Pprintast.longident lid)
+let read_kind_abbreviation env lid =
+  match Env.Path.read_kind_abbreviation_longident env lid with
+  | Some p -> Kind.Abbreviation p
+  | None -> Kind.Unresolved (Format.asprintf "%a" Pprintast.longident lid)
 
-let rec read_parsetree_core_type (ct : Parsetree.core_type) =
+let kind_operator (k : Kind.t) axes =
+  match k, axes with
+  | _, [] -> k
+  | Operator (k', axes'), _ -> Operator (k', axes' @ axes)
+  | _ -> Operator (k, axes)
+
+let rec read_parsetree_core_type env (ct : Parsetree.core_type) =
   let open TypeExpr in
   match ct.ptyp_desc with
   | Ptyp_var (s, _) -> Var s
   | Ptyp_any _ -> Any
   | Ptyp_constr (lid, args) ->
-      Constr (read_longident_type lid.txt, List.map read_parsetree_core_type args)
+      Constr (read_longident_type lid.txt, List.map (read_parsetree_core_type env) args)
   | Ptyp_class (lid, args) ->
       Class
-        (read_longident_class_type lid.txt, List.map read_parsetree_core_type args)
+        (read_longident_class_type lid.txt, List.map (read_parsetree_core_type env) args)
   | Ptyp_tuple ts ->
-      Tuple (List.map (fun (lbl, t) -> (lbl, read_parsetree_core_type t)) ts)
+      Tuple (List.map (fun (lbl, t) -> (lbl, read_parsetree_core_type env t)) ts)
   | Ptyp_unboxed_tuple ts ->
-      Unboxed_tuple (List.map (fun (lbl, t) -> (lbl, read_parsetree_core_type t)) ts)
+      Unboxed_tuple (List.map (fun (lbl, t) -> (lbl, read_parsetree_core_type env t)) ts)
   | Ptyp_arrow (lbl, arg, res, arg_modes, res_modes) ->
       let lbl =
         match lbl with
@@ -580,8 +588,8 @@ let rec read_parsetree_core_type (ct : Parsetree.core_type) =
       in
       Arrow
         ( lbl,
-          (read_parsetree_core_type arg, read_parsetree_modes arg_modes),
-          (read_parsetree_core_type res, read_parsetree_modes res_modes) )
+          (read_parsetree_core_type env arg, read_parsetree_modes arg_modes),
+          (read_parsetree_core_type env res, read_parsetree_modes res_modes) )
   | Ptyp_variant (fields, closed, labels) ->
       let open TypeExpr.Polymorphic_variant in
       let elements =
@@ -593,11 +601,11 @@ let rec read_parsetree_core_type (ct : Parsetree.core_type) =
                   {
                     name = name.txt;
                     constant;
-                    arguments = List.map read_parsetree_core_type args;
+                    arguments = List.map (read_parsetree_core_type env) args;
                     doc =
                       { Odoc_model.Comment.elements = []; warnings_tag = None };
                   }
-            | Rinherit ct -> Type (read_parsetree_core_type ct))
+            | Rinherit ct -> Type (read_parsetree_core_type env ct))
           fields
       in
       let kind =
@@ -614,13 +622,13 @@ let rec read_parsetree_core_type (ct : Parsetree.core_type) =
           (fun (field : Parsetree.object_field) ->
             match field.pof_desc with
             | Otag (name, ct) ->
-                Method { name = name.txt; type_ = read_parsetree_core_type ct }
-            | Oinherit ct -> Inherit (read_parsetree_core_type ct))
+                Method { name = name.txt; type_ = read_parsetree_core_type env ct }
+            | Oinherit ct -> Inherit (read_parsetree_core_type env ct))
           fields
       in
       Object { fields; open_ = (closed = Asttypes.Open) }
-  | Ptyp_alias (ct, None, _) -> read_parsetree_core_type ct
-  | Ptyp_alias (ct, Some name, _) -> Alias (read_parsetree_core_type ct, name.txt)
+  | Ptyp_alias (ct, None, _) -> read_parsetree_core_type env ct
+  | Ptyp_alias (ct, Some name, _) -> Alias (read_parsetree_core_type env ct, name.txt)
   | Ptyp_poly (vars, ct) ->
       let vars =
         List.map
@@ -628,57 +636,68 @@ let rec read_parsetree_core_type (ct : Parsetree.core_type) =
             let kind =
               match jk with
               | None -> Kind.Default
-              | Some jk -> read_jkind jk
+              | Some jk -> read_jkind env jk
             in
             (name.txt, kind))
           vars
       in
-      Poly (vars, read_parsetree_core_type ct)
+      Poly (vars, read_parsetree_core_type env ct)
   | Ptyp_package { ppt_path = lid; ppt_cstrs = substs; _ } ->
       let path = read_longident_module_type lid.txt in
       let substitutions =
         List.map
           (fun (frag, ct) ->
-            (Env.Fragment.read_type frag.txt, read_parsetree_core_type ct))
+            (Env.Fragment.read_type frag.txt, read_parsetree_core_type env ct))
           substs
       in
       Package { path; substitutions }
-  | Ptyp_quote ct -> Quote (read_parsetree_core_type ct)
-  | Ptyp_splice ct -> Splice (read_parsetree_core_type ct)
+  | Ptyp_quote ct -> Quote (read_parsetree_core_type env ct)
+  | Ptyp_splice ct -> Splice (read_parsetree_core_type env ct)
   (* TODO: no good representation available atm *)
   | Ptyp_of_kind _ | Ptyp_repr _ | Ptyp_extension _ -> Any
-  | Ptyp_open (_, ct) -> read_parsetree_core_type ct
+  | Ptyp_open (_, ct) -> read_parsetree_core_type env ct
   | Ptyp_newlayout (_, ct) ->
       (* layout-variable binder; odoc currently ignores the layout vars *)
-      read_parsetree_core_type ct
+      read_parsetree_core_type env ct
 
-and read_jkind (jk : Parsetree.jkind_annotation) =
+and read_jkind env (jk : Parsetree.jkind_annotation) =
   let open Kind in
   match jk.pjka_desc with
   | Pjk_default -> Default
-  | Pjk_abbreviation s -> read_kind_abbreviation s.txt
-  (* The model has no scannable axis annotations. *)
-  | Pjk_operator (jk', _) -> read_jkind jk'
+  | Pjk_abbreviation s -> read_kind_abbreviation env s.txt
+  | Pjk_operator (jk', axes) ->
+    kind_operator (read_jkind env jk')
+      (List.map (fun (a : _ Location.loc) -> a.txt) axes)
   | Pjk_mod (jk', modes) ->
-    Mod (read_jkind jk', read_parsetree_modes modes)
+    Mod (read_jkind env jk', read_parsetree_modes modes)
   | Pjk_with (jk', cty, modalities) ->
-    let ty = read_parsetree_core_type cty in
+    let ty = read_parsetree_core_type env cty in
     let modalities = List.map (fun (m : Parsetree.modality Location.loc) ->
       let (Parsetree.Modality s) = m.txt in s) modalities in
-    With (read_jkind jk', ty, modalities)
+    With (read_jkind env jk', ty, modalities)
   | Pjk_kind_of cty ->
-    Kind_of (read_parsetree_core_type cty)
+    Kind_of (read_parsetree_core_type env cty)
   | Pjk_product jks ->
-    Product (List.map read_jkind jks)
+    Product (List.map (read_jkind env) jks)
 
-let read_jkind_annotation = function
+let read_jkind_annotation env = function
   | None -> Kind.Default
-  | Some jk -> read_jkind jk
+  | Some
+      {
+        Parsetree.pjka_desc =
+          Pjk_abbreviation { txt = Longident.Lident "value"; _ };
+        pjka_loc = { loc_ghost = true; _ };
+      } ->
+      (* Inserted by the compiler on unannotated declarations:
+         this is always the built-in [value] kind, even when
+         a user-defined [kind_ value] is in scope. *)
+      Kind.Default
+  | Some jk -> read_jkind env jk
 
-let jkind_of_type_desc te =
+let jkind_of_type_desc env te =
   match  te with
   | Tvar { jkind; _ } | Tunivar { jkind; _ } ->
-      read_jkind_annotation jkind.annotation
+      read_jkind_annotation env jkind.annotation
   | _ -> Kind.Default
 
 let read_modalities mut modalities =
@@ -801,7 +820,7 @@ let read_arrow_modes implied_modes typ =
 
 #else
 
-let jkind_of_type_desc _te = Kind.Default
+let jkind_of_type_desc _env _te = Kind.Default
 let read_value_descr_modalities _vd = []
 let read_label_modalities _ld = []
 let read_constructor_argument arg = arg, []
@@ -878,7 +897,7 @@ and read_type_expr_modal env implied_modes typ =
           let tyl = List.map Compat.repr tyl in
           let vars_with_kinds = List.map (fun ty ->
             let name = name_of_type_repr ty in
-            let kind = jkind_of_type_desc ty.desc in
+            let kind = jkind_of_type_desc env.ident_env ty.desc in
             (name, kind)
           ) tyl in
           let typ = read_type_expr env typ in
@@ -1230,14 +1249,14 @@ let read_injectivity var =
 #endif
   inj
 
-let read_type_parameter abstr var param =
+let read_type_parameter env abstr var param =
   let open TypeDecl in
   let name = name_of_type param in
   let desc =
     if name = "_" then Any
     else Var name
   in
-  let kind = jkind_of_type_desc (Compat.get_desc param) in
+  let kind = jkind_of_type_desc env (Compat.get_desc param) in
   let variance =
     if not (abstr || aliasable param) then None
     else begin
@@ -1271,14 +1290,23 @@ let read_jkind_const : type l r. env -> (l * r) Jkind.Const.t -> Odoc_model.Lang
  fun env const ->
   let open Kind in
   let desc = const in
-  let rec conv = function
+  let abbreviation ~top name =
+    match desc.base with
+    | Kconstr (p, _, _) when top -> (
+        (* Only the outermost abbreviation is known by path,
+           the rest are layouts. *)
+        match Env.Path.read_kind_abbreviation env.ident_env p with
+        | Some p -> Abbreviation p
+        | None -> Unresolved name)
+    | _ -> Abbreviation (`Resolved (`CoreKind (Odoc_model.Names.KindName.make_std name)))
+  in
+  let rec conv ~top = function
     | Outcometree.Ojkind_const_default -> Default
-    | Ojkind_const_abbreviation (name, []) -> Abbreviation name
     | Ojkind_const_abbreviation (name, axes) ->
-        Abbreviation (String.concat " " (name :: axes))
-    | Ojkind_const_mod (Some k, modes) -> Mod (conv k, modes)
+        kind_operator (abbreviation ~top name) axes
+    | Ojkind_const_mod (Some k, modes) -> Mod (conv ~top k, modes)
     | Ojkind_const_mod (None, modes) -> Mod (Default, modes)
-    | Ojkind_const_product ks -> Product (List.map conv ks)
+    | Ojkind_const_product ks -> Product (List.map (conv ~top:false) ks)
     | Ojkind_const_kind_of _ -> invalid_arg "unexpected kind of"
     | Ojkind_const_with _ -> invalid_arg "kind with nested bound"
   in
@@ -1295,7 +1323,7 @@ let read_jkind_const : type l r. env -> (l * r) Jkind.Const.t -> Odoc_model.Lang
           | No_with_bounds -> Seq.empty
           | With_bounds tys -> With_bounds_types.to_seq tys
         in
-        with_bounds, conv out_jkind_const
+        with_bounds, conv ~top:true out_jkind_const
   in
   let with_bounds, kind = conv_with (Jkind.Const.to_out_jkind_const ocaml_empty_env const) in
   assert (Seq.is_empty with_bounds);
@@ -1352,7 +1380,7 @@ let read_type_declaration env parent id decl =
 #endif
   in
   let params =
-    List.map2 (read_type_parameter abstr) decl.type_variance params
+    List.map2 (read_type_parameter env.ident_env abstr) decl.type_variance params
   in
   let private_ = (decl.type_private = Private) in
   let kind =
@@ -1369,7 +1397,7 @@ let read_type_declaration env parent id decl =
             (* otherwise the kind implicitly defaults to the kind
                of the type definition. *)
             Kind.Default)
-    | annot -> read_jkind_annotation annot
+    | annot -> read_jkind_annotation env.ident_env annot
 #else
     Kind.Default
 #endif
@@ -1403,7 +1431,7 @@ let read_type_extension env parent id ext rest =
   in
   let constructors = first :: rest in
   let type_params =
-    List.map (read_type_parameter false Variance.null) type_params
+    List.map (read_type_parameter env.ident_env false Variance.null) type_params
   in
   let private_ = (ext.ext_private = Private) in
     { parent; type_path; type_params;
@@ -1513,7 +1541,7 @@ let read_class_type_declaration env parent id cltd =
     mark_class_type_declaration cltd;
     let params =
       List.map2
-        (read_type_parameter false)
+        (read_type_parameter env.ident_env false)
         cltd.clty_variance cltd.clty_params
     in
     let expr =
@@ -1551,7 +1579,7 @@ let read_class_declaration env parent id cld =
     mark_class_declaration cld;
     let params =
       List.map2
-        (read_type_parameter false)
+        (read_type_parameter env.ident_env false)
         cld.cty_variance cld.cty_params
     in
     let type_ =
@@ -1654,7 +1682,7 @@ and read_kind_abbreviation_from_types env parent id (jkd : Types.jkind_declarati
 #endif
 
 and read_signature_noenv env parent (items : Odoc_model.Compat.signature) =
-  let rec loop (acc,shadowed) items =
+  let rec loop env (acc,shadowed) items =
     let open Signature in
     let open Odoc_model.Compat in
     let open Include in
@@ -1669,10 +1697,10 @@ and read_signature_noenv env parent (items : Odoc_model.Compat.signature) =
           | `Value (_, n) -> { shadowed with s_values = (Odoc_model.Names.parenthesise (Ident.name id), n) :: shadowed.s_values }
           else shadowed
         in
-          loop (vd :: acc, shadowed) rest
+          loop env (vd :: acc, shadowed) rest
     | Sig_type(id, _, _, _) :: rest
         when Btype.is_row_name (Ident.name id) ->
-        loop (acc, shadowed) rest
+        loop env (acc, shadowed) rest
     | Sig_type(id, decl, rec_status, _)::rest ->
         let decl = read_type_declaration env parent id decl in
         let shadowed =
@@ -1683,7 +1711,7 @@ and read_signature_noenv env parent (items : Odoc_model.Compat.signature) =
             { shadowed with s_types = (Ident.name id, name) :: shadowed.s_types }
           else shadowed
         in
-        loop (Type (read_type_rec_status rec_status, decl)::acc, shadowed) rest
+        loop env (Type (read_type_rec_status rec_status, decl)::acc, shadowed) rest
 #if defined OXCAML
     | Sig_jkind(id, jkd, _)::rest ->
         let ka = read_kind_abbreviation_from_types env parent id jkd in
@@ -1695,7 +1723,10 @@ and read_signature_noenv env parent (items : Odoc_model.Compat.signature) =
             { shadowed with s_kind_abbreviations = (Ident.name id, name) :: shadowed.s_kind_abbreviations }
           else shadowed
         in
-        loop (KindAbbreviation ka :: acc, shadowed) rest
+        let env =
+          { env with ident_env = Env.scope_kind_abbreviation env.ident_env id }
+        in
+        loop env (KindAbbreviation ka :: acc, shadowed) rest
 #endif
     | Sig_typext (id, ext, Text_first, _) :: rest ->
         let rec inner_loop inner_acc = function
@@ -1705,15 +1736,15 @@ and read_signature_noenv env parent (items : Odoc_model.Compat.signature) =
               let ext =
                 read_type_extension env parent id ext (List.rev inner_acc)
               in
-                loop (TypExt ext :: acc, shadowed) rest
+                loop env (TypExt ext :: acc, shadowed) rest
         in
           inner_loop [] rest
     | Sig_typext (id, ext, Text_next, _) :: rest ->
         let ext = read_type_extension env parent id ext [] in
-          loop (TypExt ext :: acc, shadowed) rest
+          loop env (TypExt ext :: acc, shadowed) rest
     | Sig_typext (id, ext, Text_exception, _) :: rest ->
         let exn = read_exception env parent id ext in
-          loop (Exception exn :: acc, shadowed) rest
+          loop env (Exception exn :: acc, shadowed) rest
     | Sig_module (id, _, md, rec_status, _)::rest ->
           let md = read_module_declaration env parent id md in
           let shadowed =
@@ -1729,7 +1760,8 @@ and read_signature_noenv env parent (items : Odoc_model.Compat.signature) =
 { shadowed with s_modules = (Ident.name id, name) :: shadowed.s_modules }
             else shadowed
           in
-            loop (Module (read_module_rec_status rec_status, md)::acc, shadowed) rest
+            let env = { env with ident_env = Env.scope_module env.ident_env id } in
+            loop env (Module (read_module_rec_status rec_status, md)::acc, shadowed) rest
     | Sig_modtype(id, mtd, _) :: rest ->
           let mtd = read_module_type_declaration env parent id mtd in
           let shadowed =
@@ -1744,7 +1776,7 @@ and read_signature_noenv env parent (items : Odoc_model.Compat.signature) =
               { shadowed with s_module_types = (Ident.name id, name) :: shadowed.s_module_types }
             else shadowed
           in
-            loop (ModuleType mtd :: acc, shadowed) rest
+            loop env (ModuleType mtd :: acc, shadowed) rest
 #if OCAML_VERSION < (5,1,0)
     | Sig_class(id, cl, rec_status, _) :: Sig_class_type _
       :: Sig_type _ :: Sig_type _ :: rest ->
@@ -1765,7 +1797,7 @@ and read_signature_noenv env parent (items : Odoc_model.Compat.signature) =
             { shadowed with s_classes = (Ident.name id, name) :: shadowed.s_classes }
             else shadowed
           in
-            loop (Class (read_type_rec_status rec_status, cl)::acc, shadowed) rest
+            loop env (Class (read_type_rec_status rec_status, cl)::acc, shadowed) rest
 #if OCAML_VERSION < (5,1,0)
     | Sig_class_type(id, cltyp, rec_status, _)::Sig_type _::Sig_type _::rest ->
 #else
@@ -1783,7 +1815,7 @@ and read_signature_noenv env parent (items : Odoc_model.Compat.signature) =
 { shadowed with s_class_types = (Ident.name id, name) :: shadowed.s_class_types }
           else shadowed
         in
-        loop (ClassType (read_type_rec_status rec_status, cltyp)::acc, shadowed) rest
+        loop env (ClassType (read_type_rec_status rec_status, cltyp)::acc, shadowed) rest
     (* Skip all of the hidden sig items *)
 
 
@@ -1794,7 +1826,7 @@ and read_signature_noenv env parent (items : Odoc_model.Compat.signature) =
 
     | [] -> ({items = List.rev acc; compiled=false; removed = []; doc = empty_doc env }, shadowed)
   in
-    loop ([],{s_modules=[]; s_module_types=[]; s_values=[];s_types=[]; s_kind_abbreviations=[]; s_classes=[]; s_class_types=[]}) items
+    loop env ([],{s_modules=[]; s_module_types=[]; s_values=[];s_types=[]; s_kind_abbreviations=[]; s_classes=[]; s_class_types=[]}) items
 
 and read_signature env parent (items : Odoc_model.Compat.signature) =
   let e' = Env.handle_signature_type_items parent items env.ident_env in

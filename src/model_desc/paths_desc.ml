@@ -13,6 +13,7 @@ module Names = struct
   let moduletypename = To_string ModuleTypeName.to_string
 
   let typename = To_string TypeName.to_string
+  let kindname = To_string KindName.to_string
 
   let classname = To_string TypeName.to_string
 
@@ -130,7 +131,7 @@ module General_paths = struct
             C
               ( "`KindAbbreviation",
                 ((parent :> id_t), name),
-                Pair (identifier, Names.typename) )
+                Pair (identifier, Names.kindname) )
         | `Constructor (parent, name) ->
             C
               ( "`Constructor",
@@ -238,6 +239,8 @@ module General_paths = struct
           C ("`DotMT", ((x1 :> p), x2), Pair (path, Names.moduletypename))
       | `DotV (x1, x2) ->
           C ("`DotV", ((x1 :> p), x2), Pair (path, Names.valuename))
+      | `DotK (x1, x2) ->
+          C ("`DotK", ((x1 :> p), x2), Pair (path, Names.kindname))
       | `Apply (x1, x2) ->
           C ("`Apply", ((x1 :> p), (x2 :> p)), Pair (path, path))
       | `ApplyParam (x1, x2, x3) ->
@@ -256,6 +259,7 @@ module General_paths = struct
       (function
       | `Identifier x -> C ("`Identifier", x, identifier)
       | `CoreType n -> C ("`CoreType", n, Names.typename)
+      | `CoreKind n -> C ("`CoreKind", n, Names.kindname)
       | `Subst (x1, x2) ->
           C
             ( "`Subst",
@@ -309,6 +313,11 @@ module General_paths = struct
           C ("`Type", ((x1 :> rp), x2), Pair (resolved_path, Names.typename))
       | `Value (x1, x2) ->
           C ("`Value", ((x1 :> rp), x2), Pair (resolved_path, Names.valuename))
+      | `KindAbbreviation (x1, x2) ->
+          C
+            ( "`KindAbbreviation",
+              ((x1 :> rp), x2),
+              Pair (resolved_path, Names.kindname) )
       | `Class (x1, x2) ->
           C ("`Class", ((x1 :> rp), x2), Pair (resolved_path, Names.classname))
       | `ClassType (x1, x2) ->

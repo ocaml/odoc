@@ -18,9 +18,9 @@
   <header class="odoc-preamble">
    <h1>Module <code><span>Include_functor_kind.Make</span></code></h1>
    <p>A kind abbreviation reaching the functor through its argument. 
-    <code>T.k</code>
-     is rendered as plain text: it is a reference through the parameter,
-    which the wrapper the functor is applied to does not bind.
+    <code>T.k</code> links to the <code>k</code> declared before the 
+    <code>include functor</code>
+    , which the wrapper the functor is applied to binds.
    </p>
   </header>
   <div class="odoc-tocs">
@@ -51,7 +51,13 @@
    <div class="odoc-spec">
     <div class="spec type anchored" id="type-inherited">
      <a href="#type-inherited" class="anchor"></a>
-     <code><span><span class="keyword">type</span> inherited : T.k</span>
+     <code>
+      <span><span class="keyword">type</span> inherited : 
+       <a
+        href="Oxcaml_impl-Include_functor_kind-Make-argument-1-T.html#kind-k">
+        T.k
+       </a>
+      </span>
      </code>
     </div>
    </div>

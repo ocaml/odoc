@@ -175,9 +175,8 @@ module M_shadow_value : sig
       be confused with the kind abbreviation above. *)
 
   type t : value
-  (** [value] here is the abbreviation above, not the built-in default. Kinds
-      are rendered as written, so it cannot be told apart from the default and
-      is not rendered. *)
+  (** [value] here is the abbreviation above, not the built-in default, and
+      links to it. *)
 end
 
 kind_ plain_value = value

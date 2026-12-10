@@ -10,7 +10,7 @@ type module_type = [ `LModuleType of ModuleTypeName.t * int ]
 
 type type_ = [ `LType of TypeName.t * int ]
 
-type kind_abbreviation = [ `LKindAbbreviation of TypeName.t * int ]
+type kind_abbreviation = [ `LKindAbbreviation of KindName.t * int ]
 
 type constructor = [ `LConstructor of ConstructorName.t * int ]
 
@@ -138,7 +138,7 @@ module Name = struct
   let unsafe_type : type_ -> string = function
     | `LType (n, _) -> TypeName.to_string_unsafe n
 
-  let typed_kind_abbreviation : kind_abbreviation -> TypeName.t = function
+  let typed_kind_abbreviation : kind_abbreviation -> KindName.t = function
     | `LKindAbbreviation (n, _) -> n
 
   let module_type : module_type -> string = function
@@ -210,7 +210,7 @@ let fmt_aux (id : any) : string * int =
   | `LModule (n, i) -> (ModuleName.to_string n, i)
   | `LModuleType (n, i) -> (ModuleTypeName.to_string n, i)
   | `LType (n, i) -> (TypeName.to_string n, i)
-  | `LKindAbbreviation (n, i) -> (TypeName.to_string n, i)
+  | `LKindAbbreviation (n, i) -> (KindName.to_string n, i)
   | `LConstructor (n, i) -> (ConstructorName.to_string n, i)
   | `LField (n, i) -> (FieldName.to_string n, i)
   | `LUnboxedField (n, i) -> (UnboxedFieldName.to_string n, i)
