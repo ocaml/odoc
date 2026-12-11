@@ -253,7 +253,7 @@ let anchor_of_identifier id =
         let anchor = anchor `Type (TypeName.to_string name) in
         continue anchor parent
     | `KindAbbreviation (parent, name) ->
-        let anchor = anchor `KindAbbreviation (TypeName.to_string name) in
+        let anchor = anchor `KindAbbreviation (KindName.to_string name) in
         continue anchor parent
     | `Label _ -> assert false
     | `Exception (parent, name) ->

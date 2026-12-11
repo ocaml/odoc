@@ -190,7 +190,7 @@ and Include : sig
     s_module_types : (string * Names.ModuleTypeName.t) list;
     s_values : (string * Names.ValueName.t) list;
     s_types : (string * Names.TypeName.t) list;
-    s_kind_abbreviations : (string * Names.TypeName.t) list;
+    s_kind_abbreviations : (string * Names.KindName.t) list;
     s_classes : (string * Names.TypeName.t) list;
     s_class_types : (string * Names.TypeName.t) list;
   }
@@ -467,7 +467,9 @@ end =
 and Kind : sig
   type t =
     | Default
-    | Abbreviation of string
+    | Abbreviation of Path.KindAbbreviation.t
+    | Unresolved of string
+    | Operator of t * string list
     | Mod of t * string list
     | With of t * TypeExpr.t * Modalities.t
     | Kind_of of TypeExpr.t

@@ -162,6 +162,7 @@ end
 
 module ModuleTypeName = Name
 module TypeName = Name
+module KindName = Name
 module ConstructorName = SimpleName
 module FieldName = SimpleName
 module UnboxedFieldName = SimpleName

@@ -42,5 +42,13 @@
  (enabled_if false))
 
 (cram
- (applies_to oxcaml_unboxed_record_cmi oxcaml_kind_value)
+ (applies_to
+  oxcaml_unboxed_record_cmi
+  oxcaml_kind_value
+  oxcaml_kind_paths
+  oxcaml_kind_references
+  oxcaml_kind_operator
+  oxcaml_kind_unbound
+  oxcaml_kind_copied
+  oxcaml_kind_include_functor)
  (enabled_if %{ocaml-config:ox}))
