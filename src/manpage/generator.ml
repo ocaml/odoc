@@ -44,6 +44,7 @@ module Roff = struct
     | Space
     | Break
     | String of string
+    | Text of string  (** Escaped when printed. *)
     | Vspace
     | Indent of int * t
     | Align_line of string
@@ -79,35 +80,24 @@ module Roff = struct
 
   let macro id fmt = Format.ksprintf (fun s -> Macro (id, s)) fmt
 
-  (* copied from cmdliner *)
-  let escape s =
-    (* escapes [s] from doc language. *)
-    let markup_text_need_esc = function '.' | '\\' -> true | _ -> false in
-    let max_i = String.length s - 1 in
-    let rec escaped_len i l =
-      if i > max_i then l
-      else if markup_text_need_esc s.[i] then escaped_len (i + 1) (l + 2)
-      else escaped_len (i + 1) (l + 1)
-    in
-    let escaped_len = escaped_len 0 0 in
-    if escaped_len = String.length s then s
-    else
-      let b = Bytes.create escaped_len in
-      let rec loop i k =
-        if i > max_i then Bytes.unsafe_to_string b
-        else
-          let c = String.unsafe_get s i in
-          if not (markup_text_need_esc c) then (
-            Bytes.unsafe_set b k c;
-            loop (i + 1) (k + 1))
-          else (
-            Bytes.unsafe_set b k '\\';
-            Bytes.unsafe_set b (k + 1) c;
-            loop (i + 1) (k + 2))
-      in
-      loop 0 0
+  let escape ~at_line_start s =
+    (* escapes [s] from doc language.
 
-  let str fmt = Format.ksprintf (fun s -> String (escape s)) fmt
+       A line starting with [.] or ['] is a control line, even if the dot is
+       escaped as [\.], so these are preceded by the zero-width [\&]. *)
+    let b = Buffer.create (String.length s) in
+    String.iteri
+      (fun i c ->
+        let at_line_start = if i = 0 then at_line_start else s.[i - 1] = '\n' in
+        (match c with
+        | ('.' | '\'') when at_line_start -> Buffer.add_string b {|\&|}
+        | _ -> ());
+        (match c with '.' | '\\' -> Buffer.add_char b '\\' | _ -> ());
+        Buffer.add_char b c)
+      s;
+    Buffer.contents b
+
+  let str fmt = Format.ksprintf (fun s -> Text s) fmt
 
   let escaped fmt = Format.ksprintf (fun s -> String s) fmt
 
@@ -191,6 +181,17 @@ module Roff = struct
   let newline_if ppf b = if b then Format.pp_force_newline ppf () else ()
 
   let pp ppf t =
+    (* Whether the next character printed starts a line. *)
+    let at_line_start = ref true in
+    let print_string s =
+      if s <> "" then (
+        Format.pp_print_string ppf s;
+        at_line_start := s.[String.length s - 1] = '\n')
+    in
+    let newline_if b =
+      newline_if ppf b;
+      at_line_start := b
+    in
     let rec many ~indent ppf l =
       match l with
       | [] -> ()
@@ -198,27 +199,33 @@ module Roff = struct
           let is_macro = next_is_macro t in
           (match h with
           | Concat l -> many ~indent ppf l
-          | String s -> Format.pp_print_string ppf s
-          | Font (s, t) -> pp_font ppf s "%a" (one ~indent) t
-          | Space -> Format.fprintf ppf " "
+          | String s -> print_string s
+          | Text s -> print_string (escape ~at_line_start:!at_line_start s)
+          | Font (s, t) ->
+              at_line_start := false;
+              pp_font ppf s "%a" (one ~indent) t;
+              at_line_start := false
+          | Space -> print_string " "
           | Break ->
               pp_macro ppf "br" "";
               pp_indent ppf indent;
-              newline_if ppf (not is_macro)
+              newline_if (not is_macro)
           | Vspace ->
               pp_macro ppf "sp" "";
               pp_indent ppf indent;
-              newline_if ppf (not is_macro)
+              newline_if (not is_macro)
           | Macro (s, args) ->
               pp_macro ppf s "%s" args;
-              newline_if ppf (not is_macro)
+              newline_if (not is_macro)
           | Align_line s ->
               Format.pp_print_string ppf (s ^ ".");
-              newline_if ppf (not is_macro)
+              newline_if (not is_macro)
           | Table_cell c ->
               Format.pp_print_text ppf "T{\n";
+              at_line_start := true;
               one ~indent ppf c;
-              Format.pp_print_text ppf "\nT}"
+              Format.pp_print_text ppf "\nT}";
+              at_line_start := false
           | Indent (i, content) ->
               let indent = indent + i in
               one ~indent ppf content);

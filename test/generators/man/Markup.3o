@@ -100,7 +100,7 @@ This is a
 .UR #
 link
 .UE 
-\. It sends you to the top of this page\. Links can have markup inside them: 
+\&\. It sends you to the top of this page\. Links can have markup inside them: 
 .UR #
 \fBbold\fR
 .UE 
@@ -124,7 +124,7 @@ subscript
 .UR #
 code
 .UE 
-\. Links can also be nested 
+\&\. Links can also be nested 
 .UR #
 inside
 .UE 
@@ -132,11 +132,11 @@ inside
 .UR #
 #
 .UE 
-\. The text is filled in by odoc\. This is a shorthand link: 
+\&\. The text is filled in by odoc\. This is a shorthand link: 
 .UR #
 #
 .UE 
-\. The text is also filled in by odoc in this case\.
+\&\. The text is also filled in by odoc in this case\.
 .sp 
 This is a reference to \f[CI]foo\fR\. References can have replacement text: \f[CI]the value foo\fR\. Except for the special lookup support, references are pretty much just like links\. The replacement text can have nested styles: \f[CI]\fBbold\f[CI]\fR, \f[CI]\fIitalic\f[CI]\fR, \f[CI]emphasis\fR, \f[CI]superscript\fR, \f[CI]subscript\fR, and \f[CI]code\fR\. It's also possible to surround a reference in a style: \fB\f[CI]foo\fB\fR\. References can't be nested inside references, and links and references can't be nested inside each other\.
 .nf 
