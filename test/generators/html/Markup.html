@@ -65,6 +65,7 @@
      <li><a href="#raw-html">Raw HTML</a></li>
      <li><a href="#math">Math</a></li><li><a href="#modules">Modules</a></li>
      <li><a href="#tables">Tables</a></li><li><a href="#tags">Tags</a></li>
+     <li><a href="#block-quotes">Block quotes</a></li>
     </ul>
    </nav>
   </div>
@@ -355,6 +356,20 @@
    <ul class="at-tags">
     <li class="version"><span class="at-tag">version</span> -1</li>
    </ul>
+   <h2 id="block-quotes"><a href="#block-quotes" class="anchor"></a>
+    Block quotes
+   </h2><p>A few examples</p>
+   <blockquote><p>This is a normal quote. - author</p></blockquote>
+   <p>a separating comment, the next quote only has one word</p>
+   <blockquote><p>word</p></blockquote><p>a separating line.</p>
+   <blockquote>
+    <p>this quote has <b>some</b> <i>formatting</i>, as well as 
+     <code>code</code>, newlines,
+    </p><ul><li>lists</li><li>of</li><li>elements</li></ul>
+    <p>and also nested quotes</p><blockquote><p>nested</p></blockquote>
+    <p>return to quote level 1.</p>
+   </blockquote><p>And an empty quote:</p><blockquote></blockquote>
+   <p>some text afterwards.</p>
    <div class="odoc-spec">
     <div class="spec value anchored" id="val-foo">
      <a href="#val-foo" class="anchor"></a>

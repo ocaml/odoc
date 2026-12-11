@@ -35,11 +35,11 @@ let print line_directives oc location value =
 
 let rec nestable_block_element line_directives oc names v =
   match v.Loc.value with
-  | `Verbatim _ | `Modules _ | `Math_block _ | `Media _ | `Paragraph _ -> ()
   | `Code_block { Ast.content = { value; location }; meta; _ }
     when needs_extraction names meta ->
       print line_directives oc location value
-  | `Code_block _ -> ()
+  | `Verbatim _ | `Modules _ | `Math_block _ | `Media _ | `Paragraph _ | `Code_block _ -> ()
+  | `Block_quote contents -> List.iter (nestable_block_element line_directives oc names) contents
   | `List (_, _, l) ->
       List.iter (List.iter (nestable_block_element line_directives oc names)) l
   | `Table ((table, _), _) ->

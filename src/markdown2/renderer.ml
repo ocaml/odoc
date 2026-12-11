@@ -120,6 +120,7 @@ module Block = struct
     | Ordered_list of t list (* 1. item *)
     | Paragraph of Inline.t (* paragraph *)
     | Table of Table.t
+    | Block_quote of t list (* > quote *)
   let empty = Blocks []
 end
 
@@ -216,12 +217,26 @@ module Context = struct
     c.renderer.block c d
 end
 
-type indent = [ `I of int | `L of int * string * int * Uchar.t option ]
+type indent =
+  | Nothing
+  | Spaces of int * indent
+  | Quote of indent
+  | List_bullet of (int * string * int * Uchar.t option) * indent
+
+let rev_indent i =
+  let rec aux i1 i2 =
+    match i1 with
+    | Nothing -> i2
+    | Spaces (n, is) -> aux is (Spaces (n, i2))
+    | Quote is -> aux is (Quote i2)
+    | List_bullet (contents, is) -> aux is (List_bullet (contents, i2))
+  in
+  aux i Nothing
 
 type state = {
   newline_to_output : string;
   mutable start_of_text : bool;
-  mutable identation_stack : indent list;
+  mutable indentation_stack : indent;
 }
 
 let state : state Context.State.t = Context.State.make ()
@@ -229,7 +244,11 @@ let get_state c = Context.State.get c state
 let init_context c _d =
   Context.State.set c state
     (Some
-       { newline_to_output = "\n"; start_of_text = true; identation_stack = [] })
+       {
+         newline_to_output = "\n";
+         start_of_text = true;
+         indentation_stack = Nothing;
+       })
 
 module Char_set = Set.Make (Char)
 
@@ -355,21 +374,31 @@ let newline c =
 
 let push_indent c n =
   let state = get_state c in
-  state.identation_stack <- n :: state.identation_stack
+  match n with
+  | Nothing -> ()
+  | Spaces (n, _) ->
+      state.indentation_stack <- Spaces (n, state.indentation_stack)
+  | Quote _ -> state.indentation_stack <- Quote state.indentation_stack
+  | List_bullet (contents, _) ->
+      state.indentation_stack <- List_bullet (contents, state.indentation_stack)
 
 let pop_indent c =
   let state = get_state c in
-  match state.identation_stack with
-  | [] -> ()
-  | ns -> state.identation_stack <- List.tl ns
+  match state.indentation_stack with
+  | Nothing -> ()
+  | Spaces (_, is) | Quote is | List_bullet (_, is) ->
+      state.indentation_stack <- is
 
 let rec indent c =
   let rec loop c acc = function
-    | [] -> acc
-    | (`I n as i) :: is ->
+    | Nothing -> acc
+    | Spaces (n, is) ->
         nchars c n ' ';
-        loop c (i :: acc) is
-    | `L (before, m, after, task) :: is ->
+        loop c (Spaces (n, acc)) is
+    | Quote is ->
+        Context.string c "> ";
+        loop c (Quote acc) is
+    | List_bullet ((before, m, after, task), is) ->
         nchars c before ' ';
         Context.string c m;
         nchars c after ' ';
@@ -383,11 +412,11 @@ let rec indent c =
               after + 4
         in
         (* On the next call we'll just indent for the list item *)
-        loop c (`I (before + String.length m + after) :: acc) is
-    | _ -> []
+        let new_indent = before + String.length m + after in
+        loop c (Spaces (new_indent, acc)) is
   in
   let state = get_state c in
-  state.identation_stack <- loop c [] (List.rev state.identation_stack)
+  state.indentation_stack <- loop c Nothing (rev_indent state.indentation_stack)
 
 and link_label_lines c lines = escaped_tight_block_lines c esc_link_label lines
 
@@ -507,7 +536,6 @@ let code_block c (cb : Block.code_block) =
   let info_string = cb.info_string in
   let code = cb.code in
   newline c;
-  push_indent c (`I 0);
   indent c;
   Context.string c opening;
   string_node_option c info_string;
@@ -538,7 +566,7 @@ let unordered_item c marker i =
   let before = 0 in
   let after = 1 in
   let task = None in
-  push_indent c (`L (before, marker, after, task));
+  push_indent c (List_bullet ((before, marker, after, task), Nothing));
   Context.block c i;
   pop_indent c
 
@@ -547,7 +575,7 @@ let ordered_item c num i =
   let marker = Int.to_string num ^ "." in
   let after = 1 in
   let task = None in
-  push_indent c (`L (before, marker, after, task));
+  push_indent c (List_bullet ((before, marker, after, task), Nothing));
   Context.block c i;
   pop_indent c;
   num + 1
@@ -603,6 +631,11 @@ let table c t =
   in
   List.iter (row c) (Block.Table.rows t)
 
+let block_quote c (q : doc list) =
+  push_indent c (Quote Nothing);
+  List.iter (fun d -> Context.block c d) q;
+  pop_indent c
+
 let block c = function
   | Block.Blank_line -> blank_line c ""
   | Block.Blocks bs -> List.iter (Context.block c) bs
@@ -613,6 +646,7 @@ let block c = function
   | Block.Ordered_list l -> ordered_list c l
   | Block.Paragraph p -> paragraph c p
   | Block.Table t -> table c t
+  | Block.Block_quote q -> block_quote c q
 
 let to_string d =
   let t = { init_context; inline; block } in

@@ -129,6 +129,8 @@ let code_block pp ppf x =
   Fmt.cut ppf ();
   mend ppf name
 
+let block_quote pp ppf x = env "quote" pp ppf x
+
 let includegraphics pp = create "includegraphics" pp
 
 let section pp = create "section" pp

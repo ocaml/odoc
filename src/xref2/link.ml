@@ -260,6 +260,11 @@ let rec comment_nestable_block_element_needs_resolving
                    e.Location_.value)
                cell))
         data
+  | `Block_quote elts ->
+      List.exists
+        (fun e ->
+          comment_nestable_block_element_needs_resolving e.Location_.value)
+        elts
   | `Modules _ -> true
   | `Media (`Reference _, _, _) -> true
   | `Media (`Link _, _, _) -> false
@@ -394,6 +399,9 @@ and comment_nestable_block_element env warnings_tag parent ~loc:_
               ~tools_error:(`Reference e) `Resolve;
           orig)
   | `Media _ as orig -> orig
+  | `Block_quote contents ->
+      `Block_quote
+        (comment_nestable_block_element_list env warnings_tag parent contents)
 
 and comment_nestable_block_element_list env warnings_tag parent
     (xs : Comment.nestable_block_element Comment.with_location list) =
