@@ -57,6 +57,8 @@
 - Fix OxCaml unboxed records in cmi (@art-w, #1523)
 - Fix a multitude of small, file reading/writing related issues on Windows
   (@Leonidas-from-XIV, #1509)
+- Fix lines starting with `.` or `'` being dropped from manpages
+  (@KushagraGupta02, #1535, #1546)
 
 # 3.2.1
 

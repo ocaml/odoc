@@ -25,3 +25,7 @@
 (cram
  (applies_to parameterized parameterized_compiler)
  (enabled_if %{ocaml-config:ox}))
+
+(cram
+ (applies_to man_line_start)
+ (enabled_if %{bin-available:groff}))

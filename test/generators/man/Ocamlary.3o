@@ -67,7 +67,7 @@ You may find more information about this HTML documentation renderer at
 .UR https://github.com/dsheets/ocamlary
 github\.com/dsheets/ocamlary
 .UE 
-\.
+\&\.
 .nf 
 .sp 
 .fi 
@@ -1528,7 +1528,7 @@ A mystery wrapped in an ellipsis
 .fi 
 .br 
 .ti +2
-'a poly_ext
+\&'a poly_ext
 .nf 
 .sp 
 \f[CB]type\fR poly_ext += 

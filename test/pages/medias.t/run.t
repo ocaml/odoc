@@ -79,7 +79,7 @@ Testing latex and manpages
   $ odoc man-generate -o man _odoc/pkg1/page-index.odocl
   $ cat man/pkg1/index.3o | grep gif
   caml\.gif
-  \./caqzdqzdml\.gif
+  \&\./caqzdqzdml\.gif
   $ cat man/pkg1/index.3o | grep "With alt text"
   With alt text and {b emphasis}
   With alt text and {b emphasis}

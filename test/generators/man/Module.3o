@@ -22,7 +22,7 @@ The module needs at least one signature item, otherwise a bug causes the compile
 .UR https://caml.inria.fr/mantis/view.php?id=7701
 https://caml\.inria\.fr/mantis/view\.php?id=7701
 .UE 
-\.
+\&\.
 .nf 
 .sp 
 \f[CB]module\fR \f[CB]type\fR S = \f[CB]sig\fR
