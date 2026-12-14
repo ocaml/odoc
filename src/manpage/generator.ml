@@ -401,6 +401,10 @@ let rec block (l : Block.t) =
       | Source (_, content) ->
           env "EX" "EE" "" (source_code content) ++ continue rest
       | Math s -> math s ++ continue rest
+      | Block_quote s ->
+          (* [in] increases indentation for the quote block.
+             [ll] reduces line length, so that the quote doesn't overfill to the right. *)
+          env "in" "in" "+5" (env "ll" "ll" "-5" (block s)) ++ continue rest
       | Verbatim content -> env "EX" "EE" "" (str "%s" content) ++ continue rest
       | Raw_markup t -> raw_markup t ++ continue rest)
 

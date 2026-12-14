@@ -235,7 +235,30 @@ v}
     @see "Foo" this document
     @since 0
     @before 1.0 it was in b{^e}t{_a}
-    @version -1 *)
+    @version -1
+
+    {1 Block quotes}
+
+    A few examples
+
+    {quote This is a normal quote. - author}
+    a separating comment, the next quote only has one word
+    {quote word}
+    
+    a separating line.
+
+    {quote this quote has {b some} {i formatting}, as well as [code],
+    newlines,
+    - lists
+    - of
+    - elements
+
+    and also nested quotes
+    {quote nested}
+    return to quote level 1.}
+    And an empty quote:
+    {quote}
+    some text afterwards. *)
 
 val foo : unit
 (** Comments in structure items {b support} {e markup}, t{^o}{_o}. *)

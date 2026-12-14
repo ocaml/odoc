@@ -249,6 +249,37 @@ Each comment can end with zero or more tags. Here are some examples:
 \begin{description}\kern-\topsep
 \makeatletter\advance\@topsepadd-\topsep\makeatother% topsep is hardcoded
 \item[{version}]{-1}\end{description}%
+\subsection{Block quotes\label{Markup--block-quotes}}%
+A few examples
+
+\begin{quote}This is a normal quote. - author
+
+\end{quote}%
+a separating comment, the next quote only has one word
+
+\begin{quote}word
+
+\end{quote}%
+a separating line.
+
+\begin{quote}this quote has \bold{some} \emph{formatting}, as well as \ocamlinlinecode{code}, newlines,
+
+\begin{itemize}\item{lists}%
+\item{of}%
+\item{elements}\end{itemize}%
+and also nested quotes
+
+\begin{quote}nested
+
+\end{quote}%
+return to quote level 1.
+
+\end{quote}%
+And an empty quote:
+
+\begin{quote}\end{quote}%
+some text afterwards.
+
 \label{Markup--val-foo}\ocamlcodefragment{\ocamltag{keyword}{val} foo : unit}\begin{ocamlindent}Comments in structure items \bold{support} \emph{markup}, t\textsuperscript{o}\textsubscript{o}.\end{ocamlindent}%
 \medbreak
 Some modules to support references.

@@ -174,6 +174,35 @@ see Foo this document
 since 0
 before 1\.0 it was in beta
 version \-1
+
+## Block quotes
+
+A few examples
+
+> This is a normal quote. - author
+
+a separating comment, the next quote only has one word
+
+> word
+
+a separating line.
+
+> this quote has **some** *formatting*, as well as `code`, newlines,
+> 
+> - lists
+> - of
+> - elements
+> and also nested quotes
+> 
+> > nested
+> 
+> return to quote level 1.
+
+And an empty quote:
+
+> 
+some text afterwards.
+
 ```ocaml
 val foo : unit
 ```
