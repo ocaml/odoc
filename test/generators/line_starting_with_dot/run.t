@@ -40,7 +40,7 @@ Render the manpage to plaintext:
 
   $ export MANWIDTH=255
   $ export MANPAGER=cat
-  $ man -M $MANPATH 3o Doc 2> /dev/null | col -bx | awk '{ gsub (/[ ]+/, " ", $0); gsub(/^[ ]*/, "", $0); print }' | awk 'BEGIN {RS=""}{gsub(/\n+/,"\n",$0); print $0}'
+  $ man -M $MANPATH 3o Doc 2> /dev/null | sed -e :a -e "s/.\{0,1\}$(printf "\b")//;ta" | awk '{ gsub (/[ ]+/, " ", $0); gsub(/^[ ]*/, "", $0); print }' | awk 'BEGIN {RS=""}{gsub(/\n+/,"\n",$0); print $0}'
   Doc(3) OCaml Library Doc(3)
   Name
   Doc
