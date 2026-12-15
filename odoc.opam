@@ -53,6 +53,7 @@ depends: [
   "yojson" {>= "2.1.0" & with-test}
   "sexplib0" {with-test}
   "conf-jq" {with-test}
+  "conf-man" {with-test}
   "bos" {with-test}
 ]
 
