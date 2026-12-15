@@ -36,11 +36,20 @@ Set up the man directory structure properly:
   $ # has to be absolute for macOS
   $ export MANPATH=$(pwd)/man
 
+Figure out the man command. Ubuntu sometimes moves `man` to `man.REAL` if the
+system is minimized which replaces man with a shell script that errors out.
+
+  $ if command -v man.REAL > /dev/null; then
+  >   MAN=$(command -v man.REAL)
+  > else
+  >   MAN=$(command -v man)
+  > fi
+
 Render the manpage to plaintext:
 
   $ export MANWIDTH=255
   $ export MANPAGER=cat
-  $ man -M $MANPATH 3o Doc 2> /dev/null | sed -e :a -e "s/.\{0,1\}$(printf "\b")//;ta" | awk '{ gsub (/[ ]+/, " ", $0); gsub(/^[ ]*/, "", $0); print }' | awk 'BEGIN {RS=""}{gsub(/\n+/,"\n",$0); print $0}'
+  $ $MAN -M $MANPATH 3o Doc 2> /dev/null | sed -e :a -e "s/.\{0,1\}$(printf "\b")//;ta" | awk '{ gsub (/[ ]+/, " ", $0); gsub(/^[ ]*/, "", $0); print }' | awk 'BEGIN {RS=""}{gsub(/\n+/,"\n",$0); print $0}'
   Doc(3) OCaml Library Doc(3)
   Name
   Doc
