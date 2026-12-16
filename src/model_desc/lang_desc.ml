@@ -403,6 +403,8 @@ and kind_annotation =
     (function
     | Default -> C0 "Default"
     | Abbreviation x -> C ("Abbreviation", x, string)
+    | Operator (x1, x2) ->
+        C ("Operator", (x1, x2), Pair (kind_annotation, List string))
     | Mod (x1, x2) -> C ("Mod", (x1, x2), Pair (kind_annotation, List string))
     | With (x1, x2, x3) ->
         C

@@ -481,6 +481,11 @@ module Make (Syntax : SYNTAX) = struct
       match k with
       | Default -> O.noop
       | Abbreviation name -> O.txt name
+      | Operator (base, axes) ->
+          let res =
+            kind_operand base ++ O.txt (" " ^ String.concat ~sep:" " axes)
+          in
+          enclose_parens_if_needed res
       | Mod (base, modes) ->
           let res =
             kind_annotation ~needs_parentheses:true base
@@ -504,6 +509,11 @@ module Make (Syntax : SYNTAX) = struct
                 kind_annotation ~needs_parentheses:true k)
           in
           enclose_parens_if_needed res
+
+    and kind_operand (k : Odoc_model.Lang.Kind.t) =
+      match k with
+      | Abbreviation _ | Operator _ -> kind_annotation k
+      | _ -> kind_annotation ~needs_parentheses:true k
 
     and kind_is_default = function
       | Odoc_model.Lang.Kind.Default | Abbreviation "value" ->

@@ -468,6 +468,7 @@ and Kind : sig
   type t =
     | Default
     | Abbreviation of string
+    | Operator of t * string list
     | Mod of t * string list
     | With of t * TypeExpr.t * Modalities.t
     | Kind_of of TypeExpr.t

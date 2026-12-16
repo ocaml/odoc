@@ -557,6 +557,12 @@ let read_parsetree_modes (modes : Parsetree.modes) =
 let read_kind_abbreviation lid =
   Kind.Abbreviation (Format.asprintf "%a" Pprintast.longident lid)
 
+let kind_operator (k : Kind.t) axes =
+  match k, axes with
+  | _, [] -> k
+  | Operator (k', axes'), _ -> Operator (k', axes' @ axes)
+  | _ -> Operator (k, axes)
+
 let rec read_parsetree_core_type (ct : Parsetree.core_type) =
   let open TypeExpr in
   match ct.ptyp_desc with
@@ -657,8 +663,9 @@ and read_jkind (jk : Parsetree.jkind_annotation) =
   match jk.pjka_desc with
   | Pjk_default -> Default
   | Pjk_abbreviation s -> read_kind_abbreviation s.txt
-  (* The model has no scannable axis annotations. *)
-  | Pjk_operator (jk', _) -> read_jkind jk'
+  | Pjk_operator (jk', axes) ->
+    kind_operator (read_jkind jk')
+      (List.map (fun (a : _ Location.loc) -> a.txt) axes)
   | Pjk_mod (jk', modes) ->
     Mod (read_jkind jk', read_parsetree_modes modes)
   | Pjk_with (jk', cty, modalities) ->
@@ -1273,9 +1280,8 @@ let read_jkind_const : type l r. env -> (l * r) Jkind.Const.t -> Odoc_model.Lang
   let desc = const in
   let rec conv = function
     | Outcometree.Ojkind_const_default -> Default
-    | Ojkind_const_abbreviation (name, []) -> Abbreviation name
     | Ojkind_const_abbreviation (name, axes) ->
-        Abbreviation (String.concat " " (name :: axes))
+        kind_operator (Abbreviation name) axes
     | Ojkind_const_mod (Some k, modes) -> Mod (conv k, modes)
     | Ojkind_const_mod (None, modes) -> Mod (Default, modes)
     | Ojkind_const_product ks -> Product (List.map conv ks)
