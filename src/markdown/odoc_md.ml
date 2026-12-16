@@ -40,29 +40,58 @@ let mk_page input_s id elements =
     frontmatter;
   }
 
-let run input_s parent_id_opt odoc_dir =
-  (* Construct the id of this page *)
-  let page_name = Filename.basename input_s |> Filename.chop_extension in
-  let parent_id =
-    match parent_id_opt with
-    | Some parent_id_str -> Odoc_odoc.Compile.mk_id parent_id_str
-    | None -> None
-  in
-  let id =
-    Odoc_model.Paths.Identifier.Mk.leaf_page
-      (parent_id, Odoc_model.Names.PageName.make_std page_name)
-  in
-
-  let content, warnings = parse id input_s in
-  let page = mk_page input_s id content in
-
+let run input_s parent_id_opt odoc_dir output_file =
   let output =
-    let fname = "page-" ^ page_name ^ ".odoc" in
-    match parent_id_opt with
-    | None -> Fpath.(v odoc_dir / fname)
-    | Some parent_id_str -> Fpath.(v odoc_dir // v parent_id_str / fname)
+    (* Input files may have no extension (e.g. [README]). *)
+    let fname () =
+      "page-"
+      ^ (Filename.basename input_s |> Filename.remove_extension)
+      ^ ".odoc"
+    in
+    match (output_file, odoc_dir) with
+    | Some f, _ ->
+        if String.starts_with ~prefix:"page-" (Filename.basename f) then
+          Ok (Fpath.v f)
+        else
+          Error
+            (`Msg
+               "The name of the .odoc file given with -o must start with \
+                'page-'.")
+    | None, Some odoc_dir -> (
+        match parent_id_opt with
+        | None -> Ok Fpath.(v odoc_dir / fname ())
+        | Some parent_id_str ->
+            Ok Fpath.(v odoc_dir // v parent_id_str / fname ()))
+    | None, None -> Error (`Msg "Either -o or --output-dir must be given.")
   in
-  Odoc_odoc.Odoc_file.save_page output ~warnings page
+  (* Matching [odoc compile], the page is named after its .odoc file. *)
+  let page_name output =
+    Odoc_odoc.Compile.name_of_output ~prefix:"page-"
+      (Odoc_odoc.Fs.File.of_string (Fpath.to_string output))
+  in
+  let page output =
+    let parent_id =
+      match parent_id_opt with
+      | Some parent_id_str -> Odoc_odoc.Compile.mk_id parent_id_str
+      | None -> None
+    in
+    let id =
+      Odoc_model.Paths.Identifier.Mk.leaf_page
+        (parent_id, Odoc_model.Names.PageName.make_std (page_name output))
+    in
+    let content, warnings = parse id input_s in
+    (mk_page input_s id content, warnings)
+  in
+  match output with
+  | Error (`Msg m) ->
+      Printf.eprintf "%s\n%!" m;
+      exit 1
+  | Ok output ->
+      let page, warnings = page output in
+      Odoc_odoc.Fs.Directory.mkdir_p
+        (Odoc_odoc.Fs.Directory.of_string
+           (Fpath.to_string (Fpath.parent output)));
+      Odoc_odoc.Odoc_file.save_page output ~warnings page
 
 open Cmdliner
 
@@ -81,14 +110,23 @@ let parent_id =
 let output_dir =
   let doc =
     "Output file directory. The output file will be put in the parent-id path \
-     below this."
+     below this. Not needed when $(b,-o) is given."
   in
-  Arg.(
-    required & opt (some string) None & info ~docv:"PATH" ~doc [ "output-dir" ])
+  Arg.(value & opt (some string) None & info ~docv:"PATH" ~doc [ "output-dir" ])
+
+let output_file =
+  let doc =
+    "Output file path; overrides the path computed from $(b,--parent-id) and \
+     $(b,--output-dir). Its name must start with $(b,page-), and the page is \
+     named after it (matching $(b,odoc compile)): $(b,-o dir/page-foo.odoc) \
+     produces a page $(i,foo) under the parent set by $(b,--parent-id), \
+     regardless of $(i,dir)."
+  in
+  Arg.(value & opt (some string) None & info ~docv:"PATH.odoc" ~doc [ "o" ])
 
 let cmd =
   let doc = "Compile a markdown file to an odoc page-*.odoc file." in
   let info = Cmd.info "odoc-md" ~doc in
-  Cmd.v info Term.(const run $ input $ parent_id $ output_dir)
+  Cmd.v info Term.(const run $ input $ parent_id $ output_dir $ output_file)
 
 let () = Cmdliner.(exit @@ Cmd.eval cmd)

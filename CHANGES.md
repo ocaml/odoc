@@ -19,6 +19,14 @@
 - Allow to break link into multiple lines (@Tim-ats-d, #1439)
 - Support for atomic annotation (@ElectreAAS, #1496)
 - Support for OxCaml parameterized libraries (@art-w, #1464)
+- `odoc compile` and `odoc compile-impl`: `-o` takes precedence over the path
+  computed from `--parent-id` and `--output-dir`, and `--output-dir` is then
+  not required. `compile-impl` gains `-o`, whose file name must be
+  `impl-<module>.odoc` (@jonludlam, #1462)
+- `odoc-md` and `odoc compile-asset`: add `-o` to override the output path
+  computed from `--parent-id` and `--output-dir` (matching `odoc compile`);
+  the file name must start with `page-` or `asset-`, and pages are named
+  after the output file (@jonludlam, #1462)
 - `{!modules: ...}` lists accept path references such as
   `{!modules: /lib/Module}` (@jonludlam, #1503)
 - Support for strikethrough text (@Leonidas-from-XIV, #1515)
