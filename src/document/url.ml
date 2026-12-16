@@ -324,7 +324,7 @@ module Anchor = struct
     | `KindAbbreviation (parent, name) ->
         let page = Path.from_identifier (parent :> Path.any) in
         let kind = `KindAbbreviation in
-        let name = TypeName.to_string name in
+        let name = KindName.to_string name in
         { page; anchor = Format.asprintf "%a-%s" pp_kind kind name; kind }
     | `Extension (parent, name) ->
         let page = Path.from_identifier (parent :> Path.any) in

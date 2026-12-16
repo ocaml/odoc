@@ -13,6 +13,7 @@ module Names = struct
   let moduletypename = To_string ModuleTypeName.to_string
 
   let typename = To_string TypeName.to_string
+  let kindname = To_string KindName.to_string
 
   let classname = To_string TypeName.to_string
 
@@ -130,7 +131,7 @@ module General_paths = struct
             C
               ( "`KindAbbreviation",
                 ((parent :> id_t), name),
-                Pair (identifier, Names.typename) )
+                Pair (identifier, Names.kindname) )
         | `Constructor (parent, name) ->
             C
               ( "`Constructor",

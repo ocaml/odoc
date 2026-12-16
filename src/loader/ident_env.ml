@@ -549,8 +549,8 @@ let add_items : Id.Signature.t -> item list -> t -> t = fun parent items env ->
       let is_shadowed = kind_abbreviation_name_exists name rest in
       let identifier, shadowed =
         if is_shadowed
-        then Mk.kind_abbreviation(parent, TypeName.shadowed_of_string name), t :: env.shadowed
-        else Mk.kind_abbreviation(parent, (if is_hidden_item then TypeName.hidden_of_string else TypeName.make_std) name), env.shadowed
+        then Mk.kind_abbreviation(parent, KindName.shadowed_of_string name), t :: env.shadowed
+        else Mk.kind_abbreviation(parent, (if is_hidden_item then KindName.hidden_of_string else KindName.make_std) name), env.shadowed
       in
       let kind_abbreviations = Ident.add t identifier env.kind_abbreviations in
       (match loc with | Some l -> LocHashtbl.add env.loc_to_ident l (identifier :> Id.any) | _ -> ());

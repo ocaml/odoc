@@ -461,7 +461,7 @@ let rec signature_items id map items =
         let name = Ident.Name.typed_kind_abbreviation id in
         let name =
           match
-            List.assoc_opt (TypeName.to_string name)
+            List.assoc_opt (KindName.to_string name)
               map.shadowed.s_kind_abbreviations
           with
           | Some shadowed -> shadowed
