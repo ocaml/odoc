@@ -268,8 +268,8 @@ module Identifier : sig
       Signature.t * TypeName.t -> [> `Type of Signature.t * TypeName.t ]
 
     val kind_abbreviation :
-      Signature.t * TypeName.t ->
-      [> `KindAbbreviation of Signature.t * TypeName.t ]
+      Signature.t * KindName.t ->
+      [> `KindAbbreviation of Signature.t * KindName.t ]
 
     val core_type : string -> [> `CoreType of TypeName.t ]
 

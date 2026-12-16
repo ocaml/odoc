@@ -1459,7 +1459,7 @@ module Make (Syntax : SYNTAX) = struct
     let internal_kind_abbreviation t =
       let open Lang.KindAbbreviation in
       match t.id with
-      | `KindAbbreviation (_, name) when TypeName.is_hidden name -> true
+      | `KindAbbreviation (_, name) when KindName.is_hidden name -> true
       | _ -> false
 
     let internal_module_substitution t =

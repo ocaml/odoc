@@ -60,7 +60,7 @@ let rec of_id x =
   | `Type (parent, name) ->
       ret "Type" (TypeName.to_string name) :: of_id (parent :> t)
   | `KindAbbreviation (parent, name) ->
-      ret "KindAbbreviation" (TypeName.to_string name) :: of_id (parent :> t)
+      ret "KindAbbreviation" (KindName.to_string name) :: of_id (parent :> t)
   | `Constructor (parent, name) ->
       ret "Constructor" (ConstructorName.to_string name) :: of_id (parent :> t)
   | `Field (parent, name) ->
@@ -118,7 +118,7 @@ let rec prefix_name_kind_of_id (n : Odoc_model.Paths.Identifier.t) =
   | `Type (parent, name) ->
       (prefix_of_parent parent, TypeName.to_string name, "type")
   | `KindAbbreviation (parent, name) ->
-      (prefix_of_parent parent, TypeName.to_string name, "kind")
+      (prefix_of_parent parent, KindName.to_string name, "kind")
   | `Constructor (parent, name) ->
       (prefix_of_parent parent, ConstructorName.to_string name, "constructor")
   | `Field (parent, name) ->

@@ -767,7 +767,7 @@ module Fmt = struct
     | `KindAbbreviation (parent, name) ->
         Format.fprintf ppf "%a.%s" (model_identifier c)
           (parent :> id)
-          (TypeName.to_string name)
+          (KindName.to_string name)
     | `Value (parent, name) ->
         Format.fprintf ppf "%a.%s" (model_identifier c)
           (parent :> id)
