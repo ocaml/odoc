@@ -11,4 +11,4 @@ Recent\.Z\.Y\.X
 .SH Documentation
 .sp 
 .nf 
-\f[CB]type\fR 'a t
+\f[CB]type\fR \&'a t
