@@ -22,6 +22,7 @@ unrelated top-level module, and links to it (BROKEN):
   <a href="../index.html">Up</a>
   <a href="../../index.html">Index</a>
   <a href="../index.html">A</a>
+  <a href="../X/index.html#kind-sk">X.sk</a>
   <a href="../F/index.html#type-t">F(Arg).t</a>
 
 In [S with type t = int], the constraint carries the annotation [sk] of [t] as
@@ -42,10 +43,11 @@ of its declaration, which links to [T]'s own copy of [sk]:
   <a href="../index.html">Up</a>
   <a href="../../index.html">Index</a>
   <a href="../index.html">A</a>
+  <a href="#kind-sk">sk</a>
 
 An annotation written where it is read is resolved in scope:
 
   $ grep 'id :' md/A.md
   val id : ('a : X.sk). 'a -> 'a
   $ grep -o '<a href="[^"]*">X.sk</a>' html/A/index.html
-  [1]
+  <a href="X/index.html#kind-sk">X.sk</a>

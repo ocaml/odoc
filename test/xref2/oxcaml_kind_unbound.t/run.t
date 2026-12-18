@@ -23,5 +23,5 @@ so it cannot find [mk] (KNOWN LIMITATION):
 Only [immediate] is built in:
 
   $ odoc_print a.odocl | jq -c '.content.Module.items[] | select(.Type) | {(.Type[1].id."`Type"[1]): .Type[1].equation.kind}'
-  {"o":{"Abbreviation":"mk"}}
-  {"b":{"Abbreviation":"immediate"}}
+  {"o":{"Unresolved":"mk"}}
+  {"b":{"Abbreviation":{"`Resolved":{"`CoreKind":"immediate"}}}}

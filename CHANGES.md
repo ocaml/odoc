@@ -26,6 +26,7 @@
 - Support for OxCaml 5.4.0-ox9 (@avsm, #1526)
 - Render OxCaml kind abbreviations (@art-w, #1524)
 - Add support for block quotes (@ElectreAAS, #1525)
+- Links for OxCaml kind abbreviations (@art-w, #1467)
 
 ### Performance
 - Memoize doc-comment parsing and skip doc rebuilding during link when nothing needs resolution (@jonludlam, #1480)
