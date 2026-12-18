@@ -170,6 +170,7 @@ let leaf_inline_element : Comment.leaf_inline_element -> Inline.one = function
   | `Word s -> inline @@ Text (collapse_whitespace s)
   | `Code_span s -> inline @@ Source (source_of_code s)
   | `Math_span s -> inline @@ Math s
+  | `Footnote s -> inline @@ Footnote s
   | `Raw_markup (target, s) -> inline @@ Raw_markup (target, s)
 
 let rec non_link_inline_element : Comment.non_link_inline_element -> Inline.one

@@ -40,6 +40,9 @@ module Roff = struct
   type t =
     | Concat of t list
     | Font of string * t
+    (* Requests are .lower-case *)
+    | Request of string * string
+    (* Macros are .CAPITAL-CASE *)
     | Macro of string * string
     | Space
     | Break
@@ -78,6 +81,8 @@ module Roff = struct
   let indent i content = Indent (i, content)
 
   let macro id fmt = Format.ksprintf (fun s -> Macro (id, s)) fmt
+
+  let request id fmt = Format.ksprintf (fun s -> Request (id, s)) fmt
 
   (* copied from cmdliner *)
   let escape s =
@@ -177,13 +182,16 @@ module Roff = struct
     List.rev @@ loop [] [ x ]
 
   let rec next_is_macro = function
-    | (Vspace | Break | Macro _) :: _ -> true
+    | (Vspace | Break | Macro _ | Request _) :: _ -> true
     | Concat l :: _ -> next_is_macro l
     | Font (_, content) :: _ | Indent (_, content) :: _ ->
         next_is_macro [ content ]
-    | _ -> false
+    | (Space | String _ | Align_line _ | Table_cell _) :: _ -> false
+    | [] -> false
 
   let pp_macro ppf s fmt = Format.fprintf ppf ("@\n.%s " ^^ fmt) s
+
+  let pp_request ppf s fmt = Format.fprintf ppf (".%s " ^^ fmt ^^ "\n..") s
 
   let pp_indent ppf indent =
     if indent = 0 then () else pp_macro ppf "ti" "+%d" indent
@@ -208,6 +216,9 @@ module Roff = struct
           | Vspace ->
               pp_macro ppf "sp" "";
               pp_indent ppf indent;
+              newline_if ppf (not is_macro)
+          | Request (s, args) ->
+              pp_request ppf s "%s" args;
               newline_if ppf (not is_macro)
           | Macro (s, args) ->
               pp_macro ppf s "%s" args;
@@ -247,7 +258,8 @@ let strip l =
     | [] -> acc
     | h :: t -> (
         match h.Inline.desc with
-        | Text _ | Entity _ | Raw_markup _ | Math _ -> loop (h :: acc) t
+        | Text _ | Entity _ | Raw_markup _ | Math _ | Footnote _ ->
+            loop (h :: acc) t
         | Linebreak -> loop acc t
         | Styled (sty, content) ->
             let h =
@@ -316,6 +328,7 @@ and inline (l : Inline.t) =
           font "CI" (inline @@ strip content) ++ inline rest
       | Source content -> source_code content ++ inline rest
       | Math s -> math s ++ inline rest
+      | Footnote f -> env "FS" "FE" "" (str "%s" f) ++ inline rest
       | Raw_markup t -> raw_markup t ++ inline rest)
 
 let table pp { Table.data; align } =
@@ -549,11 +562,33 @@ let on_sub subp =
   | `Page p -> if Link.should_inline p.Subpage.content.url then Some 1 else None
   | `Include incl -> if inline_subpage incl.Include.status then Some 0 else None
 
+let footnote_setup =
+  request "de"
+    {|FS
+.FS-MARK \\$@
+.ie \\n[.$] .fn*do-FS "\\$1" no
+.el \{\
+.	ie \\n[fn*text-num]>\\n[fn*note-num] .fn*do-FS \\n+[fn*note-num]
+.	el .fn*do-FS
+.\}|}
+  ++ request "de" "FS-MARK"
+  ++ request "de"
+  {|FE
+.ie !\\n[fn*open] .@error .FE without .FS
+.el \{\
+.	nr fn*open 0
+.	br
+.	ev
+.	fn*end-div
+.\}|}
+
 let page p =
   reset_heading ();
   let header, preamble = Doctree.PageTitle.render_title p in
   let header = header @ Shift.compute ~on_sub preamble in
   let i = Shift.compute ~on_sub p.items in
+  (* footnote_setup
+  ++  *)
   macro "TH" {|%s 3 "" "Odoc" "OCaml Library"|} p.url.name
   ++ macro "SH" "Name"
   ++ str "%s" (String.concat ~sep:"." @@ Link.for_printing p.url)

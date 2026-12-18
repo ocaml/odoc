@@ -58,6 +58,7 @@ and compute_length_inline (t : Types.Inline.t) : int =
     | Styled (_, t) | Link { content = t; _ } -> acc + compute_length_inline t
     | Source s -> acc + compute_length_source s
     | Math _ -> assert false
+    | Footnote _ -> assert false
     | Raw_markup _ -> assert false
     (* TODO *)
   in

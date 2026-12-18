@@ -121,7 +121,7 @@ let elt_size (x : elt) =
   | Code_fragment _ | Tag _ | Break _ | Ligaturable _ ->
       Small
   | List _ | Section _ | Verbatim _ | Raw _ | Code_block _ | Indented _
-  | Description _ | Image _ | Block_quote _ ->
+  | Description _ | Image _ | Block_quote _ | Footnote _ ->
       Large
   | Table _ | Layout_table _ -> Huge
 
@@ -193,6 +193,7 @@ let rec pp_elt ppf = function
   | Tag (s, t) -> tag s ppf t
   | Image target -> Raw.includegraphics Fpath.pp ppf target
   | Block_quote s -> Raw.block_quote pp ppf s
+  | Footnote s -> Raw.footnote Fmt.string ppf s
 
 and pp ppf = function
   | [] -> ()
@@ -212,7 +213,7 @@ and href ppf (l, txt) =
   match txt with
   | Some txt ->
       Raw.href l pp ppf txt;
-      Raw.footnote ppf l
+      Raw.footnote Raw.url ppf l
   | None -> Raw.url ppf l
 
 and large_table ppf tbl =
@@ -276,6 +277,7 @@ and inline ~config ~in_source ~verbatim (l : Inline.t) =
     | Math s -> [ Raw (Format.asprintf "%a" Raw.math s) ]
     | Raw_markup r -> raw_markup r
     | Entity s -> [ entity ~in_source ~verbatim s ]
+    | Footnote s -> [ Footnote s ]
   in
 
   let take_text (l : Inline.t) =

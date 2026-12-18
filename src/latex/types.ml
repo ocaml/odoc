@@ -35,6 +35,7 @@ type elt =
   | Ligaturable of string
   | Image of Fpath.t
   | Block_quote of t
+  | Footnote of string
 
 and section = { level : int; label : string option; content : t }
 
