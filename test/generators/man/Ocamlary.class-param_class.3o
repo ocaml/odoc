@@ -11,4 +11,4 @@ Ocamlary\.param_class
 .SH Documentation
 .sp 
 .nf 
-\f[CB]method\fR v : \f[CB]'a\fR
+\f[CB]method\fR v : \f[CB]\&'a\fR

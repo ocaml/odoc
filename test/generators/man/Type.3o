@@ -15,14 +15,14 @@ Type
 .fi 
 .br 
 .ti +2
-Some documentation\.
+Some documentation\&\.
 .nf 
 .sp 
 \f[CB]type\fR alias = int
 .sp 
 \f[CB]type\fR private_ = \f[CB]private\fR int
 .sp 
-\f[CB]type\fR 'a constructor = \f[CB]'a\fR
+\f[CB]type\fR \&'a constructor = \f[CB]\&'a\fR
 .sp 
 \f[CB]type\fR arrow = int \f[CB]\->\fR int
 .sp 
@@ -140,7 +140,7 @@ d : int;
 (* bar *)
 .br 
 .ti +2
-e : 'a\. \f[CB]'a\fR;
+e : \&'a\&\. \f[CB]\&'a\fR;
 .br 
 }
 .sp 
@@ -206,35 +206,35 @@ e : 'a\. \f[CB]'a\fR;
 .sp 
 \f[CB]type\fR _ bivariant = int
 .sp 
-\f[CB]type\fR ('a, 'b) binary
+\f[CB]type\fR (\&'a, \&'b) binary
 .sp 
 \f[CB]type\fR using_binary = (int, int) binary
 .sp 
-\f[CB]type\fR 'custom name
+\f[CB]type\fR \&'custom name
 .sp 
-\f[CB]type\fR 'a constrained = \f[CB]'a\fR \f[CB]constraint\fR \f[CB]'a\fR = int
+\f[CB]type\fR \&'a constrained = \f[CB]\&'a\fR \f[CB]constraint\fR \f[CB]\&'a\fR = int
 .sp 
-\f[CB]type\fR 'a exact_variant = \f[CB]'a\fR \f[CB]constraint\fR \f[CB]'a\fR = [ `A | `B of int ]
+\f[CB]type\fR \&'a exact_variant = \f[CB]\&'a\fR \f[CB]constraint\fR \f[CB]\&'a\fR = [ `A | `B of int ]
 .sp 
-\f[CB]type\fR 'a lower_variant = \f[CB]'a\fR \f[CB]constraint\fR \f[CB]'a\fR = [> `A | `B of int ]
+\f[CB]type\fR \&'a lower_variant = \f[CB]\&'a\fR \f[CB]constraint\fR \f[CB]\&'a\fR = [> `A | `B of int ]
 .sp 
-\f[CB]type\fR 'a any_variant = \f[CB]'a\fR \f[CB]constraint\fR \f[CB]'a\fR = [>  ]
+\f[CB]type\fR \&'a any_variant = \f[CB]\&'a\fR \f[CB]constraint\fR \f[CB]\&'a\fR = [>  ]
 .sp 
-\f[CB]type\fR 'a upper_variant = \f[CB]'a\fR \f[CB]constraint\fR \f[CB]'a\fR = [< `A | `B of int ]
+\f[CB]type\fR \&'a upper_variant = \f[CB]\&'a\fR \f[CB]constraint\fR \f[CB]\&'a\fR = [< `A | `B of int ]
 .sp 
-\f[CB]type\fR 'a named_variant = \f[CB]'a\fR \f[CB]constraint\fR \f[CB]'a\fR = [< polymorphic_variant ]
+\f[CB]type\fR \&'a named_variant = \f[CB]\&'a\fR \f[CB]constraint\fR \f[CB]\&'a\fR = [< polymorphic_variant ]
 .sp 
-\f[CB]type\fR 'a exact_object = \f[CB]'a\fR \f[CB]constraint\fR \f[CB]'a\fR = < a : int ; b : int >
+\f[CB]type\fR \&'a exact_object = \f[CB]\&'a\fR \f[CB]constraint\fR \f[CB]\&'a\fR = < a : int ; b : int >
 .sp 
-\f[CB]type\fR 'a lower_object = \f[CB]'a\fR \f[CB]constraint\fR \f[CB]'a\fR = < a : int ; b : int\.\. >
+\f[CB]type\fR \&'a lower_object = \f[CB]\&'a\fR \f[CB]constraint\fR \f[CB]\&'a\fR = < a : int ; b : int\&\.\. >
 .sp 
-\f[CB]type\fR 'a poly_object = \f[CB]'a\fR \f[CB]constraint\fR \f[CB]'a\fR = < a : 'a\. \f[CB]'a\fR >
+\f[CB]type\fR \&'a poly_object = \f[CB]\&'a\fR \f[CB]constraint\fR \f[CB]\&'a\fR = < a : \&'a\&\. \f[CB]\&'a\fR >
 .sp 
-\f[CB]type\fR ('a, 'b) double_constrained = \f[CB]'a\fR * \f[CB]'b\fR \f[CB]constraint\fR \f[CB]'a\fR = int \f[CB]constraint\fR \f[CB]'b\fR = unit
+\f[CB]type\fR (\&'a, \&'b) double_constrained = \f[CB]\&'a\fR * \f[CB]\&'b\fR \f[CB]constraint\fR \f[CB]\&'a\fR = int \f[CB]constraint\fR \f[CB]\&'b\fR = unit
 .sp 
-\f[CB]type\fR as_ = (int \f[CB]as\fR 'a) * \f[CB]'a\fR
+\f[CB]type\fR as_ = (int \f[CB]as\fR 'a) * \f[CB]\&'a\fR
 .sp 
-\f[CB]type\fR extensible = \.\.
+\f[CB]type\fR extensible = \&\.\.
 .sp 
 \f[CB]type\fR extensible += 
 .br 
@@ -242,13 +242,13 @@ e : 'a\. \f[CB]'a\fR;
 | \f[CB]Extension\fR
 .br 
 .ti +4
-(* Documentation for \f[CI]Extension\fR\. *)
+(* Documentation for \f[CI]Extension\fR\&\. *)
 .br 
 .ti +2
 | \f[CB]Another_extension\fR
 .br 
 .ti +4
-(* Documentation for \f[CI]Another_extension\fR\. *)
+(* Documentation for \f[CI]Another_extension\fR\&\. *)
 .br 
 .sp 
 \f[CB]type\fR mutually = 
@@ -265,4 +265,4 @@ e : 'a\. \f[CB]'a\fR;
 .sp 
 \f[CB]exception\fR \f[CB]Foo\fR \f[CB]of\fR int * int
 .sp 
-\f[CB]type\fR 'a t = ([ `A ] \f[CB]as\fR 'a) option
+\f[CB]type\fR \&'a t = ([ `A ] \f[CB]as\fR 'a) option

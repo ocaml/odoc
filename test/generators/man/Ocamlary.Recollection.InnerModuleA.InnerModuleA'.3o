@@ -9,7 +9,7 @@ Ocamlary\.Recollection\.InnerModuleA\.InnerModuleA'
 .in 
 .sp 
 .fi 
-This comment is for InnerModuleA'\.
+This comment is for InnerModuleA'\&\.
 .nf 
 .SH Documentation
 .sp 
@@ -18,6 +18,6 @@ This comment is for InnerModuleA'\.
 .fi 
 .br 
 .ti +2
-This comment is for t\.
+This comment is for t\&\.
 .nf 
 

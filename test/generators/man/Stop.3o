@@ -36,7 +36,7 @@ Now, we have a nested module, and it has a stop comment between its two items\. 
 \f[CB]val\fR lol : int
 .sp 
 .fi 
-The first comment can also be a stop-comment\. The test case stop_first_comment\.mli is testing the same thing but at the toplevel\. We should see bar inside \f[CI]O\fR\.
+The first comment can also be a stop-comment\. The test case stop_first_comment\.mli is testing the same thing but at the toplevel\. We should see bar inside \f[CI]O\fR\&\.
 .nf 
 .sp 
 \f[CB]module\fR O : \f[CB]sig\fR \.\.\. \f[CB]end\fR

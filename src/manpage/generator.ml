@@ -79,33 +79,22 @@ module Roff = struct
 
   let macro id fmt = Format.ksprintf (fun s -> Macro (id, s)) fmt
 
-  (* copied from cmdliner *)
+  (* Escapes [s] from the doc language. A line starting with [.] or ['] is a
+     control line, even if the dot is escaped as [\.]. We cannot know here
+     whether [s] will start a line, so these characters get a zero-width [\&]
+     in front of them at the start of [s] and after each newline. *)
   let escape s =
-    (* escapes [s] from doc language. *)
-    let markup_text_need_esc = function '.' | '\\' -> true | _ -> false in
-    let max_i = String.length s - 1 in
-    let rec escaped_len i l =
-      if i > max_i then l
-      else if markup_text_need_esc s.[i] then escaped_len (i + 1) (l + 2)
-      else escaped_len (i + 1) (l + 1)
-    in
-    let escaped_len = escaped_len 0 0 in
-    if escaped_len = String.length s then s
-    else
-      let b = Bytes.create escaped_len in
-      let rec loop i k =
-        if i > max_i then Bytes.unsafe_to_string b
-        else
-          let c = String.unsafe_get s i in
-          if not (markup_text_need_esc c) then (
-            Bytes.unsafe_set b k c;
-            loop (i + 1) (k + 1))
-          else (
-            Bytes.unsafe_set b k '\\';
-            Bytes.unsafe_set b (k + 1) c;
-            loop (i + 1) (k + 2))
-      in
-      loop 0 0
+    let b = Buffer.create (String.length s) in
+    String.iteri
+      (fun i c ->
+        let at_line_start = i = 0 || s.[i - 1] = '\n' in
+        (match c with
+        | ('.' | '\'') when at_line_start -> Buffer.add_string b {|\&|}
+        | _ -> ());
+        (match c with '.' | '\\' -> Buffer.add_char b '\\' | _ -> ());
+        Buffer.add_char b c)
+      s;
+    Buffer.contents b
 
   let str fmt = Format.ksprintf (fun s -> String (escape s)) fmt
 
