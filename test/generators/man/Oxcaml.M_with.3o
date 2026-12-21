@@ -14,4 +14,4 @@ Helper module used in the with constraint below\.
 .SH Documentation
 .sp 
 .nf 
-\f[CB]type\fR 'a t : immutable_data
+\f[CB]type\fR \&'a t : immutable_data

@@ -30,4 +30,4 @@ Helper functor used in the with constraint below\.
 \fB2 Signature\fR
 .in 
 .sp 
-\f[CB]type\fR 'a t : immutable_data
+\f[CB]type\fR \&'a t : immutable_data

@@ -9,14 +9,14 @@ Oxcaml\.M_param2
 .in 
 .sp 
 .fi 
-Each instantiation renders its own copy of param_kind\.
+Each instantiation renders its own copy of param_kind\&\.
 .nf 
 .SH Documentation
 .sp 
 .nf 
 \f[CB]kind_\fR param_kind = value \f[CB]mod\fR portable
 .sp 
-\f[CB]type\fR ('a : param_kind) t
+\f[CB]type\fR (\&'a : param_kind) t
 .fi 
 .br 
 .ti +2
