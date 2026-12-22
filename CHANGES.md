@@ -1,4 +1,4 @@
-# Unreleased
+# 3.3.0
 
 ### Added
 - Drop the cached `ikey`/`ihash` fields from identifiers (@jonludlam, #1479)
@@ -29,15 +29,17 @@
 - Links for OxCaml kind abbreviations (@art-w, #1467)
 
 ### Performance
-- Memoize doc-comment parsing and skip doc rebuilding during link when nothing needs resolution (@jonludlam, #1480)
+- Memoize doc-comment parsing and skip doc rebuilding during link when nothing
+  needs resolution (@jonludlam, #1480)
 - Store comment text as one node per run of words rather than one per word,
-  which makes `.odoc` and `.odocl` files substantially smaller (@jonludlam, #1487)
-- Cache Shape_reduce functor instantiation per environment during source resolution (@jonludlam, #1487)
+  which makes `.odoc` and `.odocl` files substantially smaller (@jonludlam,
+  #1487)
+- Cache Shape_reduce functor instantiation per environment during source
+  resolution (@jonludlam, #1487)
 
 ### Fixed
-- Require tyxml >= 5.0.0 in `odoc.opam`: the HTML backend renders
-  strikethrough text with `Html.s`, which older tyxml versions lack
-  (@andretorresdg)
+- Require tyxml >= 5.0.0 in `odoc.opam`: the HTML backend renders strikethrough
+  text with `Html.s`, which older tyxml versions lack (@andretorresdg)
 - `odoc compile` and `odoc link` look up a unit that an identifier names by
   that identifier. They look it up by name only if no single file holds it.
   This removes repeated "Ambiguous lookup" warnings (@jonludlam, #1511)
@@ -47,15 +49,21 @@
   OCaml 5.5 (@jonludlam, #1489)
 - Remove requirement for ppx_expect in tests (@jonludlam, #1445)
 - Fix resolving functor through `module type of` (@Leonidas-from-XIV, #1471)
-- Fix odoc_driver's detection of `stdlib` when it is in `$prefix/lib64`, requires ocamlfind >= 1.9.8 (@katrinafyi, #1477, #1474)
-- Fix loss of items bound by extended opens (`open struct ... end`) following a top-of-file docstring (@jonludlam, #1482)
-- Fix resolution of paths through the bindings of an extended open (@jonludlam, #1482)
-- Unresolved @canonical tags no longer abort the search for canonical paths (@jonludlam, #1483)
+- Fix odoc_driver's detection of `stdlib` when it is in `$prefix/lib64`,
+  requires ocamlfind >= 1.9.8 (@katrinafyi, #1477, #1474)
+- Fix loss of items bound by extended opens (`open struct ... end`) following a
+  top-of-file docstring (@jonludlam, #1482)
+- Fix resolution of paths through the bindings of an extended open (@jonludlam,
+  #1482)
+- Unresolved @canonical tags no longer abort the search for canonical paths
+  (@jonludlam, #1483)
 - Compress the contents of `.odoc` and `.odocl` files, which makes them several
   times smaller (@jonludlam, #1486)
-- Fix bug in hidden name check that sometimes exposed hidden items (@jonludlam, #1484)
+- Fix bug in hidden name check that sometimes exposed hidden items (@jonludlam,
+  #1484)
 - Fix includes being re-expanded in dependent modules, which could lose type
-  equations; also makes `.odoc` files smaller, particularly on OxCaml (@jonludlam, #1481)
+  equations; also makes `.odoc` files smaller, particularly on OxCaml
+  (@jonludlam, #1481)
 - Fix OxCaml unboxed records in cmi (@art-w, #1523)
 - Fix a multitude of small, file reading/writing related issues on Windows
   (@Leonidas-from-XIV, #1509)
@@ -82,7 +90,8 @@
 ### Fixed
 - Fix compile-time crashing bugs #930 and #1385 (@jonludlam, #1400)
 - Markdown backend assumes ocaml as langId on declarations
-- Markdown backend collects all code snippets and render a single code block with comments, rather than split the variants/records per constructor/field
+- Markdown backend collects all code snippets and render a single code block
+  with comments, rather than split the variants/records per constructor/field
 - Fix URL remapping for page references (@jonludlam, #1395)
 - Fix #1396, which broke incrememntal builds (@jonludlam, #1402)
 - Ensure all warnings turn into errors with --warn-error (@jonludlam, #1402)
