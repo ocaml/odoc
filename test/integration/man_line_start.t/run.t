@@ -7,22 +7,23 @@ Otherwise the line is dropped when rendering.
   $ odoc link test.odoc
   $ odoc man-generate test.odocl -o man
 
-Render the manpage to plain text. The header, the footer and the blank lines
-depend on the groff version, so they are left out. All the lines starting with
-a dot or an apostrophe should be there.
+Render the manpage to plain text. The header, the footer, the blank lines and
+the indentation depend on the groff version, so they are left out. Links are
+rendered without their URL, since only some systems show it by default. All the
+lines starting with a dot or an apostrophe should be there.
 
-  $ groff -man -Tascii -P-cbou -rLL=78n -rHY=0 -dAD=l man/test/Test.3o > rendered.txt
-  $ sed -n '/^Name/,/^Odoc/p' rendered.txt | grep -v -e '^Odoc' -e '^ *$'
+  $ groff -man -Tascii -P-cbou -rLL=78n -rHY=0 -rU1 -dAD=l man/test/Test.3o > rendered.txt
+  $ sed -n '/^Name/,/^Odoc/p' rendered.txt | grep -v -e '^Odoc' -e '^ *$' | sed 's/^ *//'
   Name
-         test.Test
+  test.Test
   Synopsis
-    Module Test
-         .example starts with a dot.
-         ... starts with several dots.
-         'quoted' starts with an apostrophe.
-         This sentence has a link . This sentence comes after it.
-         .verbatim line starting with a dot
-         'verbatim line starting with an apostrophe
+  Module Test
+  .example starts with a dot.
+  ... starts with several dots.
+  'quoted' starts with an apostrophe.
+  This sentence has a link . This sentence comes after it.
+  .verbatim line starting with a dot
+  'verbatim line starting with an apostrophe
   Documentation
-         type 'a t
-           'a t is documented by a comment starting with an apostrophe.
+  type 'a t
+  'a t is documented by a comment starting with an apostrophe.
