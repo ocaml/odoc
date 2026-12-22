@@ -1,0 +1,8 @@
+(env
+ (_
+  (binaries
+   (../../cram_test_helper/cram_test_helper.exe as cram_test_helper))))
+
+(cram
+ (package odoc)
+ (deps %{bin:odoc} %{bin:man} %{bin:cram_test_helper}))
