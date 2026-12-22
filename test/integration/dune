@@ -28,4 +28,5 @@
 
 (cram
  (applies_to man_line_start)
+ (enabled_if %{bin-available:groff})
  (deps %{bin:groff}))
