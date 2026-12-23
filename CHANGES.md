@@ -1,3 +1,9 @@
+# Unreleased
+
+### Added
+- Added a class to distinguish external and internal links in the html output
+  (@panglesd, #767)
+
 # 3.3.0
 
 ### Added
