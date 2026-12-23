@@ -8,7 +8,7 @@
 - Markdown: code spans whose content contains backticks, such as `` `Partial
   ``, use a longer delimiter instead of breaking (@davesnx, #1550)
 - Markdown: end lists with a blank line, so that a following paragraph is no
-  longer merged into the last list item (@davesnx)
+  longer merged into the last list item (@davesnx, #1552)
 
 # 3.3.0
 
