@@ -4,6 +4,10 @@
 - Added a class to distinguish external and internal links in the html output
   (@panglesd, #767)
 
+### Fixed
+- Markdown: code spans whose content contains backticks, such as `` `Partial
+  ``, use a longer delimiter instead of breaking (@davesnx, #1550)
+
 # 3.3.0
 
 ### Added
