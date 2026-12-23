@@ -112,6 +112,7 @@ module Block = struct
 
   type t =
     | Blank_line
+    | Empty_line (* like [Blank_line] but without indent *)
     | Blocks of t list
     | Code_block of code_block (* ``` xxx ``` *)
     | Heading of heading (* # heading *)
@@ -543,10 +544,11 @@ let inline c = function
   | Inline.Strong_emphasis e -> strong_emphasis c e
   | Inline.Raw_html html -> List.iter (Context.string c) html
 
-let blank_line c l =
-  newline c;
-  indent c;
-  Context.string c l
+let empty_line c = newline c
+
+let blank_line c =
+  empty_line c;
+  indent c
 
 let string_node_option c = function None -> () | Some s -> Context.string c s
 
@@ -660,7 +662,8 @@ let block_quote c (q : doc list) =
   pop_indent c
 
 let block c = function
-  | Block.Blank_line -> blank_line c ""
+  | Block.Blank_line -> blank_line c
+  | Block.Empty_line -> empty_line c
   | Block.Blocks bs -> List.iter (Context.block c) bs
   | Block.Code_block cb -> code_block c cb
   | Block.Heading h -> heading c h

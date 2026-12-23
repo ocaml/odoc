@@ -61,6 +61,7 @@ lazy continuation of the last item. Nested lists stay tight.
     
     - inner
     - inner too
+  
   - outer again
   
   Paragraph after a nested list.

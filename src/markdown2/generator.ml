@@ -132,7 +132,7 @@ let rec block ~config ~resolve l =
           (match type_ with
           | Ordered -> Renderer.Block.Ordered_list items
           | Unordered -> Renderer.Block.Unordered_list items);
-          Renderer.Block.Blank_line;
+          Renderer.Block.Empty_line;
         ]
     | Inline i ->
         let inlines = Renderer.Inline.Inlines (inline ~config ~resolve i) in

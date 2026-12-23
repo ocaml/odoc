@@ -111,6 +111,7 @@ just creates a paragraph outside the list.
   - [`foo`](./#val-foo)
 
 
+
 ## Unicode
 
 The parser supports any ASCII-compatible encoding.
@@ -199,7 +200,7 @@ a separating line.
 > - lists
 > - of
 > - elements
-> 
+
 > and also nested quotes
 > 
 > > nested
