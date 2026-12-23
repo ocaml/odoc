@@ -456,16 +456,21 @@ let code_span c cs =
   let code = String.concat "" cs in
   let max = String.length code - 1 in
   let backtick_count =
-    let rec runs acc run k =
+    (* count consecutive runs of backticks *)
+    let rec count_runs acc run k =
       if k > max then if run > 0 then run :: acc else acc
-      else if code.[k] = '`' then runs acc (run + 1) (k + 1)
-      else runs (if run > 0 then run :: acc else acc) 0 (k + 1)
+      else if code.[k] = '`' then count_runs acc (run + 1) (k + 1)
+      else count_runs (if run > 0 then run :: acc else acc) 0 (k + 1)
     in
-    let rec smallest_unused n = function
-      | r :: rs when r = n -> smallest_unused (n + 1) rs
-      | _ -> n
+    (* finds the smallest integer that does not exist in the list *)
+    let smallest_unused xs =
+      let rec smallest_unused n = function
+        | r :: rs when r = n -> smallest_unused (n + 1) rs
+        | _ -> n
+      in
+      smallest_unused 1 (List.sort_uniq Int.compare xs)
     in
-    smallest_unused 1 (List.sort_uniq Int.compare (runs [] 0 0))
+    smallest_unused (count_runs [] 0 0)
   in
   let need_space = max >= 0 && (code.[0] = '`' || code.[max] = '`') in
   nchars c backtick_count '`';
