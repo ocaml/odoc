@@ -7,6 +7,8 @@
 ### Fixed
 - Markdown: code spans whose content contains backticks, such as `` `Partial
   ``, use a longer delimiter instead of breaking (@davesnx, #1550)
+- Fix a crash when a type in an `open struct` refers to a module bound by a
+  nested `open struct` (@KushagraGupta02, #1554)
 
 # 3.3.0
 

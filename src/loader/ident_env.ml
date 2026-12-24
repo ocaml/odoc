@@ -217,9 +217,23 @@ and extract_signature_type_items_skip vis item rest =
   | Sig_class_type _, _ -> assert false
 
 
-let extract_extended_open o =
+let rec extract_extended_open o =
   let open Typedtree in
+  (* Items bound by an [open struct] nested in this one are not part of
+     [open_bound_items], but the types in it can still refer to them. *)
+  let rec nested me =
+    match me.mod_desc with
+    | Tmod_structure str ->
+        Odoc_utils.List.concat_map
+          (function
+            | { str_desc = Tstr_open o; _ } -> extract_extended_open o
+            | _ -> [])
+          str.str_items
+    | Tmod_constraint (me, _, _, _) -> nested me
+    | _ -> []
+  in
   extract_signature_type_items Hidden (Compat.signature o.open_bound_items)
+  @ nested o.open_expr
 
 
 let rec extract_signature_tree_items : bool -> Typedtree.signature_item list -> items list = fun hide_item items ->
