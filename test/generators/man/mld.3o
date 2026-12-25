@@ -9,7 +9,7 @@ mld
 .in 
 .sp 
 .fi 
-This is an \.mld file\. It doesn't have an auto-generated title, like modules and other pages generated fully by odoc do\.
+This is an \&\.mld file\. It doesn't have an auto-generated title, like modules and other pages generated fully by odoc do\.
 .sp 
 It will have a TOC generated from section headings\.
 .nf 

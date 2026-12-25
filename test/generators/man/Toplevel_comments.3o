@@ -89,7 +89,7 @@ Doc of M'', part 1\.
 .fi 
 .br 
 .ti +2
-Doc of Alias\.
+Doc of Alias\&\.
 .nf 
 .sp 
 \f[CB]class\fR c1 : int \f[CB]\->\fR \f[CB]object\fR \.\.\. \f[CB]end\fR
@@ -110,14 +110,14 @@ Doc of ct, part 1\.
 .fi 
 .br 
 .ti +2
-Doc of c2\.
+Doc of c2\&\.
 .nf 
 .sp 
 \f[CB]module\fR Ref_in_synopsis : \f[CB]sig\fR \.\.\. \f[CB]end\fR
 .fi 
 .br 
 .ti +2
-\f[CI]t\fR\.
+\f[CI]t\fR\&\.
 .nf 
 .sp 
 \f[CB]module\fR Comments_on_open : \f[CB]sig\fR \.\.\. \f[CB]end\fR

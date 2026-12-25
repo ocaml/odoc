@@ -18,7 +18,7 @@ Class_comments\.c
 Inherit\.
 .nf 
 .sp 
- \f[CB]constraint\fR \f[CB]'a\fR = int
+ \f[CB]constraint\fR \f[CB]\&'a\fR = int
 .fi 
 .br 
 .ti +2

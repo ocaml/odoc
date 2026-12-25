@@ -9,7 +9,7 @@ Oxcaml\.M2
 .in 
 .sp 
 .fi 
-Module with portable modality\. The modality is applied to all value members of M2\.
+Module with portable modality\. The modality is applied to all value members of M2\&\.
 .nf 
 .SH Documentation
 .sp 
