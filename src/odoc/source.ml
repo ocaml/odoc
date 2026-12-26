@@ -31,8 +31,13 @@ let compile ~resolver ~output ~warnings_options ~source_id input =
         if parent_id = Fpath.v "./" then
           Error (`Msg "Source id cannot be in the root directory")
         else
+          (* Ids are separated by [/], unlike the result of [Fpath.to_string] on
+             Windows. *)
+          let parent_id =
+            String.concat ~sep:"/" Fpath.(segs (rem_empty_seg parent_id))
+          in
           let parent =
-            match Compile.mk_id Fpath.(to_string (rem_empty_seg parent_id)) with
+            match Compile.mk_id parent_id with
             | Some s -> Ok s
             | None ->
                 Error

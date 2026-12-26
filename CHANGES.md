@@ -7,6 +7,8 @@
 ### Fixed
 - Markdown: code spans whose content contains backticks, such as `` `Partial
   ``, use a longer delimiter instead of breaking (@davesnx, #1550)
+- Fix the parent pages of `--source-id` on Windows, which added an extra level to
+  the sidebar (@algabis, #1555)
 
 # 3.3.0
 
