@@ -115,6 +115,21 @@ Compare with the one created directly with all occurrences:
   $ occurrences_print all.odoc-occurrences | sort > directly_all
   $ diff all_merged directly_all
 
+A file list counts the files it names and no others. Listing the
+implementations of main and main__C should give the sum of their two tables
+above. A count with uses from main__B, such as Main.A.M, would be wrong:
+
+  $ cat > impls.txt << EOF
+  > main/impl-main.odocl
+  > main__C/impl-main__C.odocl
+  > EOF
+  $ odoc count-occurrences --file-list impls.txt -o listed.odoc-occurrences
+  $ occurrences_print listed.odoc-occurrences | sort
+  Main was used directly 0 times and indirectly 4 times
+  Main.A was used directly 2 times and indirectly 1 times
+  Main.A.x was used directly 1 times and indirectly 0 times
+  Main.B was used directly 1 times and indirectly 0 times
+
 We can also include hidden ids:
 
   $ odoc count-occurrences main__B -o b.odoc-occurrences --include-hidden
