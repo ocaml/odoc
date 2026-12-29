@@ -300,7 +300,7 @@ A type whose kind is the derived abbreviation.
 ```ocaml
 kind_ my_abstract
 ```
-An abstract kind abbreviation (no manifest), used by [`t_abstract`](./#type-t_abstract).
+An abstract kind abbreviation (no manifest), used by [`t_abstract`](#type-t_abstract).
 
 ```ocaml
 type t_abstract : my_abstract

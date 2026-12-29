@@ -43,10 +43,10 @@ The references resolve to the declarations' anchors. The kind [k] and the type
   ```
   References:
   
-  - [`k`](./#kind-k) at the toplevel, distinct from [`k`](./#type-k);
+  - [`k`](#kind-k) at the toplevel, distinct from [`k`](#type-k);
   - [`M.mk`](./A-M.md#kind-mk) and [`M.mk`](./A-M.md#kind-mk) in a submodule;
   - [`S.sk`](./A-module-type-S.md#kind-sk) in a module type;
-  - [with text](./#kind-k);
+  - [with text](#kind-k);
   - `mk` is not in scope;
   - `value` is built in, it has no declaration;
   - `kind-k.foo` is not a valid reference.
