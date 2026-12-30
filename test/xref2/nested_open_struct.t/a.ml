@@ -8,3 +8,5 @@ open struct
 
   type 'x t = 'x H.t
 end
+
+type 'x u = 'x t
