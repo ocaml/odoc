@@ -303,9 +303,15 @@ let standalone_multiple parent ~warnings_tag attrs =
   let coms =
     List.fold_left
       (fun acc attr ->
-        match standalone parent ~warnings_tag attr  with
-         | None -> acc
-         | Some com -> com :: acc)
+        match parse_attribute attr with
+        | Some (`Alert _) ->
+            (* These attributes are attached to an item, and [attached] reads
+               its alerts. *)
+            acc
+        | _ -> (
+            match standalone parent ~warnings_tag attr with
+            | None -> acc
+            | Some com -> com :: acc))
       [] attrs
   in
     List.rev coms
