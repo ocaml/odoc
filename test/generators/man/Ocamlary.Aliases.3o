@@ -37,7 +37,7 @@ Let's imitate jst's layout\.
 .in 
 .sp 
 .fi 
-Just for giggle, let's see what happens when we include \f[CI]Foo\fR\.
+Just for giggle, let's see what happens when we include \f[CI]Foo\fR\&\.
 .nf 
 .sp 
 \f[CB]module\fR A = Foo\.A

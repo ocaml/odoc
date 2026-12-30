@@ -17,6 +17,6 @@ Ocamlary\.CanonicalTest\.Base_Tests
 .sp 
 \f[CB]val\fR foo : int L\.t \f[CB]\->\fR float L\.t
 .sp 
-\f[CB]val\fR bar : \f[CB]'a\fR Base\.List\.t \f[CB]\->\fR \f[CB]'a\fR Base\.List\.t
+\f[CB]val\fR bar : \f[CB]\&'a\fR Base\.List\.t \f[CB]\->\fR \f[CB]\&'a\fR Base\.List\.t
 .sp 
-\f[CB]val\fR baz : \f[CB]'a\fR Base\.List\.t \f[CB]\->\fR unit
+\f[CB]val\fR baz : \f[CB]\&'a\fR Base\.List\.t \f[CB]\->\fR unit

@@ -13,7 +13,7 @@ Oxcaml\.M_param
 .nf 
 \f[CB]kind_\fR param_kind = value \f[CB]mod\fR portable
 .sp 
-\f[CB]type\fR ('a : param_kind) t
+\f[CB]type\fR (\&'a : param_kind) t
 .fi 
 .br 
 .ti +2

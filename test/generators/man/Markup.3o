@@ -70,25 +70,25 @@ Parts of a longer paragraph that can be considered alone can also have headings\
 .in 
 .sp 
 .fi 
-This paragraph has some styled elements: \fBbold\fR and \fIitalic\fR, \fB\fIbold italic\fB\fR, emphasis, emphasis within emphasis, \fB\fIbold italic\fB\fR, superscript, subscript, --strikethrough--\. The line spacing should be enough for superscripts and subscripts not to look odd\.
+This paragraph has some styled elements: \fBbold\fR and \fIitalic\fR, \fB\fIbold italic\fB\fR, emphasis, emphasis within emphasis, \fB\fIbold italic\fB\fR, superscript, subscript, --strikethrough--\&\. The line spacing should be enough for superscripts and subscripts not to look odd\.
 .sp 
 Note: \fIIn italics emphasis is rendered as normal text while emphasis in emphasis is rendered in italics\.\fR \fIIt also work the same in 
 .UR #
-links in italics with emphasis in emphasis\.
+links in italics with emphasis in emphasis\&\.
 .UE 
 \fR
 .sp 
 code is a different kind of markup that doesn't allow nested markup\.
 .sp 
-It's possible for two markup elements to appear \fBnext\fR \fIto\fR each other and have a space, and appear \fBnext\fR\fIto\fR each other with no space\. It doesn't matter \fBhow\fR \fImuch\fR space it was in the source: in this sentence, it was two space characters\. And in this one, there is \fBa\fR \fInewline\fR\.
+It's possible for two markup elements to appear \fBnext\fR \fIto\fR each other and have a space, and appear \fBnext\fR\fIto\fR each other with no space\. It doesn't matter \fBhow\fR \fImuch\fR space it was in the source: in this sentence, it was two space characters\. And in this one, there is \fBa\fR \fInewline\fR\&\.
 .sp 
-This is also true between non-code markup and code\.
+This is also true between non-code markup and code\&\.
 .sp 
-Code can appear \fBinside other markup\fR\. Its display shouldn't be affected\.
+Code can appear \fBinside other markup\fR\&\. Its display shouldn't be affected\.
 .sp 
-There is no differences between a b and a b\.
+There is no differences between a b and a b\&\.
 .sp 
-Consecutive whitespaces not after a newline are conserved as they are: a   b\.
+Consecutive whitespaces not after a newline are conserved as they are: a   b\&\.
 .nf 
 .sp 
 .in 3
@@ -100,7 +100,7 @@ This is a
 .UR #
 link
 .UE 
-\. It sends you to the top of this page\. Links can have markup inside them: 
+\&\. It sends you to the top of this page\. Links can have markup inside them: 
 .UR #
 \fBbold\fR
 .UE 
@@ -124,7 +124,7 @@ subscript
 .UR #
 code
 .UE 
-\. Links can also be nested 
+\&\. Links can also be nested 
 .UR #
 inside
 .UE 
@@ -132,13 +132,13 @@ inside
 .UR #
 #
 .UE 
-\. The text is filled in by odoc\. This is a shorthand link: 
+\&\. The text is filled in by odoc\. This is a shorthand link: 
 .UR #
 #
 .UE 
-\. The text is also filled in by odoc in this case\.
+\&\. The text is also filled in by odoc in this case\.
 .sp 
-This is a reference to \f[CI]foo\fR\. References can have replacement text: \f[CI]the value foo\fR\. Except for the special lookup support, references are pretty much just like links\. The replacement text can have nested styles: \f[CI]\fBbold\f[CI]\fR, \f[CI]\fIitalic\f[CI]\fR, \f[CI]emphasis\fR, \f[CI]superscript\fR, \f[CI]subscript\fR, and \f[CI]code\fR\. It's also possible to surround a reference in a style: \fB\f[CI]foo\fB\fR\. References can't be nested inside references, and links and references can't be nested inside each other\.
+This is a reference to \f[CI]foo\fR\&\. References can have replacement text: \f[CI]the value foo\fR\&\. Except for the special lookup support, references are pretty much just like links\. The replacement text can have nested styles: \f[CI]\fBbold\f[CI]\fR, \f[CI]\fIitalic\f[CI]\fR, \f[CI]emphasis\fR, \f[CI]superscript\fR, \f[CI]subscript\fR, and \f[CI]code\fR\&\. It's also possible to surround a reference in a style: \fB\f[CI]foo\fB\fR\&\. References can't be nested inside references, and links and references can't be nested inside each other\.
 .nf 
 .sp 
 .in 3
@@ -174,7 +174,7 @@ The main difference is these don't get syntax highlighting\.
 .br 
 \(bu shorthand bulleted list,
 .br 
-\(bu and the paragraphs in each list item support styling\.
+\(bu and the paragraphs in each list item support styling\&\.
 .sp 
 1) This is a
 .br 
@@ -460,7 +460,7 @@ some text afterwards\.
 .fi 
 .br 
 .ti +2
-Comments in structure items \fBsupport\fR markup, too\.
+Comments in structure items \fBsupport\fR markup, too\&\.
 .nf 
 .sp 
 .fi 

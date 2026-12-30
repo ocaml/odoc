@@ -11,7 +11,7 @@ Ocamlary\.ExtMod
 .SH Documentation
 .sp 
 .nf 
-\f[CB]type\fR t = \.\.
+\f[CB]type\fR t = \&\.\.
 .sp 
 \f[CB]type\fR t += 
 .br 

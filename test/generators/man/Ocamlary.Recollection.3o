@@ -9,7 +9,7 @@ Ocamlary\.Recollection
 .in 
 .sp 
 .fi 
-This comment is for CollectionModule\.
+This comment is for CollectionModule\&\.
 .nf 
 .SH Documentation
 .sp 
@@ -26,7 +26,7 @@ This comment is for CollectionModule\.
 .fi 
 .br 
 .ti +4
-This comment is for collection\.
+This comment is for collection\&\.
 .nf 
 .sp 
 .ti +2
@@ -40,7 +40,7 @@ This comment is for collection\.
 .fi 
 .br 
 .ti +6
-This comment is for t\.
+This comment is for t\&\.
 .nf 
 .sp 
 .ti +4
@@ -51,7 +51,7 @@ This comment is for t\.
 .fi 
 .br 
 .ti +8
-This comment is for t\.
+This comment is for t\&\.
 .nf 
 
 .br 
@@ -60,7 +60,7 @@ This comment is for t\.
 .fi 
 .br 
 .ti +6
-This comment is for InnerModuleA'\.
+This comment is for InnerModuleA'\&\.
 .nf 
 .sp 
 .ti +4
@@ -71,7 +71,7 @@ This comment is for InnerModuleA'\.
 .fi 
 .br 
 .ti +8
-This comment is for t\.
+This comment is for t\&\.
 .nf 
 
 .br 
@@ -80,7 +80,7 @@ This comment is for t\.
 .fi 
 .br 
 .ti +6
-This comment is for InnerModuleTypeA'\.
+This comment is for InnerModuleTypeA'\&\.
 .nf 
 
 .br 
@@ -89,7 +89,7 @@ This comment is for InnerModuleTypeA'\.
 .fi 
 .br 
 .ti +4
-This comment is for InnerModuleA\.
+This comment is for InnerModuleA\&\.
 .nf 
 .sp 
 .ti +2
@@ -97,7 +97,7 @@ This comment is for InnerModuleA\.
 .fi 
 .br 
 .ti +4
-This comment is for InnerModuleTypeA\.
+This comment is for InnerModuleTypeA\&\.
 .nf 
 
 .br 
@@ -111,7 +111,7 @@ This comment is for InnerModuleTypeA\.
 .fi 
 .br 
 .ti +2
-This comment is for collection\.
+This comment is for collection\&\.
 .nf 
 .sp 
 \f[CB]type\fR element = C\.collection
@@ -120,13 +120,13 @@ This comment is for collection\.
 .fi 
 .br 
 .ti +2
-This comment is for InnerModuleA\.
+This comment is for InnerModuleA\&\.
 .nf 
 .sp 
 \f[CB]module\fR \f[CB]type\fR InnerModuleTypeA = InnerModuleA\.InnerModuleTypeA'
 .fi 
 .br 
 .ti +2
-This comment is for InnerModuleTypeA\.
+This comment is for InnerModuleTypeA\&\.
 .nf 
 

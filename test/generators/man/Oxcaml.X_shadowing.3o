@@ -22,6 +22,6 @@ Uses the outer to_be_shadowed, declared before the one below\.
 .fi 
 .br 
 .ti +2
-Shadows the outer to_be_shadowed\.
+Shadows the outer to_be_shadowed\&\.
 .nf 
 

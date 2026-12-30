@@ -111,7 +111,7 @@ a : int;
 \f[CB]type\fR empty_conj = 
 .br 
 .ti +2
-| \f[CB]X\fR : [< `X of & \f[CB]'a\fR & int * float ] \f[CB]\->\fR empty_conj
+| \f[CB]X\fR : [< `X of & \f[CB]\&'a\fR & int * float ] \f[CB]\->\fR empty_conj
 .br 
 .sp 
 \f[CB]type\fR conj = 
@@ -120,7 +120,7 @@ a : int;
 | \f[CB]X\fR : [< `X of int & [< `B of int & float ] ] \f[CB]\->\fR conj
 .br 
 .sp 
-\f[CB]val\fR empty_conj : [< `X of & \f[CB]'a\fR & int * float ]
+\f[CB]val\fR empty_conj : [< `X of & \f[CB]\&'a\fR & int * float ]
 .sp 
 \f[CB]val\fR conj : [< `X of int & [< `B of int & float ] ]
 .sp 

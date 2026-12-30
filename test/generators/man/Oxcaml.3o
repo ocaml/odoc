@@ -11,7 +11,7 @@ Oxcaml
 .SH Documentation
 .sp 
 .nf 
-\f[CB]val\fR f : int \f[CB]\->\fR ('a\. \f[CB]'a\fR \f[CB]\->\fR \f[CB]'a\fR) \f[CB]\->\fR unit
+\f[CB]val\fR f : int \f[CB]\->\fR (\&'a\&\. \f[CB]\&'a\fR \f[CB]\->\fR \f[CB]\&'a\fR) \f[CB]\->\fR unit
 .fi 
 .br 
 .ti +2
@@ -50,63 +50,63 @@ stop : pt#;
 .fi 
 .br 
 .ti +2
-Layout any\.
+Layout any\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_value_or_null : value_or_null
 .fi 
 .br 
 .ti +2
-Layout value_or_null\.
+Layout value_or_null\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_float64 : float64
 .fi 
 .br 
 .ti +2
-Layout float64\.
+Layout float64\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_float32 : float32
 .fi 
 .br 
 .ti +2
-Layout float32\.
+Layout float32\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_word : word
 .fi 
 .br 
 .ti +2
-Layout word\.
+Layout word\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_bits64 : bits64
 .fi 
 .br 
 .ti +2
-Layout bits64\.
+Layout bits64\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_bits32 : bits32
 .fi 
 .br 
 .ti +2
-Layout bits32\.
+Layout bits32\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_vec128 : vec128
 .fi 
 .br 
 .ti +2
-Layout vec128\.
+Layout vec128\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_void : void
 .fi 
 .br 
 .ti +2
-Layout void\.
+Layout void\&\.
 .nf 
 .sp 
 .in 3
@@ -124,35 +124,35 @@ value is the default kind, so the annotation is not rendered\.
 .fi 
 .br 
 .ti +2
-Kind abbreviation immediate\.
+Kind abbreviation immediate\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_immediate64 : immediate64
 .fi 
 .br 
 .ti +2
-Kind abbreviation immediate64\.
+Kind abbreviation immediate64\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_immutable_data : immutable_data
 .fi 
 .br 
 .ti +2
-Kind abbreviation immutable_data\.
+Kind abbreviation immutable_data\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_sync_data : sync_data
 .fi 
 .br 
 .ti +2
-Kind abbreviation sync_data\.
+Kind abbreviation sync_data\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_mutable_data : mutable_data
 .fi 
 .br 
 .ti +2
-Kind abbreviation mutable_data\.
+Kind abbreviation mutable_data\&\.
 .nf 
 .sp 
 .in 3
@@ -191,21 +191,21 @@ The everything bounds abbreviation\.
 \fB4 Kind annotations on parameterized types\fR
 .in 
 .sp 
-\f[CB]type\fR ('a : immediate) imm_param
+\f[CB]type\fR (\&'a : immediate) imm_param
 .fi 
 .br 
 .ti +2
 A type parameter with a kind constraint\.
 .nf 
 .sp 
-\f[CB]type\fR ('a : float64) float_param
+\f[CB]type\fR (\&'a : float64) float_param
 .fi 
 .br 
 .ti +2
 A type parameter with a different kind constraint\.
 .nf 
 .sp 
-\f[CB]type\fR (('a : immediate), ('b : float64)) multi_kind
+\f[CB]type\fR ((\&'a : immediate), (\&'b : float64)) multi_kind
 .fi 
 .br 
 .ti +2
@@ -216,57 +216,57 @@ Multiple kind-constrained parameters\.
 \fB5 Kind annotations with with constraints\fR
 .in 
 .sp 
-\f[CB]type\fR 'a t_with : immediate \f[CB]with\fR \f[CB]'a\fR
+\f[CB]type\fR \&'a t_with : immediate \f[CB]with\fR \f[CB]\&'a\fR
 .fi 
 .br 
 .ti +2
 Kind annotation with a with constraint\.
 .nf 
 .sp 
-\f[CB]type\fR 'a t_with_modalities : immutable_data \f[CB]with\fR \f[CB]'a\fR @@ portable contended
+\f[CB]type\fR \&'a t_with_modalities : immutable_data \f[CB]with\fR \f[CB]\&'a\fR @@ portable contended
 .fi 
 .br 
 .ti +2
 Kind annotation with a with constraint and modalities\.
 .nf 
 .sp 
-\f[CB]type\fR ('k, 'cmp) comparator
+\f[CB]type\fR (\&'k, \&'cmp) comparator
 .fi 
 .br 
 .ti +2
 Helper used in the with constraints below\.
 .nf 
 .sp 
-\f[CB]type\fR ('k, 'v, 'cmp)
-  t_with_constr : ((immutable_data \f[CB]with\fR \f[CB]'k\fR) \f[CB]with\fR \f[CB]'v\fR) \f[CB]with\fR (\f[CB]'k\fR, \f[CB]'cmp\fR) comparator
+\f[CB]type\fR (\&'k, \&'v, \&'cmp)
+  t_with_constr : ((immutable_data \f[CB]with\fR \f[CB]\&'k\fR) \f[CB]with\fR \f[CB]\&'v\fR) \f[CB]with\fR (\f[CB]\&'k\fR, \f[CB]\&'cmp\fR) comparator
 .fi 
 .br 
 .ti +2
-A with constraint whose right-hand side is a parameterized type constructor (as found in base's Map module)\.
+A with constraint whose right-hand side is a parameterized type constructor (as found in base\&'s Map module)\.
 .nf 
 .sp 
-\f[CB]type\fR 'a t_with_app : immutable_data \f[CB]with\fR \f[CB]'a\fR list
+\f[CB]type\fR \&'a t_with_app : immutable_data \f[CB]with\fR \f[CB]\&'a\fR list
 .fi 
 .br 
 .ti +2
 A with constraint whose right-hand side applies a type constructor\.
 .nf 
 .sp 
-\f[CB]type\fR 'a t_with_arrow : immutable_data \f[CB]with\fR \f[CB]'a\fR \f[CB]\->\fR \f[CB]'a\fR
+\f[CB]type\fR \&'a t_with_arrow : immutable_data \f[CB]with\fR \f[CB]\&'a\fR \f[CB]\->\fR \f[CB]\&'a\fR
 .fi 
 .br 
 .ti +2
 A with constraint whose right-hand side is an arrow type\.
 .nf 
 .sp 
-\f[CB]type\fR 'a t_with_arrow_modes : immutable_data \f[CB]with\fR \f[CB]'a\fR \f[CB]\->\fR \f[CB]'a\fR @ local
+\f[CB]type\fR \&'a t_with_arrow_modes : immutable_data \f[CB]with\fR \f[CB]\&'a\fR \f[CB]\->\fR \f[CB]\&'a\fR @ local
 .fi 
 .br 
 .ti +2
 A with constraint whose right-hand side is an arrow type carrying a mode\.
 .nf 
 .sp 
-\f[CB]type\fR 'a t_with_tuple : immutable_data \f[CB]with\fR \f[CB]'a\fR * int
+\f[CB]type\fR \&'a t_with_tuple : immutable_data \f[CB]with\fR \f[CB]\&'a\fR * int
 .fi 
 .br 
 .ti +2
@@ -280,7 +280,7 @@ A with constraint whose right-hand side is a tuple type\.
 Helper module used in the with constraint below\.
 .nf 
 .sp 
-\f[CB]type\fR 'a t_with_dot : immutable_data \f[CB]with\fR \f[CB]'a\fR M_with\.t
+\f[CB]type\fR \&'a t_with_dot : immutable_data \f[CB]with\fR \f[CB]\&'a\fR M_with\&\.t
 .fi 
 .br 
 .ti +2
@@ -303,21 +303,21 @@ Helper functor used in the with constraint below\.
 .sp 
 \f[CB]module\fR X_with : Arg_with
 .sp 
-\f[CB]type\fR 'a t_with_functor : immutable_data \f[CB]with\fR \f[CB]'a\fR F_with(X_with)\.t
+\f[CB]type\fR \&'a t_with_functor : immutable_data \f[CB]with\fR \f[CB]\&'a\fR F_with(X_with)\&\.t
 .fi 
 .br 
 .ti +2
 A with constraint referring to a type through a functor application (F(X)\.t)\.
 .nf 
 .sp 
-\f[CB]type\fR 'a t_with_variant : immutable_data \f[CB]with\fR [ `Foo of \f[CB]'a\fR | `Bar ]
+\f[CB]type\fR \&'a t_with_variant : immutable_data \f[CB]with\fR [ `Foo of \f[CB]\&'a\fR | `Bar ]
 .fi 
 .br 
 .ti +2
 A with constraint whose right-hand side is a polymorphic variant\.
 .nf 
 .sp 
-\f[CB]type\fR 'a t_with_object : immutable_data \f[CB]with\fR < foo : \f[CB]'a\fR >
+\f[CB]type\fR \&'a t_with_object : immutable_data \f[CB]with\fR < foo : \f[CB]\&'a\fR >
 .fi 
 .br 
 .ti +2
@@ -339,14 +339,14 @@ Has both a kind annotation and a manifest\.
 \fB7 Kind-constrained polymorphism in values\fR
 .in 
 .sp 
-\f[CB]val\fR poly_immediate : ('a : immediate)\. \f[CB]'a\fR \f[CB]\->\fR \f[CB]'a\fR
+\f[CB]val\fR poly_immediate : (\&'a : immediate)\&\. \f[CB]\&'a\fR \f[CB]\->\fR \f[CB]\&'a\fR
 .fi 
 .br 
 .ti +2
 Kind constraint on a polymorphic type variable\.
 .nf 
 .sp 
-\f[CB]val\fR poly_float64 : ('a : float64)\. \f[CB]'a\fR \f[CB]\->\fR \f[CB]'a\fR
+\f[CB]val\fR poly_float64 : (\&'a : float64)\&\. \f[CB]\&'a\fR \f[CB]\->\fR \f[CB]\&'a\fR
 .fi 
 .br 
 .ti +2
@@ -368,14 +368,14 @@ A mod kind annotation with many modalities\.
 .fi 
 .br 
 .ti +2
-Should render as (float64 & immediate) mod portable\.
+Should render as (float64 & immediate) mod portable\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_inner_mod : float64 & (immediate \f[CB]mod\fR portable)
 .fi 
 .br 
 .ti +2
-Should render as float64 & (immediate mod portable)\.
+Should render as float64 & (immediate mod portable)\&\.
 .nf 
 .sp 
 .in 3
@@ -402,7 +402,7 @@ A use of the plain_value abbreviation\.
 .fi 
 .br 
 .ti +2
-Declares a kind abbreviation named my_abbrev\.
+Declares a kind abbreviation named my_abbrev\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_abbrev : my_abbrev \f[CB]mod\fR immutable
@@ -430,7 +430,7 @@ A type whose kind is the derived abbreviation\.
 .fi 
 .br 
 .ti +2
-An abstract kind abbreviation (no manifest), used by \f[CI]t_abstract\fR\.
+An abstract kind abbreviation (no manifest), used by \f[CI]t_abstract\fR\&\.
 .nf 
 .sp 
 \f[CB]type\fR t_abstract : my_abstract
@@ -440,21 +440,21 @@ An abstract kind abbreviation (no manifest), used by \f[CI]t_abstract\fR\.
 A type with an abstract abbreviated kind\.
 .nf 
 .sp 
-\f[CB]type\fR ('a : my_abbrev) abbrev_param
+\f[CB]type\fR (\&'a : my_abbrev) abbrev_param
 .fi 
 .br 
 .ti +2
 A type parameter constrained by an abbreviated kind\.
 .nf 
 .sp 
-\f[CB]val\fR poly_abbrev : ('a : my_abbrev)\. \f[CB]'a\fR \f[CB]\->\fR \f[CB]'a\fR
+\f[CB]val\fR poly_abbrev : (\&'a : my_abbrev)\&\. \f[CB]\&'a\fR \f[CB]\->\fR \f[CB]\&'a\fR
 .fi 
 .br 
 .ti +2
 A polymorphic value with an abbreviated kind constraint\.
 .nf 
 .sp 
-\f[CB]type\fR 'a t_with_abbrev : my_abbrev \f[CB]with\fR \f[CB]'a\fR
+\f[CB]type\fR \&'a t_with_abbrev : my_abbrev \f[CB]with\fR \f[CB]\&'a\fR
 .fi 
 .br 
 .ti +2
@@ -470,7 +470,7 @@ An abbreviated kind in a with constraint\.
 A qualified use of a kind abbreviation from another module\.
 .nf 
 .sp 
-\f[CB]type\fR ('a : M_kinds\.mod_kind) qualified_param
+\f[CB]type\fR (\&'a : M_kinds\.mod_kind) qualified_param
 .fi 
 .br 
 .ti +2
@@ -538,7 +538,7 @@ Shadowed below by a kind abbreviation of the same name\.
 \f[CB]kind_\fR param_kind = value \f[CB]mod\fR portable
 .sp 
 .ti +2
-\f[CB]type\fR ('a : param_kind) t
+\f[CB]type\fR (\&'a : param_kind) t
 .fi 
 .br 
 .ti +4
@@ -562,7 +562,7 @@ A kind annotation inside a signature expansion\.
 .fi 
 .br 
 .ti +2
-Each instantiation renders its own copy of param_kind\.
+Each instantiation renders its own copy of param_kind\&\.
 .nf 
 .sp 
 .in 3
@@ -615,7 +615,7 @@ Alternative syntax for zero alloc annotation
 .fi 
 .br 
 .ti +2
-Function that returns a function that is zero_alloc\.
+Function that returns a function that is zero_alloc\&\.
 .nf 
 .sp 
 .in 3
@@ -832,7 +832,7 @@ y : string @@ global;
 (* Constant constructor\. *)
 .br 
 .sp 
-\f[CB]type\fR 'a modalities_gadt = 
+\f[CB]type\fR \&'a modalities_gadt = 
 .br 
 .ti +2
 | \f[CB]A\fR : string @@ global \f[CB]\->\fR [ `a ] modalities_gadt
@@ -942,7 +942,7 @@ Module without modality\.
 .fi 
 .br 
 .ti +2
-Module with portable modality\. The modality is applied to all value members of M2\.
+Module with portable modality\. The modality is applied to all value members of M2\&\.
 .nf 
 .sp 
 \f[CB]module\fR M3 : \f[CB]sig\fR \.\.\. \f[CB]end\fR
@@ -1005,7 +1005,7 @@ Mode on a labeled argument\.
 Mode on an optional argument\.
 .nf 
 .sp 
-\f[CB]val\fR mode_higher_order : (\f[CB]'a\fR \f[CB]\->\fR \f[CB]'b\fR) @ local \f[CB]\->\fR \f[CB]'a\fR \f[CB]\->\fR \f[CB]'b\fR
+\f[CB]val\fR mode_higher_order : (\f[CB]\&'a\fR \f[CB]\->\fR \f[CB]\&'b\fR) @ local \f[CB]\->\fR \f[CB]\&'a\fR \f[CB]\->\fR \f[CB]\&'b\fR
 .fi 
 .br 
 .ti +2
@@ -1204,7 +1204,7 @@ Fork mode (identity on a non-local argument, not rendered)\.
 .fi 
 .br 
 .ti +2
-Fork mode, rendered because the argument is also local\.
+Fork mode, rendered because the argument is also local\&\.
 .nf 
 .sp 
 \f[CB]val\fR mode_unforkable : int @ unforkable \f[CB]\->\fR unit
@@ -1368,7 +1368,7 @@ fn_both : int @ local \f[CB]\->\fR int @ local;
 (* Nested arrow: higher-order with a mode on the inner argument\. *)
 .br 
 .ti +2
-| \f[CB]Mc_gadt\fR : (\f[CB]'a\fR @ once \f[CB]\->\fR \f[CB]'a\fR) \f[CB]\->\fR mode_cstr
+| \f[CB]Mc_gadt\fR : (\f[CB]\&'a\fR @ once \f[CB]\->\fR \f[CB]\&'a\fR) \f[CB]\->\fR mode_cstr
 .br 
 .ti +4
 (* GADT constructor *)

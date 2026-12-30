@@ -37,7 +37,7 @@ Oxcaml\.Include_functor_named_type_desugared
 .fi 
 .br 
 .ti +2
-This is the desugared version of \f[CI]Include_functor_named_type\fR\.
+This is the desugared version of \f[CI]Include_functor_named_type\fR\&\.
 .nf 
 .sp 
 \f[CB]type\fR t

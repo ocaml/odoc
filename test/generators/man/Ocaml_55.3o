@@ -34,10 +34,10 @@ Ocaml_55
 \f[CB]module\fR \f[CB]type\fR Y = \f[CB]sig\fR
 .br 
 .ti +2
-\f[CB]type\fR 'a t
+\f[CB]type\fR \&'a t
 .sp 
 .ti +2
-\f[CB]val\fR return : \f[CB]'a\fR \f[CB]\->\fR \f[CB]'a\fR t
+\f[CB]val\fR return : \f[CB]\&'a\fR \f[CB]\->\fR \f[CB]\&'a\fR t
 .br 
 \f[CB]end\fR
 .sp 
@@ -47,4 +47,4 @@ Ocaml_55
 .sp 
 \f[CB]val\fR g'' : (\f[CB]module\fR Y) \f[CB]\->\fR int
 .sp 
-\f[CB]val\fR map2 : ('a\. \f[CB]'a\fR \f[CB]\->\fR \f[CB]'a\fR) \f[CB]\->\fR (\f[CB]'a\fR * \f[CB]'b\fR) \f[CB]\->\fR \f[CB]'a\fR * \f[CB]'b\fR
+\f[CB]val\fR map2 : (\&'a\&\. \f[CB]\&'a\fR \f[CB]\->\fR \f[CB]\&'a\fR) \f[CB]\->\fR (\f[CB]\&'a\fR * \f[CB]\&'b\fR) \f[CB]\->\fR \f[CB]\&'a\fR * \f[CB]\&'b\fR

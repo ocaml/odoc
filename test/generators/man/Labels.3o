@@ -76,7 +76,7 @@ Attached to external
 Attached to exception
 .nf 
 .sp 
-\f[CB]type\fR x = \.\.
+\f[CB]type\fR x = \&\.\.
 .sp 
 \f[CB]type\fR x += 
 .br 

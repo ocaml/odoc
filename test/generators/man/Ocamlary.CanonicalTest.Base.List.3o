@@ -11,6 +11,6 @@ Ocamlary\.CanonicalTest\.Base\.List
 .SH Documentation
 .sp 
 .nf 
-\f[CB]type\fR 'a t
+\f[CB]type\fR \&'a t
 .sp 
-\f[CB]val\fR id : \f[CB]'a\fR t \f[CB]\->\fR \f[CB]'a\fR t
+\f[CB]val\fR id : \f[CB]\&'a\fR t \f[CB]\->\fR \f[CB]\&'a\fR t
