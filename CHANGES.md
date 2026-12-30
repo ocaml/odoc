@@ -13,6 +13,8 @@
   only at the start of a line (@davesnx, #1556)
 - Fix a crash when a type in an `open struct` refers to a module bound by a
   nested `open struct` (@KushagraGupta02, #1554)
+- Fix the parent pages of `--source-id` on Windows, which added an extra level to
+  the sidebar (@algabis, #1555)
 
 # 3.3.0
 
