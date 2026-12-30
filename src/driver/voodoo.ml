@@ -95,7 +95,7 @@ let of_voodoo pkg =
               match (lib.archive_name, lib.dir) with
               | None, Some dir ->
                   Logs.debug (fun m -> m "Found cmi_only_lib in dir: %s" dir);
-                  (Fpath.(m.meta_dir / dir), lib.name) :: acc
+                  (Fpath.(m.meta_dir // v dir), lib.name) :: acc
               | None, None -> acc
               | Some _, _ -> acc)
             c m.libraries
