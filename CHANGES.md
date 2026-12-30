@@ -15,6 +15,8 @@
   nested `open struct` (@KushagraGupta02, #1554)
 - Fix the parent pages of `--source-id` on Windows, which added an extra level to
   the sidebar (@algabis, #1555)
+- Do not warn that an alert is not expected when it is attached to a type or a
+  class (@KushagraGupta02, #1558)
 
 # 3.3.0
 
