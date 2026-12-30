@@ -15,6 +15,8 @@
   nested `open struct` (@KushagraGupta02, #1554)
 - Fix the parent pages of `--source-id` on Windows, which added an extra level to
   the sidebar (@algabis, #1555)
+- Fix a crash of `odoc_driver_voodoo` when a META file gives an absolute
+  directory for a library without an archive (@KushagraGupta02, #1559)
 
 # 3.3.0
 
