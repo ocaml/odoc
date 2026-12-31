@@ -23,6 +23,9 @@ let root_of_implementation ~module_name ~digest =
   Ok { id; file; digest }
 
 let compile ~resolver ~output ~warnings_options ~source_id input =
+  let id_str_of_path p =
+    p |> Fpath.rem_empty_seg |> Fpath.segs |> String.concat ~sep:"/"
+  in
   let source_id =
     match source_id with
     | None -> Ok None
@@ -33,9 +36,7 @@ let compile ~resolver ~output ~warnings_options ~source_id input =
         else
           (* Ids are separated by [/], unlike the result of [Fpath.to_string] on
              Windows. *)
-          let parent_id =
-            String.concat ~sep:"/" Fpath.(segs (rem_empty_seg parent_id))
-          in
+          let parent_id = id_str_of_path parent_id in
           let parent =
             match Compile.mk_id parent_id with
             | Some s -> Ok s
@@ -46,7 +47,7 @@ let compile ~resolver ~output ~warnings_options ~source_id input =
           in
           parent >>= fun parent ->
           let source_id =
-            Paths.Identifier.Mk.source_page (parent, Fpath.to_string name)
+            Paths.Identifier.Mk.source_page (parent, id_str_of_path name)
           in
           Ok (Some source_id)
   in

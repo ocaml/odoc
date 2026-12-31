@@ -506,6 +506,7 @@ let of_packages ~packages_dir packages =
         let remaps =
           if selected then []
           else
+            (* TODO: don't use [Fpath.to_string] to construct URLs *)
             let local_pkg_path = Fpath.to_string (Fpath.to_dir_path pkg_dir) in
             let pkg_path =
               Printf.sprintf "https://ocaml.org/p/%s/%s/doc/" pkg.name
