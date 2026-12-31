@@ -28,7 +28,7 @@ let odoc_md = ref (Cmd.v "odoc-md")
 
 let compile_deps f =
   let cmd = Cmd.(!odoc % "compile-deps" % Fpath.to_string f) in
-  let desc = Printf.sprintf "Compile deps for %s" (Fpath.to_string f) in
+  let desc = Format.asprintf "Compile deps for %a" Fpath.pp f in
   let deps = Cmd_outputs.submit None desc cmd None in
   let l = List.filter_map (Astring.String.cut ~sep:" ") deps in
   let basename = Fpath.(basename (f |> rem_ext)) |> String.capitalize_ascii in
@@ -59,7 +59,7 @@ let compile ~output_dir ~input_file:file ~includes ~warnings_tag ~parent_id
     | None -> cmd
     | Some tag -> cmd % "--warnings-tag" % tag
   in
-  let desc = Printf.sprintf "Compiling %s" (Fpath.to_string file) in
+  let desc = Format.asprintf "Compiling %a" Fpath.pp file in
   let log =
     if ignore_output then None else Some (`Compile, Fpath.to_string file)
   in
@@ -75,7 +75,7 @@ let compile_md ~output_dir ~input_file:file ~parent_id =
   let cmd =
     match Id.to_string parent_id with "" -> cmd | x -> cmd % "--parent-id" % x
   in
-  let desc = Printf.sprintf "Compiling Markdown %s" (Fpath.to_string file) in
+  let desc = Format.asprintf "Compiling Markdown %a" Fpath.pp file in
   let _lines =
     Cmd_outputs.submit
       (Some (`Compile, Fpath.to_string file))
@@ -117,9 +117,7 @@ let compile_impl ~output_dir ~input_file:file ~includes ~parent_id ~source_id =
   in
   let cmd = cmd % "--parent-id" % Id.to_string parent_id in
   let cmd = cmd % "--source-id" % Id.to_string source_id in
-  let desc =
-    Printf.sprintf "Compiling implementation %s" (Fpath.to_string file)
-  in
+  let desc = Format.asprintf "Compiling implementation %a" Fpath.pp file in
   ignore
   @@ Cmd_outputs.submit
        (Some (`Compile, Fpath.to_string file))
@@ -167,7 +165,7 @@ let link ?(ignore_output = false) ~custom_layout ~input_file:file ?output_file
   let cmd =
     List.fold_left (fun acc k -> acc % "--warnings-tags" % k) cmd warnings_tags
   in
-  let desc = Printf.sprintf "Linking %s" (Fpath.to_string file) in
+  let desc = Format.asprintf "Linking %a" Fpath.pp file in
   let cmd = if custom_layout then cmd % "--custom-layout" else cmd in
   let log =
     if ignore_output then None else Some (`Link, Fpath.to_string file)
@@ -194,9 +192,7 @@ let compile_index ?(ignore_output = false) ~output_file ?occurrence_file ~json
       !odoc % "compile-index" %% json %% simplified %% wrap %% v "-o"
       % p output_file %% roots %% occ)
   in
-  let desc =
-    Printf.sprintf "Generating index for %s" (Fpath.to_string output_file)
-  in
+  let desc = Format.asprintf "Generating index for %a" Fpath.pp output_file in
   let log =
     if ignore_output then None else Some (`Index, Fpath.to_string output_file)
   in
@@ -209,9 +205,7 @@ let sidebar_generate ?(ignore_output = false) ~output_file ~json input_file () =
       !odoc % "sidebar-generate" %% json %% v "-o" % p output_file
       % p input_file)
   in
-  let desc =
-    Printf.sprintf "Generating sidebar for %s" (Fpath.to_string output_file)
-  in
+  let desc = Format.asprintf "Generating sidebar for %a" Fpath.pp output_file in
   let log =
     if ignore_output then None else Some (`Generate, Fpath.to_string output_file)
   in
@@ -242,7 +236,7 @@ let html_generate ~output_dir ?sidebar ?(ignore_output = false)
     match remap with None -> cmd | Some f -> cmd % "--remap-file" % p f
   in
   let cmd = if as_json then cmd % "--as-json" else cmd in
-  let desc = Printf.sprintf "Generating HTML for %s" (Fpath.to_string file) in
+  let desc = Format.asprintf "Generating HTML for %a" Fpath.pp file in
   let log =
     if ignore_output then None else Some (`Generate, Fpath.to_string file)
   in
@@ -260,7 +254,7 @@ let html_generate_asset ~output_dir ?(ignore_output = false) ?home_breadcrumb
     !odoc % "html-generate-asset" % "-o" % output_dir % "--asset-unit" % p file
     % p asset_path %% home_breadcrumb
   in
-  let desc = Printf.sprintf "Copying asset %s" (Fpath.to_string file) in
+  let desc = Format.asprintf "Copying asset %a" Fpath.pp file in
   let log =
     if ignore_output then None else Some (`Generate, Fpath.to_string file)
   in
@@ -290,7 +284,7 @@ let html_generate_source ~output_dir ?(ignore_output = false) ~source ?sidebar
   in
   let cmd = if as_json then cmd % "--as-json" else cmd in
 
-  let desc = Printf.sprintf "Generating HTML for %s" (Fpath.to_string source) in
+  let desc = Format.asprintf "Generating HTML for %a" Fpath.pp source in
   let log =
     if ignore_output then None else Some (`Generate, Fpath.to_string source)
   in

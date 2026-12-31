@@ -77,6 +77,7 @@ let package ~dirs ~pkg ~index =
     fpf ppf "{0 %s}@\n@\n@\n" pkg.name;
     List.iter
       (fun { mld_rel_path; _ } ->
+        (* TODO: see if [Fpath.to_string] is the right thing here *)
         let page = mld_rel_path |> Fpath.rem_ext |> Fpath.to_string in
         fpf ppf "@\n{!/%s/%s}@\n" pkg.name page)
       pkg.mlds;

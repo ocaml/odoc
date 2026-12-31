@@ -15,7 +15,7 @@ let db_marshal_file = Fpath.v "sherlodoc_db.marshal"
 let js_file = Fpath.v "sherlodoc.js"
 
 let index ?(ignore_output = false) ~format ~inputs ~dst ?favored_prefixes () =
-  let desc = Printf.sprintf "Sherlodoc indexing at %s" (Fpath.to_string dst) in
+  let desc = Format.asprintf "Sherlodoc indexing at %a" Fpath.pp dst in
   let format =
     Cmd.(v "--format" % match format with `marshal -> "marshal" | `js -> "js")
   in
@@ -37,7 +37,7 @@ let index ?(ignore_output = false) ~format ~inputs ~dst ?favored_prefixes () =
 
 let js dst =
   let cmd = Cmd.(sherlodoc % "js" % p dst) in
-  let desc = Printf.sprintf "Sherlodoc js at %s" (Fpath.to_string dst) in
+  let desc = Format.asprintf "Sherlodoc js at %a" Fpath.pp dst in
   let _lines =
     submit_ignore_failures
       (Some (`Sherlodoc, Fpath.to_string dst))
