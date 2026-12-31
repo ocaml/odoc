@@ -26,8 +26,11 @@ let odoc = ref (Cmd.v "odoc")
 
 let odoc_md = ref (Cmd.v "odoc-md")
 
+(* like [%] but append an [Fpath.t] to a [Cmd.t] *)
+let ( %+ ) path seg = Cmd.(path % p seg)
+
 let compile_deps f =
-  let cmd = Cmd.(!odoc % "compile-deps" % Fpath.to_string f) in
+  let cmd = Cmd.(!odoc % "compile-deps" %+ f) in
   let desc = Format.asprintf "Compile deps for %a" Fpath.pp f in
   let deps = Cmd_outputs.submit None desc cmd None in
   let l = List.filter_map (Astring.String.cut ~sep:" ") deps in
@@ -50,8 +53,8 @@ let compile ~output_dir ~input_file:file ~includes ~warnings_tag ~parent_id
     Some Fpath.(output_dir // Id.to_fpath parent_id // set_ext "odoc" f)
   in
   let cmd =
-    !odoc % "compile" % Fpath.to_string file % "--output-dir" % p output_dir
-    %% includes % "--enable-missing-root-warning"
+    !odoc % "compile" %+ file % "--output-dir" %+ output_dir %% includes
+    % "--enable-missing-root-warning"
   in
   let cmd = cmd % "--parent-id" % Id.to_string parent_id in
   let cmd =
@@ -71,7 +74,7 @@ let compile_md ~output_dir ~input_file:file ~parent_id =
     let _, f = Fpath.split_base file in
     Some Fpath.(output_dir // Id.to_fpath parent_id // set_ext "odoc" f)
   in
-  let cmd = !odoc_md % p file % "--output-dir" % p output_dir in
+  let cmd = !odoc_md %+ file % "--output-dir" % p output_dir in
   let cmd =
     match Id.to_string parent_id with "" -> cmd | x -> cmd % "--parent-id" % x
   in
@@ -105,8 +108,8 @@ let compile_impl ~output_dir ~input_file:file ~includes ~parent_id ~source_id =
       includes Cmd.empty
   in
   let cmd =
-    !odoc % "compile-impl" % Fpath.to_string file % "--output-dir"
-    % p output_dir %% includes % "--enable-missing-root-warning"
+    !odoc % "compile-impl" % p file % "--output-dir" % p output_dir %% includes
+    % "--enable-missing-root-warning"
   in
   let output_file =
     let _, f = Fpath.split_base file in
@@ -292,14 +295,14 @@ let html_generate_source ~output_dir ?(ignore_output = false) ~source ?sidebar
 
 let support_files path =
   let open Cmd in
-  let cmd = !odoc % "support-files" % "-o" % Fpath.to_string path in
+  let cmd = !odoc % "support-files" % "-o" %+ path in
   let desc = "Generating support files" in
   Cmd_outputs.submit None desc cmd None
 
 let count_occurrences ~input ~output =
   let open Cmd in
   let input = Cmd.of_values Fpath.to_string input in
-  let output_c = v "-o" % p output in
+  let output_c = v "-o" %+ output in
   let cmd = !odoc % "count-occurrences" %% input %% output_c in
   let desc = "Counting occurrences" in
   let log = Some (`Count_occurrences, Fpath.to_string output) in
