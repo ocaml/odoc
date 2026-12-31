@@ -622,7 +622,13 @@ let rec read_parsetree_core_type env (ct : Parsetree.core_type) =
           (fun (field : Parsetree.object_field) ->
             match field.pof_desc with
             | Otag (name, ct) ->
-                Method { name = name.txt; type_ = read_parsetree_core_type env ct }
+                Method
+                  {
+                    name = name.txt;
+                    type_ = read_parsetree_core_type env ct;
+                    doc =
+                      { Odoc_model.Comment.elements = []; warnings_tag = None };
+                  }
             | Oinherit ct -> Inherit (read_parsetree_core_type env ct))
           fields
       in
@@ -1069,7 +1075,8 @@ and read_object env fi nm =
         in
         let methods =
           List.map
-            (fun (name, typ) -> Method {name; type_ = read_type_expr env typ})
+            (fun (name, typ) ->
+              Method {name; type_ = read_type_expr env typ; doc = empty_doc env})
             sorted_fields
         in
         let open_ =

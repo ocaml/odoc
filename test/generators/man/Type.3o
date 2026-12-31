@@ -184,7 +184,24 @@ e : 'a\. \f[CB]'a\fR;
 .br 
  ]
 .sp 
-\f[CB]type\fR object_ = < a : int ; b : int ; c : int >
+\f[CB]type\fR object_ = <
+.br 
+.ti +2
+a : int;
+.br 
+.ti +2
+b : int;
+.br 
+.ti +4
+(* foo *)
+.br 
+.ti +2
+c : int;
+.br 
+.ti +4
+(* bar *)
+.br 
+>
 .sp 
 \f[CB]module\fR \f[CB]type\fR X = \f[CB]sig\fR
 .br 

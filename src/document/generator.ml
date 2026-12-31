@@ -421,7 +421,7 @@ module Make (Syntax : SYNTAX) = struct
           ~sep:(O.sp ++ O.txt Syntax.Obj.field_separator)
           t.fields
           ~f:(function
-            | Odoc_model.Lang.TypeExpr.Object.Method { name; type_ } ->
+            | Odoc_model.Lang.TypeExpr.Object.Method { name; type_; _ } ->
                 O.box_hv_no_indent
                 @@ O.txt (name ^ Syntax.Type.annotation_separator)
                    ++ O.cut ++ type_expr type_
@@ -947,6 +947,46 @@ module Make (Syntax : SYNTAX) = struct
       in
       intro @ variants @ ending
 
+    let has_method_doc (t : Odoc_model.Lang.TypeExpr.Object.t) =
+      List.exists
+        (function
+          | Odoc_model.Lang.TypeExpr.Object.Method { doc; _ } ->
+              Comment.has_doc doc.elements
+          | Inherit _ -> false)
+        t.fields
+
+    (* Like a record: each field on its own row, with its comment. *)
+    let object_ (t : Odoc_model.Lang.TypeExpr.Object.t) =
+      let sep = String.trim Syntax.Obj.field_separator in
+      let row field =
+        let code, doc =
+          match field with
+          | Odoc_model.Lang.TypeExpr.Object.Method { name; type_; doc } ->
+              ( O.code
+                  (O.txt (name ^ Syntax.Type.annotation_separator)
+                  ++ type_expr type_ ++ O.txt sep),
+                doc.elements )
+          | Inherit type_ -> (O.code (type_expr type_ ++ O.txt sep), [])
+        in
+        let doc = if not (Comment.has_doc doc) then [] else Comment.to_ir doc in
+        let markers = Syntax.Comment.markers in
+        DocumentedSrc.Documented
+          { anchor = None; attrs = [ "def"; "method" ]; code; doc; markers }
+      in
+      let open_tag =
+        String.trim
+          (if t.open_ then Syntax.Obj.open_tag_extendable
+           else Syntax.Obj.open_tag_closed)
+      in
+      let close_tag =
+        String.trim
+          (if t.open_ then Syntax.Obj.close_tag_extendable
+           else Syntax.Obj.close_tag_closed)
+      in
+      O.documentedSrc (O.txt open_tag)
+      @ List.map row t.fields
+      @ O.documentedSrc (O.txt close_tag)
+
     let format_params :
         'row.
         ?delim:[ `parens | `brackets ] ->
@@ -1059,6 +1099,19 @@ module Make (Syntax : SYNTAX) = struct
                   O.keyword Syntax.Type.private_keyword ++ O.txt " "
                 else O.noop)
               @ code
+            in
+            (manifest, false, O.noop)
+        | Some (Odoc_model.Lang.TypeExpr.Object obj) when has_method_doc obj ->
+            let manifest =
+              O.documentedSrc
+                (O.ignore intro
+                ++ O.txt (if is_substitution then " :=" else " =")
+                ++ O.sp
+                ++
+                if t.equation.private_ then
+                  O.keyword Syntax.Type.private_keyword ++ O.txt " "
+                else O.noop)
+              @ object_ obj
             in
             (manifest, false, O.noop)
         | _ ->

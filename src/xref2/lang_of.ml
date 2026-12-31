@@ -1199,6 +1199,7 @@ and type_expr_object map parent o =
     {
       Lang.TypeExpr.Object.name = m.Component.TypeExpr.Object.name;
       type_ = type_expr map parent m.type_;
+      doc = docs parent m.doc;
     }
   in
   let field = function
