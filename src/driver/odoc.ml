@@ -108,7 +108,7 @@ let compile_impl ~output_dir ~input_file:file ~includes ~parent_id ~source_id =
       includes Cmd.empty
   in
   let cmd =
-    !odoc % "compile-impl" % p file % "--output-dir" % p output_dir %% includes
+    !odoc % "compile-impl" %+ file % "--output-dir" % p output_dir %% includes
     % "--enable-missing-root-warning"
   in
   let output_file =
