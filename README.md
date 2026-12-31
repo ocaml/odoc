@@ -52,7 +52,7 @@ We wholeheartedly welcome contributors! To start, please read our [Contributing 
 
 ### [Code of Conduct][coc]
 
-In order to foster a welcoming and respectful community, `odoc` has adopted the [OCaml Code of Conduct](coc).
+In order to foster a welcoming and respectful community, `odoc` has adopted the [OCaml Code of Conduct][coc].
 
 [coc]: https://ocaml.org/policies/code-of-conduct
 
