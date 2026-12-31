@@ -12,7 +12,6 @@ The loader resolves [X.sk] where it reads it, in [App], where [X] is the
 unrelated top-level module, and links to it (BROKEN):
 
   $ cat md/A-App.md
-  
   # Module `A.App`
   
   ```ocaml
@@ -30,12 +29,12 @@ written in [S]. The constraint cannot change the kind, so [t] keeps the kind
 of its declaration, which links to [T]'s own copy of [sk]:
 
   $ cat md/A-module-type-T.md
-  
   # Module type `A.T`
   
   ```ocaml
   kind_ sk = value mod portable
   ```
+  
   ```ocaml
   type t : sk = int
   ```
