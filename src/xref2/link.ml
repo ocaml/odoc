@@ -1257,7 +1257,8 @@ and type_expression_polyvar env parent visited v =
 and type_expression_object env parent visited o =
   let open TypeExpr.Object in
   let method_ m =
-    { m with type_ = type_expression env parent visited m.type_ }
+    let doc = comment_docs env parent m.doc in
+    { m with type_ = type_expression env parent visited m.type_; doc }
   in
   let field = function
     | Method m -> Method (method_ m)

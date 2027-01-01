@@ -185,10 +185,12 @@ and read_core_type_modal env modes container ctyp =
         let fields =
           List.map
             (function
-              | {of_desc=OTtag (name, typ); _} ->
+              | {of_desc=OTtag (name, typ); of_attributes; _} ->
+                let doc = Doc_attr.attached_no_tag ~warnings_tag:env.warnings_tag container of_attributes in
                 Method {
                   name = name.txt;
                   type_ = read_core_type env container typ;
+                  doc;
                 }
               | {of_desc=OTinherit typ; _} -> Inherit (read_core_type env container typ))
             methods

@@ -99,7 +99,7 @@ and TypeExpr : sig
   end
 
   module Object : sig
-    type method_ = { name : string; type_ : TypeExpr.t }
+    type method_ = { name : string; type_ : TypeExpr.t; doc : CComment.docs }
 
     type field = Method of method_ | Inherit of TypeExpr.t
 

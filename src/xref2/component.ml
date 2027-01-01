@@ -108,7 +108,7 @@ and TypeExpr : sig
   end
 
   module Object : sig
-    type method_ = { name : string; type_ : TypeExpr.t }
+    type method_ = { name : string; type_ : TypeExpr.t; doc : CComment.docs }
 
     type field = Method of method_ | Inherit of TypeExpr.t
 
@@ -2575,6 +2575,7 @@ module Of_Lang = struct
               {
                 Object.name = m.name;
                 type_ = type_expression ident_map m.type_;
+                doc = docs ident_map m.doc;
               })
       | Inherit i -> Inherit (type_expression ident_map i)
     in

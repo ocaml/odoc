@@ -125,7 +125,11 @@ type private_extenion = private [>
  ]
 ```
 ```ocaml
-type object_ = < a : int ; b : int ; c : int >
+type object_ = <
+  a : int;
+  b : int; (* foo *)
+  c : int; (* bar *)
+>
 ```
 ```ocaml
 module type X = sig ... end

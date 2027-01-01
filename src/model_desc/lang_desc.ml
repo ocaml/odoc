@@ -667,6 +667,7 @@ and typeexpr_object_method_ =
     [
       F ("name", (fun t -> t.name), string);
       F ("type_", (fun t -> t.type_), typeexpr_t);
+      F ("doc", (fun t -> t.doc), docs);
     ]
 
 and typeexpr_object_field =
