@@ -15,6 +15,7 @@
   nested `open struct` (@KushagraGupta02, #1554)
 - Fix the parent pages of `--source-id` on Windows, which added an extra level to
   the sidebar (@algabis, #1555)
+- Render the comments of the methods of an object type (@KushagraGupta02, #1562)
 
 # 3.3.0
 
